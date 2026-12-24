@@ -29,6 +29,7 @@ The total is shown at the top, then one row per kind of data, **largest first**.
 | Thumbnails | Material, model and prefab thumbnails | safe, drawn again |
 | Pack cache, Compile content, Compile output, Compile temporary files, Compile history, Release builds | Files of the compiler and the release packer | safe, rebuilt on the next compile |
 | Decompiled maps and extracted assets | Maps decompiled for the lab, models extracted from games | safe, extracted again |
+| Created props | Sources and exports of the props you made from brushes | your data |
 | BSP Sniffer results | VMF, BSP, content and report of each [BSP Sniffer](bsp-sniffer.md) run (default folder) | your data |
 | Logs | Logs of the previous run (the log being written is kept) | safe |
 | Content index | The saved index of game content | safe, rebuilt by the next content scan |

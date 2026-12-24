@@ -232,6 +232,8 @@ pub fn parse_bounded(src: &str, max_depth: usize) -> Result<Block, KvError> {
     Ok(root)
 }
 
+const MAX_NESTING: usize = 256;
+
 pub fn parse_with_issues(src: &str) -> (Block, ParseIssues) {
     let mut lexer = Lexer::new(src);
     let mut stack: Vec<Block> = vec![Block::new("")];
@@ -245,6 +247,9 @@ pub fn parse_with_issues(src: &str) -> (Block, ParseIssues) {
         match tok {
             Tok::Open => {
                 let name = pending_key.take().unwrap_or("");
+                if stack.len() > MAX_NESTING {
+                    break;
+                }
                 stack.push(Block::new(name));
             }
             Tok::Close => {
@@ -321,6 +326,9 @@ pub fn parse_ref(src: &str) -> BlockRef<'_> {
         match tok {
             Tok::Open => {
                 let name = pending_key.take().unwrap_or("");
+                if stack.len() > MAX_NESTING {
+                    break;
+                }
                 stack.push(BlockRef { name, ..BlockRef::default() });
             }
             Tok::Close => {
@@ -414,6 +422,17 @@ mod tests {
         let quoted = "a {\"value\" \"{{{{}}}}\" // {{{\n}";
         assert_eq!(parse_bounded(quoted, 1).unwrap().child("a").unwrap().get("value"), Some("{{{{}}}}"));
         assert!(parse_bounded("a {\"key\"", 128).is_err());
+    }
+
+    #[test]
+    fn very_deep_files_do_not_overflow_the_stack() {
+        let deep = "a{".repeat(100_000);
+        let (block, issues) = parse_with_issues(&deep);
+        assert!(issues.is_truncated());
+        assert!(block.child("a").is_some());
+        assert_eq!(parse_ref(&deep).to_block(), block);
+        let allowed = "a{".repeat(MAX_NESTING) + &"}".repeat(MAX_NESTING);
+        assert!(parse_with_issues(&allowed).1.is_clean());
     }
 
     #[test]

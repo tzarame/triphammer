@@ -187,7 +187,15 @@ pub const TABLE: &[Spec] = &[
         desc_key: "storage.row.decompiled.desc",
         risk: Risk::Safe,
         uses_compile: false,
-        parts: &[dir(Root::Cache, "decompiled"), dir(Root::Cache, "propsrc")],
+        parts: &[dir(Root::Cache, "decompiled")],
+    },
+    Spec {
+        id: "created_props",
+        name_key: "storage.row.created_props",
+        desc_key: "storage.row.created_props.desc",
+        risk: Risk::UserData,
+        uses_compile: false,
+        parts: &[dir(Root::Cache, "propsrc"), dir(Root::Cache, "prop_exports")],
     },
     Spec {
         id: "sniffer",

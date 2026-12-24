@@ -103,6 +103,12 @@ pub const TR: TrTable = &[
         "Maps decompiled for the lab and models extracted from games. Extracted again when needed.",
         "Maps décompilées pour le labo et modèles extraits des jeux. Extraits de nouveau au besoin.",
     ),
+    ("storage.row.created_props", "Created props", "Props créés"),
+    (
+        "storage.row.created_props.desc",
+        "Sources and exports of the props you made from brushes. They cannot be rebuilt.",
+        "Sources et exports des props que vous avez créés à partir de brushes. Impossibles à reconstruire.",
+    ),
     ("storage.row.sniffer", "BSP Sniffer results", "Résultats du BSP Sniffer"),
     (
         "storage.row.sniffer.desc",

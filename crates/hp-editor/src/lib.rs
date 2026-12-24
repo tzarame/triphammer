@@ -14,8 +14,8 @@ mod history;
 mod ids;
 mod ops;
 pub use ops::bridge::DEFAULT_BRIDGE_THICKNESS;
-pub use ops::trim::{DEFAULT_TRIM_THICKNESS, DEFAULT_TRIM_WIDTH, TrimOptions};
 pub use ops::skybox::{DEFAULT_SKY_SCALE, SkyboxResult};
+pub use ops::trim::{DEFAULT_TRIM_THICKNESS, DEFAULT_TRIM_WIDTH, TrimOptions};
 mod pick;
 pub mod placement_fix;
 mod problems;
@@ -59,7 +59,7 @@ pub use array::{ArrayAxis, ArrayFrame, ArrayPlan, ArraySpec, MAX_ARRAY_AXIS_COUN
 pub use changes::Changes;
 pub use clipboard::{PREVIEW_MAX_LINES, PastePreview, PasteSpecial, cursor_paste_offset, surface_paste_offset};
 pub use curve_meta::{CURVE_KEY, CurveRecord, editor_curve_tag};
-pub use document::{Document, EditOptions, ManifestLink, SaveTicket, SnapshotJob};
+pub use document::{Document, EditOptions, ManifestLink, SaveTicket, SnapshotJob, is_manifest_path};
 pub use glob::{glob_match, glob_replace};
 pub use grids::{GRIDS_BLOCK, MAX_GRID_NAME, OBJECT_GRID_KEY, clean_grid_name, editor_grid};
 pub use history::{FACE_SELECTION_STEP, SELECTION_STEP, UndoLimits};

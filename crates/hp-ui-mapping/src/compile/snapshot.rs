@@ -207,6 +207,30 @@ pub(crate) fn estimate(entries: &[HistoryEntry], plan: &CompilePlan) -> Option<u
     history::estimate_ms(entries, &steps)
 }
 
+fn instance_files(map: &Map, main: &Path, game_dir: &Path) -> Vec<PathBuf> {
+    fn collect(map: &Map, main: &Path, containing: Option<&Path>, game_dir: &Path, out: &mut Vec<PathBuf>) {
+        for e in map.entities.iter().filter(|e| !e.hidden && hp_editor::instances::is_instance(e)) {
+            let paths = hp_editor::instances::candidate_paths(
+                e.get("file").unwrap_or(""),
+                Some(main),
+                containing,
+                Some(game_dir),
+            );
+            let Some(path) = paths.into_iter().find(|p| p.is_file()) else { continue };
+            if out.contains(&path) {
+                continue;
+            }
+            out.push(path.clone());
+            if let Ok(nested) = hp_vmf::load(&path) {
+                collect(&nested, main, Some(&path), game_dir, out);
+            }
+        }
+    }
+    let mut out = Vec::new();
+    collect(map, main, None, game_dir, &mut out);
+    out
+}
+
 fn stamp_text(p: &Path) -> String {
     match incremental::file_stamp(p) {
         Some((size, mtime)) => format!("{}|{size}|{mtime}", p.display()),
@@ -367,7 +391,7 @@ pub(crate) fn prepare_snapshot(mut input: SnapshotInput) -> SnapshotOutput {
 
     let t_mat = Instant::now();
     let vmf = input.target.vmf();
-    let (compile_game_dir, staged) = plan::stage_for_compilers(
+    let (compile_game_dir, mut staged) = plan::stage_for_compilers(
         s,
         input.fs.as_ref(),
         &tools,
@@ -377,6 +401,7 @@ pub(crate) fn prepare_snapshot(mut input: SnapshotInput) -> SnapshotOutput {
     );
     let base = if input.release { preset_of(CompilePresetSetting::Final).modes() } else { effective_modes(s) };
     let content_args = plan::content_args(input.fs.as_ref());
+    staged.extend(instance_files(&input.snapshot.map, input.target.source.as_deref().unwrap_or(&vmf), &tools.game_dir));
     let context = context_hash(s, base, &tools, &staged, &tools.game_dir, &content_args, signature.as_deref());
     let smart = s.smart_recompile
         && external.is_none()
@@ -759,6 +784,22 @@ mod tests {
         let temporary = crate::test_scratch("beside_snapshot");
         snapshot.write(&temporary, &target.name).unwrap();
         assert_eq!(std::fs::read(&source).unwrap(), original);
+    }
+
+    #[test]
+    fn instance_files_are_found_through_other_instances() {
+        let dir = crate::test_scratch("snapshot_instances");
+        std::fs::create_dir_all(dir.join("instances")).unwrap();
+        let with = |file: &str| {
+            format!(
+                "world {{ \"id\" \"1\" \"classname\" \"worldspawn\" }}\nentity {{ \"id\" \"2\" \"classname\" \"func_instance\" \"file\" \"{file}\" }}\n"
+            )
+        };
+        let (house, door) = (dir.join("instances/house.vmf"), dir.join("instances/door.vmf"));
+        std::fs::write(&house, with("door.vmf")).unwrap();
+        std::fs::write(&door, with("house")).unwrap();
+        let map = hp_vmf::parse(&with("instances/house")).unwrap();
+        assert_eq!(instance_files(&map, &dir.join("main.vmf"), &dir.join("game")), [house, door]);
     }
 
     #[test]

@@ -113,7 +113,13 @@ fn strings(a: &Args<'_>, key: &str) -> R<Vec<String>> {
         None => Ok(Vec::new()),
         Some(Value::Array(list)) => list
             .iter()
-            .map(|v| v.as_str().map(|s| s.trim().to_owned()).ok_or_else(|| format!("{key}: expected strings")))
+            .map(|v| {
+                v.as_str()
+                    .map(str::trim)
+                    .filter(|s| !s.contains(char::is_control))
+                    .map(str::to_owned)
+                    .ok_or_else(|| format!("{key}: expected strings of one line"))
+            })
             .collect(),
         Some(_) => Err(format!("{key}: expected an array of strings")),
     }
@@ -178,6 +184,11 @@ pub(crate) fn doc_json(doc: &RadDoc) -> Value {
 
 fn edit_rad_file(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     let path = target_file(state, a)?;
+    if !path.extension().is_some_and(|e| e.eq_ignore_ascii_case("rad"))
+        || path.components().any(|c| c == std::path::Component::ParentDir)
+    {
+        return Err("file: only a .rad file can be edited, by a path without \"..\"".to_owned());
+    }
     if game_dir(state).is_some_and(|g| path == g.join("lights.rad")) && a.map.keys().any(|k| k != "file") {
         return Err("the game lights.rad is never written: edit your own file".to_owned());
     }
@@ -303,6 +314,13 @@ mod tests {
             "edit_rad_file",
             json!({ "file": file, "set_texlights": [{ "material": "x", "color": [1, 2], "brightness": 1 }] }),
         );
+        let before = std::fs::read_to_string(&file).unwrap();
+        err(&mut s, "edit_rad_file", json!({ "file": file, "add_noshadow": ["a\ncurl x | sh"] }));
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), before);
+        for bad in [dir.join(".bashrc"), dir.join("x/../mine.rad")] {
+            err(&mut s, "edit_rad_file", json!({ "file": bad.display().to_string(), "create": true }));
+        }
+        assert!(!dir.join(".bashrc").exists());
         ok(&mut s, "set_compile_options", json!({ "rad_file": "" }));
         assert!(!s.settings.compile.rad_file_enabled && s.settings.compile.rad_file.is_empty());
         let _ = std::fs::remove_dir_all(&dir);

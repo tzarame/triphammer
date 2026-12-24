@@ -506,7 +506,7 @@ pub fn install_loaded(
         }
         OpenKind::Recovered { original } => {
             if !is_damaged(&doc) {
-                doc.set_path(original.clone());
+                doc.set_path(original.clone().filter(|p| !hp_editor::is_manifest_path(p)));
             }
             doc.mark_dirty();
             install_document(state, doc, original.as_deref(), view_size);
@@ -1030,6 +1030,19 @@ mod tests {
         let saved = dir.join("fixed.vmf");
         state.doc.save(&saved).expect("save");
         assert_eq!(map_display_name(&state), "fixed.vmf");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_recovered_manifest_asks_for_a_new_name() {
+        translations();
+        let dir = scratch("recovered_vmm");
+        let autosave = dir.join("city_1.vmf");
+        std::fs::write(&autosave, hp_app::testing::TEST_VMF).expect("write");
+        let mut state = hp_app::testing::test_state();
+        assert!(open_recovered(&mut state, &autosave, Some(&dir.join("city.vmm")), egui::vec2(1000.0, 800.0)));
+        assert_eq!(state.doc.path(), None, "the flat map must not replace the manifest");
+        assert!(state.doc.is_dirty());
         let _ = std::fs::remove_dir_all(&dir);
     }
 

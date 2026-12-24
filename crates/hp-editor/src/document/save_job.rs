@@ -48,7 +48,7 @@ impl Document {
         if !self.can_save_in_background(path) {
             return Err(EditError::Invalid("a manifest saves all its submaps at once".to_owned()));
         }
-        self.manifest = None;
+        super::refuse_flat_manifest(path)?;
         self.scene.version_info.map_version = self.scene.version_info.map_version.saturating_add(1);
         let map = self.to_map();
         self.save_order = self.save_order.wrapping_add(1);
@@ -72,6 +72,7 @@ impl Document {
             return;
         }
         self.saved_order = ticket.order;
+        self.manifest = None;
         self.path = Some(ticket.path);
         self.saved_serial = ticket.serial;
         if self.dirty_epoch == ticket.dirty_epoch {

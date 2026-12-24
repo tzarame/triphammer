@@ -18,6 +18,14 @@ impl Entry {
     }
 }
 
+pub fn entry_for(doc: &hp_editor::Document, saved: Option<PathBuf>) -> Option<Entry> {
+    let original = doc.path().map(Path::to_path_buf);
+    match saved.filter(|_| doc.is_dirty()) {
+        Some(save) => Some(Entry::Recovered { save, original }),
+        None => original.map(Entry::Map),
+    }
+}
+
 pub fn to_text(entries: &[Entry]) -> String {
     let mut out = String::new();
     for e in entries {
@@ -88,6 +96,16 @@ pub fn relaunch(entries: &[Entry]) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_map_saved_after_the_emergency_save_reopens_from_its_own_file() {
+        let (map, save) = (PathBuf::from("room.vmf"), PathBuf::from("room_emergency.vmf"));
+        let mut doc = hp_editor::Document::new_empty();
+        doc.set_path(Some(map.clone()));
+        assert_eq!(entry_for(&doc, Some(save.clone())), Some(Entry::Map(map.clone())));
+        doc.mark_dirty();
+        assert_eq!(entry_for(&doc, Some(save.clone())), Some(Entry::Recovered { save, original: Some(map) }));
+    }
 
     #[test]
     fn session_lists_round_trip_and_skip_missing_files() {

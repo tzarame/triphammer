@@ -105,12 +105,15 @@ pub fn submap_dir(manifest_path: &Path) -> PathBuf {
     manifest_path.with_extension("")
 }
 
-pub fn submap_path(manifest_path: &Path, relative_vmf: &str) -> PathBuf {
+pub fn submap_path(manifest_path: &Path, relative_vmf: &str) -> Option<PathBuf> {
     let mut path = submap_dir(manifest_path);
     for part in relative_vmf.split(['\\', '/']).filter(|p| !p.is_empty() && *p != ".") {
+        if part == ".." || part.contains(':') {
+            return None;
+        }
         path.push(part);
     }
-    path
+    Some(path)
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -362,8 +365,11 @@ mod tests {
     fn resolves_submap_paths() {
         let mani = Path::new("/maps/city.vmm");
         assert_eq!(submap_dir(mani), Path::new("/maps/city"));
-        assert_eq!(submap_path(mani, "example.vmf"), Path::new("/maps/city/example.vmf"));
-        assert_eq!(submap_path(mani, "rooms\\east.vmf"), Path::new("/maps/city/rooms/east.vmf"));
+        assert_eq!(submap_path(mani, "example.vmf"), Some("/maps/city/example.vmf".into()));
+        assert_eq!(submap_path(mani, "rooms\\east.vmf"), Some("/maps/city/rooms/east.vmf".into()));
+        for outside in ["..\\mine.vmf", "rooms/../../mine.vmf", "C:\\maps\\mine.vmf"] {
+            assert_eq!(submap_path(mani, outside), None, "{outside}");
+        }
     }
 
     #[test]

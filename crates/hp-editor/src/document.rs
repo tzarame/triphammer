@@ -84,6 +84,53 @@ pub struct ManifestLink {
     pub layout: Vec<hp_vmf::manifest::SubmapLayout>,
     pub frames: Vec<hp_vmf::Map>,
     pub active: usize,
+    protected: Vec<(usize, Map)>,
+}
+
+pub fn is_manifest_path(path: &Path) -> bool {
+    path.extension().is_some_and(|e| e.eq_ignore_ascii_case("vmm"))
+}
+
+fn submap_content(mut map: Map) -> Map {
+    fn show(editor: &mut hp_vmf::EditorInfo) {
+        editor.visgroup_shown = true;
+        editor.visgroup_auto_shown = true;
+    }
+    fn show_entity(e: &mut Entity) {
+        e.hidden = false;
+        show(&mut e.editor);
+        for s in &mut e.solids {
+            s.hidden = false;
+            show(&mut s.editor);
+        }
+        for g in &mut e.groups {
+            show(&mut g.editor);
+        }
+        e.solids.sort_by_key(|s| s.id);
+        e.groups.sort_by_key(|g| g.id);
+    }
+    show_entity(&mut map.world);
+    map.entities.iter_mut().for_each(show_entity);
+    map.entities.sort_by_key(|e| e.id);
+    Map { world: map.world, entities: map.entities, visgroups: map.visgroups, ..Map::default() }
+}
+
+const DAMAGED_NOTE: &str =
+    "The map was opened as a new document so that saving does not overwrite the damaged file: use Save As";
+
+fn submap_file(manifest: &Path, relative_vmf: &str) -> EditResult<PathBuf> {
+    hp_vmf::manifest::submap_path(manifest, relative_vmf).ok_or_else(|| {
+        EditError::Invalid(format!("submap {relative_vmf}: the path leads outside the folder of the manifest"))
+    })
+}
+
+pub(crate) fn refuse_flat_manifest(path: &Path) -> EditResult<()> {
+    if is_manifest_path(path) {
+        return Err(EditError::Invalid(
+            "a single map cannot be saved as a .vmm manifest: use Save As with a .vmf name".to_owned(),
+        ));
+    }
+    Ok(())
 }
 
 impl std::fmt::Debug for Document {
@@ -232,7 +279,7 @@ impl Document {
     }
 
     pub fn open(path: &Path) -> EditResult<Self> {
-        if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("vmm")) {
+        if is_manifest_path(path) {
             return Self::open_manifest(path);
         }
         let (map, report) = hp_vmf::load_with_report(path)?;
@@ -241,8 +288,11 @@ impl Document {
         doc.load_warnings = report.warnings();
         if report.is_damaged() {
             doc.set_extra_dirty();
+            doc.load_warnings.push(DAMAGED_NOTE.to_owned());
+        } else if path.extension().is_some_and(|e| e.eq_ignore_ascii_case("vmx")) {
             doc.load_warnings.push(
-                "The map was opened as a new document so that saving does not overwrite the damaged file: use Save As"
+                "This is the backup copy of a map: it was opened as a new document because the next save of the map \
+                 overwrites it. Use Save As"
                     .to_owned(),
             );
         } else {
@@ -262,12 +312,16 @@ impl Document {
         }
         let mut submaps = Vec::with_capacity(manifest.entries.len());
         let mut warnings = Vec::new();
+        let mut damaged = None;
         for e in &manifest.entries {
-            let p = hp_vmf::manifest::submap_path(path, &e.relative_vmf);
+            let p = submap_file(path, &e.relative_vmf)?;
             let (map, report) = hp_vmf::load_with_report(&p)
                 .map_err(|err| EditError::Invalid(format!("submap {}: {err}", e.relative_vmf)))?;
             for w in report.warnings() {
                 warnings.push(format!("{}: {w}", e.relative_vmf));
+            }
+            if report.is_damaged() {
+                damaged = Some(report);
             }
             submaps.push((e.clone(), map));
         }
@@ -284,14 +338,28 @@ impl Document {
         doc.next_side_id = doc.next_side_id.max(end);
         doc.next_visgroup_id = doc.next_visgroup_id.max(end);
         doc.opened_from = Some(path.to_path_buf());
-        doc.path = Some(path.to_path_buf());
         doc.load_warnings = warnings;
+        if damaged.is_some() {
+            doc.set_extra_dirty();
+            doc.load_warnings.push(DAMAGED_NOTE.to_owned());
+            doc.load_report = damaged;
+            return Ok(doc);
+        }
+        let mut protected = Vec::new();
+        if combined.layout.iter().any(|l| l.is_protected) {
+            let outs = hp_vmf::manifest::split(&doc.to_map(), &combined.layout, &combined.frames, active);
+            for (i, out) in outs.into_iter().enumerate().filter(|(i, _)| combined.layout[*i].is_protected) {
+                protected.push((i, submap_content(out)));
+            }
+        }
+        doc.path = Some(path.to_path_buf());
         doc.manifest = Some(ManifestLink {
             path: path.to_path_buf(),
             manifest,
             layout: combined.layout,
             frames: combined.frames,
             active,
+            protected,
         });
         Ok(doc)
     }
@@ -332,7 +400,7 @@ impl Document {
             if entry.is_protected {
                 continue;
             }
-            let p = hp_vmf::manifest::submap_path(&vmm, &entry.relative_vmf);
+            let p = submap_file(&vmm, &entry.relative_vmf)?;
             if let Some(parent) = p.parent() {
                 let _ = std::fs::create_dir_all(parent);
             }
@@ -352,6 +420,19 @@ impl Document {
             self.scene.version_info.map_version = previous;
             return Err(EditError::Invalid(format!("cannot write manifest: {e}")));
         }
+        let before = self.manifest.as_ref().map_or(&[][..], |link| &link.protected);
+        let lost: Vec<&str> = before
+            .iter()
+            .filter(|(i, map)| outs.get(*i).is_some_and(|out| submap_content(out.clone()) != *map))
+            .map(|(i, _)| layout[*i].relative_vmf.as_str())
+            .collect();
+        if !lost.is_empty() {
+            return Err(EditError::Invalid(format!(
+                "the changes in the protected submap {} were not saved, the other submaps were. Undo these changes, \
+                 or use Save As to keep everything in a separate map",
+                lost.join(", ")
+            )));
+        }
         self.mark_saved_now(vmm);
         Ok(first.unwrap_or_default())
     }
@@ -365,17 +446,16 @@ impl Document {
     }
 
     pub fn save_with(&mut self, path: &Path, options: &SaveOptions) -> EditResult<SaveReport> {
-        if let Some(link) = &self.manifest {
-            if path == link.path {
-                return self.save_manifest(options);
-            }
-            self.manifest = None;
+        if self.manifest.as_ref().is_some_and(|link| path == link.path) {
+            return self.save_manifest(options);
         }
+        refuse_flat_manifest(path)?;
         let previous = self.scene.version_info.map_version;
         self.scene.version_info.map_version = previous.saturating_add(1);
         let map = self.to_map();
         match hp_vmf::save_with(&map, path, options) {
             Ok(report) => {
+                self.manifest = None;
                 self.mark_saved_now(path.to_path_buf());
                 Ok(report)
             }
@@ -1397,6 +1477,48 @@ mod manifest_tests {
     }
 
     #[test]
+    fn a_manifest_is_never_replaced_by_a_flat_map() {
+        let dir = scratch("manifest_flat");
+        let vmm = dir.join("city.vmm");
+        let main = dir.join("city/main.vmf");
+        fs::create_dir_all(dir.join("city")).unwrap();
+        hp_vmf::save_with(&Map::new_empty(), &main, &SaveOptions::default()).unwrap();
+        fs::write(&vmm, hp_vmf::Manifest::single("main.vmf").to_text()).unwrap();
+        let before = fs::read_to_string(&vmm).unwrap();
+
+        let mut flat = Document::new_empty();
+        assert!(flat.save(&vmm).is_err());
+        assert!(flat.begin_save(&vmm).is_err());
+        assert_eq!(fs::read_to_string(&vmm).unwrap(), before);
+
+        let mut doc = Document::open(&vmm).unwrap();
+        assert!(doc.save(&dir.join("missing/plain.vmf")).is_err());
+        assert!(doc.manifest().is_some(), "a failed Save As keeps the manifest");
+        doc.save_current().expect("the manifest still saves");
+
+        fs::write(&main, "world\n{\n\t\"id\" \"1\"\n").unwrap();
+        let doc = Document::open(&vmm).unwrap();
+        assert!(doc.path().is_none() && doc.manifest().is_none(), "a damaged submap is not overwritten");
+        assert!(doc.is_dirty());
+
+        fs::write(&vmm, hp_vmf::Manifest::single("../city/main.vmf").to_text()).unwrap();
+        assert!(Document::open(&vmm).is_err(), "a submap outside the folder is refused");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_backup_opens_as_a_new_document() {
+        let dir = scratch("backup");
+        let vmx = dir.join("room.vmx");
+        hp_vmf::save_with(&Map::new_empty(), &vmx, &SaveOptions::default()).unwrap();
+        let doc = Document::open(&vmx).unwrap();
+        assert!(doc.path().is_none());
+        assert_eq!(doc.opened_from(), Some(vmx.as_path()));
+        assert_eq!(doc.load_warnings().len(), 1);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
     fn active_submap_and_protection() {
         use hp_vmf::{Entity, Map};
         let dir = scratch("manifest_active");
@@ -1424,6 +1546,17 @@ mod manifest_tests {
         let before = fs::read_to_string(&east_path).unwrap();
         doc.save_current().expect("save");
         assert_eq!(fs::read_to_string(&east_path).unwrap(), before, "the protected submap was left untouched");
+
+        let light = doc.scene().entities().values().find(|n| n.entity.classname == "light").unwrap().entity.id;
+        doc.select(&[crate::ObjRef::Entity(light)], crate::SelectOp::Replace);
+        doc.delete_selection().unwrap();
+        let error = doc.save_current().expect_err("the edit of the protected submap cannot be saved").to_string();
+        assert!(error.contains("east.vmf"), "{error}");
+        assert!(doc.is_dirty(), "the unsaved edit is not forgotten");
+        assert_eq!(fs::read_to_string(&east_path).unwrap(), before);
+        assert!(doc.undo());
+        doc.save_current().expect("nothing is lost after the undo");
+        assert!(!doc.is_dirty());
 
         let _ = fs::remove_dir_all(&dir);
     }

@@ -1535,13 +1535,7 @@ impl HammerProApp {
         for id in self.tabs.ids() {
             let Some(doc) = self.tabs.doc(&self.state, id) else { continue };
             let saved = self.emergency_saves.iter().find(|(t, _)| *t == id).map(|(_, p)| p.clone());
-            let entry = match (saved, doc.path()) {
-                (Some(save), original) => {
-                    crate::restart::Entry::Recovered { save, original: original.map(Path::to_path_buf) }
-                }
-                (None, Some(path)) => crate::restart::Entry::Map(path.to_path_buf()),
-                (None, None) => continue,
-            };
+            let Some(entry) = crate::restart::entry_for(doc, saved) else { continue };
             if id == self.tabs.active_id() {
                 out.insert(0, entry);
             } else {
@@ -1560,9 +1554,9 @@ impl HammerProApp {
         let settings = &self.state.settings;
         let mut saves = Vec::new();
         if self.state.doc.is_dirty() {
-            let (doc, cameras) = (&self.state.doc, &self.state.cameras);
+            let (tab, doc, cameras) = (self.tabs.active_id(), &self.state.doc, &self.state.cameras);
             let saved = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                autosave::save_doc_now(doc, cameras, settings, &dir)
+                autosave::save_doc_now(tab, doc, cameras, settings, &dir)
             }));
             match saved {
                 Ok(Ok(path)) => {
@@ -1578,7 +1572,7 @@ impl HammerProApp {
         }
         for (id, parked) in self.tabs.parked().filter(|(_, p)| p.doc.is_dirty()) {
             let saved = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                autosave::save_doc_now(&parked.doc, &parked.cameras, settings, &dir)
+                autosave::save_doc_now(id, &parked.doc, &parked.cameras, settings, &dir)
             }));
             match saved {
                 Ok(Ok(path)) => {
@@ -2249,7 +2243,6 @@ mod tests {
         assert_eq!(super::fitting_tabs(&widths, 3, 14.0), [3]);
         assert!(super::fitting_tabs(&[], 0, 14.0).is_empty());
     }
-
 
     #[test]
     fn binary_table_is_clean() {

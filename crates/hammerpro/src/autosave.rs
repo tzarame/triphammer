@@ -35,6 +35,13 @@ pub fn prune(dir: &Path, key: &str, keep: usize) {
     }
 }
 
+fn doc_key(doc: &hp_editor::Document, tab: crate::tabs::TabId) -> String {
+    match doc.path() {
+        Some(path) => map_key(Some(path)),
+        None => format!("{}-{tab}", map_key(None)),
+    }
+}
+
 fn unix_secs(t: SystemTime) -> u64 {
     t.duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
 }
@@ -60,18 +67,23 @@ pub fn recovery_candidate(dir: &Path, map: &Path) -> Option<PathBuf> {
 
 #[cfg(test)]
 pub fn save_now(state: &AppState, dir: &Path) -> std::io::Result<PathBuf> {
-    save_doc_now(&state.doc, &state.cameras, &state.settings, dir)
+    save_doc_now(1, &state.doc, &state.cameras, &state.settings, dir)
 }
 
 pub fn save_doc_now(
+    tab: crate::tabs::TabId,
     doc: &hp_editor::Document,
     cameras: &hp_app::state::Cameras,
     settings: &Settings,
     dir: &Path,
 ) -> std::io::Result<PathBuf> {
     std::fs::create_dir_all(dir)?;
-    let key = map_key(doc.path());
-    let path = dir.join(file_name(&key, unix_secs(SystemTime::now())));
+    let key = doc_key(doc, tab);
+    let mut secs = unix_secs(SystemTime::now());
+    while dir.join(file_name(&key, secs)).exists() {
+        secs += 1;
+    }
+    let path = dir.join(file_name(&key, secs));
     let mut map = doc.to_map();
     crate::files::store_view_with(cameras, settings, &mut map);
     hp_vmf::save_with(&map, &path, &hp_vmf::SaveOptions { backup: false, sync: true })
@@ -241,7 +253,8 @@ impl Autosaver {
             self.job = Some((id, doc.start_snapshot()));
         }
         let Some((id, job)) = self.job.as_mut() else { return };
-        let Some((doc, cameras)) = tabs.map_view(state, *id) else {
+        let id = *id;
+        let Some((doc, cameras)) = tabs.map_view(state, id) else {
             self.job = None;
             return;
         };
@@ -254,7 +267,7 @@ impl Autosaver {
         self.saved.push(doc.scene_revision());
         crate::files::store_view_with(cameras, &state.settings, &mut map);
         let dir = Settings::autosave_dir();
-        let key = map_key(doc.path());
+        let key = doc_key(doc, id);
         let keep = state.settings.edit.autosave_keep.max(1) as usize;
         let secs = unix_secs(SystemTime::now());
         std::thread::spawn(move || {
@@ -402,6 +415,19 @@ mod tests {
         assert_eq!(recovery_candidate(&dir, &map), Some(saved.clone()));
         let back = hp_vmf::parse(&std::fs::read_to_string(&saved).unwrap()).unwrap();
         assert!(back.world.solids.is_empty() && back.entities.is_empty(), "the unsaved edit is in the save");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn emergency_saves_of_untitled_maps_do_not_overwrite_each_other() {
+        let dir = scratch("untitled");
+        let state = hp_app::testing::test_state();
+        let save = |tab| save_doc_now(tab, &state.doc, &state.cameras, &state.settings, &dir).unwrap();
+        let paths = [save(1), save(2), save(1)];
+        assert!(paths[0] != paths[1] && paths[0] != paths[2] && paths[1] != paths[2], "{paths:?}");
+        assert!(paths.iter().all(|p| p.is_file()));
+        prune(&dir, &doc_key(&state.doc, 1), 1);
+        assert!(paths[1].is_file(), "one untitled map does not push out the autosaves of another");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

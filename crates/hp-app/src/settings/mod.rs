@@ -279,16 +279,19 @@ impl Settings {
     }
 
     pub fn load_or_default(path: &Path) -> Settings {
-        let mut s = match std::fs::read_to_string(path) {
-            Ok(text) => match toml::from_str::<Settings>(&text) {
-                Ok(s) => s,
-                Err(e) => {
-                    log::warn!("settings file is invalid, using defaults: {e}");
-                    Settings::default()
+        let read = std::fs::read_to_string(path);
+        let missing = read.as_ref().is_err_and(|e| e.kind() == std::io::ErrorKind::NotFound);
+        let parsed = read.map_err(|e| e.to_string()).and_then(|t| toml::from_str(&t).map_err(|e| e.to_string()));
+        let mut s = parsed.unwrap_or_else(|e| {
+            if !missing {
+                let kept = path.with_extension("toml.bad");
+                match std::fs::copy(path, &kept) {
+                    Ok(_) => log::warn!("invalid settings, using defaults, old file kept as {}: {e}", kept.display()),
+                    Err(copy) => log::warn!("invalid settings, using defaults, old file not kept ({copy}): {e}"),
                 }
-            },
-            Err(_) => Settings::default(),
-        };
+            }
+            Settings::default()
+        });
         s.migrate();
         s.render.migrate();
         if !s.language_chosen {
@@ -450,6 +453,22 @@ pack_mounted = false
         again.migrate();
         assert!(!again.content.pack_mounted, "a user who turns it off again keeps it off");
         assert!(Settings::default().content.pack_mounted);
+    }
+
+    #[test]
+    fn an_unreadable_settings_file_is_kept() {
+        let dir = std::env::temp_dir().join(format!("hp_settings_bad_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let path = dir.join("settings.toml");
+        std::fs::create_dir_all(&dir).unwrap();
+        let bad = path.with_extension("toml.bad");
+        Settings::load_or_default(&path);
+        assert!(!bad.exists(), "a first start has nothing to keep");
+        let text = "[edit]\ngrid_size = \"wide\"\n";
+        std::fs::write(&path, text).unwrap();
+        Settings::load_or_default(&path).save(&path).unwrap();
+        assert_eq!(std::fs::read_to_string(&bad).unwrap(), text);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
