@@ -153,8 +153,8 @@ pub(crate) const TR: TrTable = &[
     ),
     (
         "shell.health.pause_minimized_tip",
-        "Stops the map checks running in the background while Hammer Pro is minimized; they run again when the window comes back.",
-        "Arrête les vérifications de la map qui tournent en arrière-plan pendant que Hammer Pro est réduit ; elles reprennent au retour de la fenêtre.",
+        "Stops the map checks running in the background while Triphammer is minimized; they run again when the window comes back.",
+        "Arrête les vérifications de la map qui tournent en arrière-plan pendant que Triphammer est réduit ; elles reprennent au retour de la fenêtre.",
     ),
     ("shell.health.check_delay", "Check after the edits pause for", "Vérifier après une pause des modifications de"),
     (

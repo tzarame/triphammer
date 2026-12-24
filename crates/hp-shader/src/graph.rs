@@ -485,10 +485,10 @@ impl Graph {
         }
         let value: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| e.to_string())?;
         if value.get("format").and_then(Value::as_str).is_some_and(|f| f != FORMAT) {
-            return Err("this is not a Hammer Pro shader graph".to_owned());
+            return Err("this is not a Triphammer shader graph".to_owned());
         }
         if value.get("version").and_then(Value::as_u64).is_some_and(|v| v > u64::from(VERSION)) {
-            return Err("this shader graph was made by a newer Hammer Pro".to_owned());
+            return Err("this shader graph was made by a newer Triphammer".to_owned());
         }
         let mut graph: Graph = serde_json::from_value(value).map_err(|e| e.to_string())?;
         graph.format = FORMAT.to_owned();

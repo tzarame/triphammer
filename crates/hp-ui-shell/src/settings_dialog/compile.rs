@@ -426,13 +426,13 @@ pub(crate) const TR: TrTable = &[
     ("shell.compile.compiler", "Compiler", "Compilateur"),
     (
         "shell.compile.compiler_builtin",
-        "Hammer Pro {0} has its own compiler, used by default.",
-        "Hammer Pro {0} a son propre compilateur, utilisé par défaut.",
+        "Triphammer {0} has its own compiler, used by default.",
+        "Triphammer {0} a son propre compilateur, utilisé par défaut.",
     ),
     (
         "shell.compile.compiler_tip",
-        "The geometry, portals, leak test and visibility (hammerpro --bspc), the lighting (hammerpro --rad) and the packing all run in Hammer Pro: no other program is needed. For each game you can also choose the Valve tools found next to it (vbsp, vvis, vrad) or a compiler of your own, with its programs and arguments.",
-        "La géométrie, les portails, la recherche de fuites et la visibilité (hammerpro --bspc), l'éclairage (hammerpro --rad) et l'empaquetage tournent dans Hammer Pro : aucun autre programme n'est nécessaire. Pour chaque jeu, vous pouvez aussi choisir les outils de Valve trouvés à côté de lui (vbsp, vvis, vrad) ou un compilateur à vous, avec ses programmes et ses arguments.",
+        "The geometry, portals, leak test and visibility (hammerpro --bspc), the lighting (hammerpro --rad) and the packing all run in Triphammer: no other program is needed. For each game you can also choose the Valve tools found next to it (vbsp, vvis, vrad) or a compiler of your own, with its programs and arguments.",
+        "La géométrie, les portails, la recherche de fuites et la visibilité (hammerpro --bspc), l'éclairage (hammerpro --rad) et l'empaquetage tournent dans Triphammer : aucun autre programme n'est nécessaire. Pour chaque jeu, vous pouvez aussi choisir les outils de Valve trouvés à côté de lui (vbsp, vvis, vrad) ou un compilateur à vous, avec ses programmes et ses arguments.",
     ),
     ("shell.compile.game_exe", "Game", "Jeu"),
     ("shell.compile.game_exe_auto", "Detected automatically", "Détecté automatiquement"),

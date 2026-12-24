@@ -255,7 +255,7 @@ impl Settings {
     }
 
     pub fn config_dir() -> PathBuf {
-        dirs::config_dir().unwrap_or_else(|| PathBuf::from(".")).join("HammerPro")
+        dirs::config_dir().unwrap_or_else(|| PathBuf::from(".")).join("Triphammer")
     }
 
     pub fn default_path() -> PathBuf {
@@ -263,7 +263,7 @@ impl Settings {
     }
 
     pub fn autosave_dir() -> PathBuf {
-        dirs::data_local_dir().unwrap_or_else(Self::config_dir).join("HammerPro").join("autosave")
+        dirs::data_local_dir().unwrap_or_else(Self::config_dir).join("Triphammer").join("autosave")
     }
 
     pub fn crash_dir() -> PathBuf {
@@ -271,11 +271,11 @@ impl Settings {
     }
 
     pub fn log_dir() -> PathBuf {
-        dirs::data_local_dir().unwrap_or_else(Self::config_dir).join("HammerPro").join("logs")
+        dirs::data_local_dir().unwrap_or_else(Self::config_dir).join("Triphammer").join("logs")
     }
 
     pub fn cache_dir() -> PathBuf {
-        dirs::cache_dir().unwrap_or_else(Self::config_dir).join("HammerPro")
+        dirs::cache_dir().unwrap_or_else(Self::config_dir).join("Triphammer")
     }
 
     pub fn load_or_default(path: &Path) -> Settings {
@@ -292,7 +292,7 @@ impl Settings {
         s.migrate();
         s.render.migrate();
         if !s.language_chosen {
-            s.language = Lang::from_system();
+            s.language = Lang::En;
             s.language_chosen = true;
         }
         s

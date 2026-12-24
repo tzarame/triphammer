@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 pub const BUILTIN_COMPILER: &str = "builtin";
-pub const BUILTIN_COMPILER_NAME: &str = "Hammer Pro (built-in)";
+pub const BUILTIN_COMPILER_NAME: &str = "Triphammer (built-in)";
 pub const DETECTED_PREFIX: &str = "detected:";
 pub const USER_PREFIX: &str = "user:";
 pub const MAX_COMPILERS: usize = 64;

@@ -438,8 +438,8 @@ pub(crate) const TR: TrTable = &[
     ("play.failed", "Could not reach the game: {0}", "Impossible de joindre le jeu : {0}"),
     (
         "play.no_bridge",
-        "Install the Hammer Pro bridge first (Settings > Game), then restart the game",
-        "Installez d'abord le pont Hammer Pro (Paramètres > Jeu), puis redémarrez le jeu",
+        "Install the Triphammer bridge first (Settings > Game), then restart the game",
+        "Installez d'abord le pont Triphammer (Paramètres > Jeu), puis redémarrez le jeu",
     ),
     ("play.bridge_failed", "Could not change the bridge addon: {0}", "Impossible de modifier l'addon pont : {0}"),
     ("play.asking_props", "Asking the game for its props...", "Demande des props au jeu..."),

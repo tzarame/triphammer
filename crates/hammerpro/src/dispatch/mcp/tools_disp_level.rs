@@ -154,7 +154,7 @@ fn paint_displacement_slope(state: &mut AppState, a: &Args<'_>) -> R<Outcome> {
         }
     }
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let call = SlopeCall { start, end, points, strength, radius, faces };
     Ok(Outcome::AppFn(AppFn(Box::new(move |app, _ctx| run_slope(&mut app.tools, &mut app.state, &call)))))

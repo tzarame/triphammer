@@ -46,8 +46,8 @@ pub const TR: TrTable = &[
     ),
     (
         "lighting.radedit_models_tip",
-        "Static props of these models cast shadows from the triangles they draw, with the alpha of their textures (fences, trees, grates), never from their collision model. Hammer Pro's compiler always does it; Valve's vrad.exe needs -StaticPropPolys and -textureshadows.",
-        "Les props statiques de ces modèles projettent des ombres depuis les triangles qu'ils dessinent, avec l'alpha de leurs textures (grillages, arbres, grilles), jamais depuis leur modèle de collision. Le compilateur de Hammer Pro le fait toujours ; vrad.exe de Valve demande -StaticPropPolys et -textureshadows.",
+        "Static props of these models cast shadows from the triangles they draw, with the alpha of their textures (fences, trees, grates), never from their collision model. Triphammer's compiler always does it; Valve's vrad.exe needs -StaticPropPolys and -textureshadows.",
+        "Les props statiques de ces modèles projettent des ombres depuis les triangles qu'ils dessinent, avec l'alpha de leurs textures (grillages, arbres, grilles), jamais depuis leur modèle de collision. Le compilateur de Triphammer le fait toujours ; vrad.exe de Valve demande -StaticPropPolys et -textureshadows.",
     ),
     ("lighting.radedit_add_props", "Add the selected props", "Ajouter les props sélectionnés"),
     (

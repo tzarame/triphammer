@@ -195,8 +195,8 @@ pub const TR: TrTable = &[
     ),
     (
         "tex.uvl.fast_path",
-        "{0} would read {1}, but with $blendmodulatetexture a transform leaves the blend mask without coordinates: Hammer Pro moves this layer by writing a moved copy of its texture instead.",
-        "{0} lirait {1}, mais avec $blendmodulatetexture une transformation laisse le masque de blend sans coordonnées : Hammer Pro déplace cette couche en écrivant plutôt une copie déplacée de sa texture.",
+        "{0} would read {1}, but with $blendmodulatetexture a transform leaves the blend mask without coordinates: Triphammer moves this layer by writing a moved copy of its texture instead.",
+        "{0} lirait {1}, mais avec $blendmodulatetexture une transformation laisse le masque de blend sans coordonnées : Triphammer déplace cette couche en écrivant plutôt une copie déplacée de sa texture.",
     ),
     (
         "tex.uvl.blendmod_face",
@@ -338,8 +338,8 @@ pub const TR: TrTable = &[
     ("tex.uvl.material_done", "Layer transform written in {0}", "Transformation de couche écrite dans {0}"),
     (
         "tex.uvl.bake_note",
-        "Hammer Pro moves it anyway: the canvas shows it as the game will draw it once applied, and applying writes a copy of the texture with the pixels moved (normals turned for a bump map) in your first custom folder, used by the material. The gestures snap to what a texture can hold: quarter turns, flips, whole repeat counts and any shift.",
-        "Hammer Pro la déplace quand même : le canevas la montre comme le jeu la dessinera une fois appliquée, et appliquer écrit une copie de la texture aux pixels déplacés (normales tournées pour une bumpmap) dans votre premier dossier personnalisé, utilisée par le matériau. Les gestes s'alignent sur ce qu'une texture peut contenir : quarts de tour, miroirs, nombres de répétitions entiers et tout décalage.",
+        "Triphammer moves it anyway: the canvas shows it as the game will draw it once applied, and applying writes a copy of the texture with the pixels moved (normals turned for a bump map) in your first custom folder, used by the material. The gestures snap to what a texture can hold: quarter turns, flips, whole repeat counts and any shift.",
+        "Triphammer la déplace quand même : le canevas la montre comme le jeu la dessinera une fois appliquée, et appliquer écrit une copie de la texture aux pixels déplacés (normales tournées pour une bumpmap) dans votre premier dossier personnalisé, utilisée par le matériau. Les gestes s'alignent sur ce qu'une texture peut contenir : quarts de tour, miroirs, nombres de répétitions entiers et tout décalage.",
     ),
     (
         "tex.uvl.bake_angle",
@@ -380,9 +380,9 @@ pub const TR: TrTable = &[
     ("tex.uv.detach", "Open as a separate window", "Ouvrir dans une fenêtre séparée"),
     (
         "tex.uv.detach_tip",
-        "Put the UV editor in a window of its own, like the Compile and run window: move it out of Hammer Pro or \
+        "Put the UV editor in a window of its own, like the Compile and run window: move it out of Triphammer or \
          to another screen. The button of its title bar puts it back in the panel.",
-        "Mettre l'éditeur UV dans sa propre fenêtre, comme la fenêtre Compiler et lancer : sortez-la de Hammer Pro \
+        "Mettre l'éditeur UV dans sa propre fenêtre, comme la fenêtre Compiler et lancer : sortez-la de Triphammer \
          ou mettez-la sur un autre écran. Le bouton de sa barre de titre la remet dans le panneau.",
     ),
     ("tex.uv.back_to_panel", "Back in the panel", "Remettre dans le panneau"),

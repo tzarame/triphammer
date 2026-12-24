@@ -112,6 +112,10 @@ pub const TOOLBAR: [ToolbarGroup; GROUPS] = {
     ]
 };
 
+/// Groups that always sit behind "»" when the tool options share the row.
+pub const TUCKED: [usize; 5] = [3, 4, 5, 6, 7];
+const OPTIONS_MIN_WIDTH: f32 = 260.0;
+
 pub const HIDE_ORDER: [usize; GROUPS] = [7, 6, 5, 4, 3, 8, 1, 2, 0, 9];
 
 pub fn group_index(id: &str) -> Option<usize> {
@@ -478,6 +482,79 @@ pub fn toolbar_overflow_id() -> egui::Id {
 }
 
 pub fn toolbar(ui: &mut Ui, state: &mut AppState) {
+    draw_toolbar(ui, state, None);
+}
+
+#[derive(Clone, Default)]
+struct OptionsWidths {
+    key: Option<(hp_app::i18n::Lang, u32)>,
+    tools: std::collections::HashMap<hp_app::tool::ToolId, f32>,
+}
+
+fn options_widths_id() -> egui::Id {
+    egui::Id::unique("hp_tool_options_widths")
+}
+
+fn options_key(ctx: &egui::Context) -> (hp_app::i18n::Lang, u32) {
+    (hp_app::i18n::lang(), ctx.pixels_per_point().to_bits())
+}
+
+/// The width `tool` needs for its name and options. The widest seen counts, so an option that comes and goes does
+/// not move the views.
+pub fn report_options_width(ctx: &egui::Context, tool: hp_app::tool::ToolId, width: f32) {
+    let key = Some(options_key(ctx));
+    let grew = ctx.data_mut(|d| {
+        let all = d.get_temp_mut_or_default::<OptionsWidths>(options_widths_id());
+        if all.key != key {
+            *all = OptionsWidths { key, ..Default::default() };
+        }
+        let widest = all.tools.entry(tool).or_default();
+        let grew = width > *widest + 0.5;
+        *widest = widest.max(width);
+        grew
+    });
+    if grew {
+        ctx.request_repaint();
+    }
+}
+
+/// Can the options of the tool share the toolbar row? Only when they fit next to the everyday groups.
+pub fn shares_row(ui: &Ui, state: &AppState) -> bool {
+    let w = &state.settings.workflow;
+    if hp_app::theme::is_classic() || !w.show_toolbar || w.toolbar_two_rows() {
+        return false;
+    }
+    let current = Some(options_key(ui.ctx()));
+    let needed = ui
+        .data(|d| d.get_temp::<OptionsWidths>(options_widths_id()))
+        .filter(|all| all.key == current)
+        .and_then(|all| all.tools.get(&state.tool).copied())
+        .unwrap_or(OPTIONS_MIN_WIDTH);
+    let items: [Vec<ToolbarItem>; GROUPS] = std::array::from_fn(|i| visible_items(w, i));
+    let key = (hp_app::i18n::lang(), ui.ctx().pixels_per_point().to_bits(), custom_key(w));
+    let memo = ui
+        .data(|d| d.get_temp::<ToolbarWidths>(toolbar_widths_id()))
+        .filter(|m| m.key == key)
+        .unwrap_or(ToolbarWidths::new(key));
+    let separator = memo.separator.unwrap_or(SEPARATOR_ESTIMATE);
+    let widths = memo.widths(&items);
+    let groups: f32 = group_order(w)
+        .into_iter()
+        .chain([COMPILE_GROUP])
+        .filter(|g| !items[*g].is_empty() && !TUCKED.contains(g))
+        .map(|g| widths[g] + separator)
+        .sum();
+    needed + separator + OVERFLOW_WIDTH <= ui.available_width() - groups
+}
+
+/// One row for everything: the everyday groups, the options of the tool, Compile.
+pub fn toolbar_with_options(ui: &mut Ui, state: &mut AppState, mut options: impl FnMut(&mut Ui, &mut AppState)) {
+    draw_toolbar(ui, state, Some(&mut options));
+}
+
+type Options<'a> = Option<&'a mut dyn FnMut(&mut Ui, &mut AppState)>;
+
+fn draw_toolbar(ui: &mut Ui, state: &mut AppState, mut options: Options) {
     if !state.settings.workflow.show_toolbar {
         return;
     }
@@ -494,8 +571,16 @@ pub fn toolbar(ui: &mut Ui, state: &mut AppState) {
     let widths = memo.widths(&items);
     let available = ui.available_width();
     let reserved = if compile { widths[COMPILE_GROUP] + separator } else { 0.0 };
-    let plan =
-        plan_rows(&order, &widths, &HIDE_ORDER, separator, available - reserved, available, rows, OVERFLOW_WIDTH);
+    let plan = if options.is_some() {
+        let (tucked, open): (Vec<usize>, Vec<usize>) = order.iter().partition(|g| TUCKED.contains(g));
+        let overflow = if tucked.is_empty() { 0.0 } else { OVERFLOW_WIDTH };
+        let room = available - reserved - OPTIONS_MIN_WIDTH - overflow;
+        let mut plan = plan_rows(&open, &widths, &HIDE_ORDER, separator, room, room, 1, OVERFLOW_WIDTH);
+        plan.hidden.extend(tucked);
+        plan
+    } else {
+        plan_rows(&order, &widths, &HIDE_ORDER, separator, available - reserved, available, rows, OVERFLOW_WIDTH)
+    };
     let background = ui
         .scope_builder(egui::UiBuilder::new().sense(egui::Sense::click()), |ui| {
             ui.spacing_mut().item_spacing.y = ROW_GAP;
@@ -522,7 +607,14 @@ pub fn toolbar(ui: &mut Ui, state: &mut AppState) {
                             if !row.is_empty() || !plan.hidden.is_empty() {
                                 ui.separator();
                             }
+                            if let Some(options) = options.as_deref_mut() {
+                                options_area(ui, state, options);
+                            }
                         });
+                    } else if r == 0
+                        && let Some(options) = options.as_deref_mut()
+                    {
+                        options_area(ui, state, options);
                     }
                 });
             }
@@ -530,6 +622,22 @@ pub fn toolbar(ui: &mut Ui, state: &mut AppState) {
         .response;
     customize_popup(&background, state);
     ui.data_mut(|d| *d.get_temp_mut_or_insert_with(memo_id, || memo) = memo);
+}
+
+fn options_area(ui: &mut Ui, state: &mut AppState, options: &mut dyn FnMut(&mut Ui, &mut AppState)) {
+    let rect = ui.available_rect_before_wrap();
+    if rect.width() < 1.0 {
+        return;
+    }
+    ui.allocate_rect(rect, egui::Sense::hover());
+    let layout = egui::Layout::left_to_right(egui::Align::Center);
+    let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(layout));
+    child.set_clip_rect(rect.intersect(ui.clip_rect()));
+    let outer = ui.ctx().global_style();
+    child.spacing_mut().item_spacing = outer.spacing.item_spacing;
+    child.spacing_mut().button_padding = outer.spacing.button_padding;
+    child.separator();
+    options(&mut child, state);
 }
 
 fn overflow_button(
@@ -694,26 +802,67 @@ fn props_2d_button(ui: &mut Ui, state: &mut AppState) -> egui::Response {
     response
 }
 
+const MOVE_BUTTON_MIN: f32 = 32.0;
+
+const MOVE_ACTIONS: [(Action, &str); 3] = [
+    (Action::MoveToWorld, "shell.toolbar.to_world"),
+    (Action::TieToEntity, "shell.toolbar.to_entity"),
+    (Action::ConvertToDetail, "shell.toolbar.to_detail"),
+];
+
+fn move_button(ui: &mut Ui, state: &mut AppState, action: Action, key: &str) -> bool {
+    let enabled = action_enabled(state, action);
+    let r = ui.add_enabled(enabled, egui::Button::new(t!(key)).min_size(egui::vec2(0.0, 24.0)));
+    let clicked = with_action_tooltip(r, state, action).clicked();
+    if clicked {
+        state.request(action);
+    }
+    clicked
+}
+
 pub fn selection_bar(ui: &mut Ui, state: &mut AppState) {
+    if hp_app::theme::is_classic() {
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing.x = 0.0;
+            ui.label(RichText::new(t!("select_mode.label")).color(ui.visuals().weak_text_color()));
+            ui.add_space(4.0);
+            select_mode_control(ui, state);
+        });
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing.x = 2.0;
+            ui.label(RichText::new(t!("shell.toolbar.move_selected")).color(ui.visuals().weak_text_color()));
+            ui.add_space(2.0);
+            for (action, key) in MOVE_ACTIONS {
+                move_button(ui, state, action, key);
+            }
+        });
+        return;
+    }
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing.x = 0.0;
         select_mode_control(ui, state);
-    });
-    ui.horizontal_wrapped(|ui| {
-        ui.spacing_mut().item_spacing.x = 2.0;
-        ui.label(RichText::new(t!("shell.toolbar.move_selected")).color(ui.visuals().weak_text_color()));
-        ui.add_space(2.0);
-        for (action, key) in [
-            (Action::MoveToWorld, "shell.toolbar.to_world"),
-            (Action::TieToEntity, "shell.toolbar.to_entity"),
-            (Action::ConvertToDetail, "shell.toolbar.to_detail"),
-        ] {
-            let enabled = action_enabled(state, action);
-            let r = ui.add_enabled(enabled, egui::Button::new(t!(key)).min_size(egui::vec2(0.0, 24.0)));
-            if with_action_tooltip(r, state, action).clicked() {
-                state.request(action);
-            }
+        ui.add_space(4.0);
+        let any = MOVE_ACTIONS.iter().any(|(action, _)| action_enabled(state, *action));
+        let label = t!("shell.toolbar.move_selected").trim_end_matches([':', ' ']);
+        let full = format!("{label} \u{25be}");
+        let font = egui::TextStyle::Button.resolve(ui.style());
+        let width = ui.painter().layout_no_wrap(full.clone(), font, Color32::WHITE).size().x;
+        let width = width + 2.0 * ui.spacing().button_padding.x;
+        if ui.available_size_before_wrap().x < MOVE_BUTTON_MIN {
+            ui.end_row();
         }
+        let fits = width <= ui.available_size_before_wrap().x;
+        ui.add_enabled_ui(any, |ui| {
+            let text = if fits { full.as_str() } else { "\u{25be}" };
+            let menu = ui.menu_button(text, |ui| {
+                for (action, key) in MOVE_ACTIONS {
+                    if move_button(ui, state, action, key) {
+                        ui.close();
+                    }
+                }
+            });
+            menu.response.on_hover_text(label).on_disabled_hover_text(label);
+        });
     });
 }
 
@@ -847,8 +996,6 @@ fn grid_controls(ui: &mut Ui, state: &mut AppState, nested: bool) {
 }
 
 fn select_mode_control(ui: &mut Ui, state: &mut AppState) {
-    ui.label(RichText::new(t!("select_mode.label")).color(ui.visuals().weak_text_color()));
-    ui.add_space(4.0);
     let current = state.settings.edit.select_mode;
     for (mode, action) in SELECT_MODES {
         let on = current == mode;
@@ -1271,6 +1418,46 @@ mod tests {
         });
         out.textures_delta.clear();
         assert_eq!(height, 0.0);
+    }
+
+    #[test]
+    fn options_share_the_toolbar_row() {
+        let _guard = crate::tests::lang_guard();
+        crate::register_translations();
+        for width in [900.0, 1280.0, 1920.0, 2560.0] {
+            let mut state = hp_app::testing::test_state();
+            let mut shares = false;
+            let ctx = egui::Context::default();
+            let mut room = egui::Rect::NOTHING;
+            let mut row = egui::Rect::NOTHING;
+            for _ in 0..3 {
+                let input = egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, 800.0))),
+                    ..Default::default()
+                };
+                let mut out = ctx.run_ui(input, |ui| {
+                    let top = ui.cursor().top();
+                    shares = shares_row(ui, &state);
+                    toolbar_with_options(ui, &mut state, |ui, _| room = ui.available_rect_before_wrap());
+                    row = egui::Rect::from_min_max(egui::pos2(0.0, top), ui.min_rect().max);
+                });
+                out.textures_delta.clear();
+            }
+            assert!(row.height() < 32.0, "{width}: one row, got {row:?}");
+            assert!(row.right() <= width, "{width}: {row:?}");
+            assert!(room.width() >= OPTIONS_MIN_WIDTH - 30.0, "{width}: options got {room:?}");
+            assert_eq!(shares, width > 1000.0, "{width}");
+            report_options_width(&ctx, state.tool, room.width() + 40.0);
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, 800.0))),
+                ..Default::default()
+            };
+            let _ = ctx.run_ui(input, |ui| assert!(!shares_row(ui, &state), "{width}: wider options go below"));
+        }
+        let mut state = hp_app::testing::test_state();
+        state.settings.workflow.toolbar_rows = 2;
+        let ctx = egui::Context::default();
+        let _ = ctx.run_ui(egui::RawInput::default(), |ui| assert!(!shares_row(ui, &state), "two rows keep the options below"));
     }
 
     #[test]
@@ -1788,7 +1975,7 @@ mod tests {
             };
             shapes = ctx.run_ui(input, |ui| selection_bar(ui, &mut state)).shapes;
         }
-        for text in ["Groups", "Objects", "Solids", "To world", "To entity"] {
+        for text in ["Groups", "Objects", "Solids", "Move selected \u{25be}"] {
             assert!(find_text(&shapes, text).is_some(), "{text}");
         }
     }

@@ -75,13 +75,13 @@ pub fn relaunch(entries: &[Entry]) {
     let exe = match std::env::current_exe() {
         Ok(e) => e,
         Err(e) => {
-            log::error!("cannot find the Hammer Pro program to restart it: {e}");
+            log::error!("cannot find the Triphammer program to restart it: {e}");
             return;
         }
     };
     match std::process::Command::new(exe).arg(RESTORE_ARG).arg(&list).spawn() {
-        Ok(child) => log::info!("Hammer Pro restarts (process {})", child.id()),
-        Err(e) => log::error!("cannot restart Hammer Pro: {e}"),
+        Ok(child) => log::info!("Triphammer restarts (process {})", child.id()),
+        Err(e) => log::error!("cannot restart Triphammer: {e}"),
     }
 }
 

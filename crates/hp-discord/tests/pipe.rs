@@ -118,11 +118,11 @@ fn real_transport_round_trip() {
     assert_eq!(act["state"], "Block");
     assert_eq!(act["timestamps"]["start"], 1_700_000_000u64);
     assert_eq!(act["assets"]["large_image"], "hammerpro");
-    assert_eq!(act["assets"]["large_text"], "Hammer Pro 1.0.0");
+    assert_eq!(act["assets"]["large_text"], "Triphammer 1.0.0");
     assert_eq!(act["assets"]["small_image"], "gmod");
     assert_eq!(
         act["buttons"],
-        serde_json::json!([{ "label": "Get Hammer Pro", "url": "https://example.org/hammerpro" }])
+        serde_json::json!([{ "label": "Get Triphammer", "url": "https://example.org/hammerpro" }])
     );
     let clear: serde_json::Value = serde_json::from_str(&got[2].payload).unwrap();
     assert_eq!(clear["nonce"], "2");

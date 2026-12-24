@@ -280,7 +280,7 @@ fn spawn(tool: &'static str, state: &AppState, args: String, doors: bool, o: Opt
             (ToolResult::json(json!({ "running": true, "elapsed_s": elapsed, "note": note })), None)
         }
         Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
-            (ToolResult::error(format!("{tool}: the analysis stopped (see the Hammer Pro log)")), None)
+            (ToolResult::error(format!("{tool}: the analysis stopped (see the Triphammer log)")), None)
         }
     })
 }

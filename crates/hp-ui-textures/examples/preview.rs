@@ -216,7 +216,7 @@ impl eframe::App for PreviewApp {
             }
         });
         egui::CentralPanel::default().show(ui, |ui| {
-            ui.heading("Hammer Pro texture panels preview");
+            ui.heading("Triphammer texture panels preview");
             ui.label(format!("Current material: {}", self.state.current_material));
             for t in self.state.toasts.live() {
                 ui.colored_label(t.severity.color(), &t.text);
@@ -321,7 +321,7 @@ fn main() -> eframe::Result {
         ..Default::default()
     };
     eframe::run_native(
-        "Hammer Pro texture preview",
+        "Triphammer texture preview",
         options,
         Box::new(move |cc| {
             hp_app::theme::apply(&cc.egui_ctx, hp_app::settings::ThemeChoice::Dark, 1.0);

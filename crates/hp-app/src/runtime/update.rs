@@ -2,6 +2,8 @@ use std::time::{Duration, Instant};
 
 use crate::i18n::TrTable;
 
+/// Triphammer has no releases of its own yet, and must never replace itself with a Hammer Pro one.
+pub const UPDATES_ENABLED: bool = false;
 pub const PREBUILT_PLATFORM: bool = cfg!(windows);
 
 pub const SOURCE_UPDATE_COMMANDS: &str = "git pull
@@ -184,7 +186,7 @@ pub fn time_left_text(seconds: f64) -> String {
 
 pub const TR: TrTable = &[
     ("update.title", "Update available", "Mise à jour disponible"),
-    ("update.heading", "Hammer Pro {0} is available", "Hammer Pro {0} est disponible"),
+    ("update.heading", "Triphammer {0} is available", "Triphammer {0} est disponible"),
     ("update.current", "You are using version {0}.", "Vous utilisez la version {0}."),
     ("update.notes", "What's new", "Nouveautés"),
     ("update.no_notes", "This release has no notes.", "Cette version n'a pas de notes."),
@@ -214,13 +216,13 @@ pub const TR: TrTable = &[
     ("update.minutes", "{0} min {1} s", "{0} min {1} s"),
     (
         "update.ready",
-        "The update is downloaded. Hammer Pro closes, installs it and starts again.",
-        "La mise à jour est téléchargée. Hammer Pro se ferme, l'installe et redémarre.",
+        "The update is downloaded. Triphammer closes, installs it and starts again.",
+        "La mise à jour est téléchargée. Triphammer se ferme, l'installe et redémarre.",
     ),
     (
         "update.restarting",
-        "Closing Hammer Pro to install the update...",
-        "Fermeture de Hammer Pro pour installer la mise à jour...",
+        "Closing Triphammer to install the update...",
+        "Fermeture de Triphammer pour installer la mise à jour...",
     ),
     ("update.failed", "The update failed: {0}", "La mise à jour a échoué : {0}"),
     (
@@ -258,8 +260,8 @@ pub const TR: TrTable = &[
     ("update.source_title", "Update from the source on {0}", "Mise à jour depuis les sources sur {0}"),
     (
         "update.source_body",
-        "Ready made builds of Hammer Pro are published for Windows only, so this version cannot install itself on {0}. Your copy was built from the source: get the new version by updating your clone and building it again for your system.",
-        "Les versions prêtes à l'emploi de Hammer Pro ne sont publiées que pour Windows, cette version ne peut donc pas s'installer seule sur {0}. Votre copie a été compilée depuis les sources : récupérez la nouvelle version en mettant à jour votre clone puis en la compilant à nouveau pour votre système.",
+        "Ready made builds of Triphammer are published for Windows only, so this version cannot install itself on {0}. Your copy was built from the source: get the new version by updating your clone and building it again for your system.",
+        "Les versions prêtes à l'emploi de Triphammer ne sont publiées que pour Windows, cette version ne peut donc pas s'installer seule sur {0}. Votre copie a été compilée depuis les sources : récupérez la nouvelle version en mettant à jour votre clone puis en la compilant à nouveau pour votre système.",
     ),
     ("update.source_steps", "In the folder of your clone, run:", "Dans le dossier de votre clone, lancez :"),
     (
@@ -281,15 +283,15 @@ pub const TR: TrTable = &[
     ),
     ("update.err_cancelled", "the download was cancelled", "le téléchargement a été annulé"),
     ("update.err_other", "{0}", "{0}"),
-    ("update.toast_up_to_date", "Hammer Pro is up to date (version {0}).", "Hammer Pro est à jour (version {0})."),
+    ("update.toast_up_to_date", "Triphammer is up to date (version {0}).", "Triphammer est à jour (version {0})."),
     ("update.toast_failed", "Could not check for updates: {0}", "Impossible de rechercher les mises à jour : {0}"),
-    ("update.toast_available", "Hammer Pro {0} is available.", "Hammer Pro {0} est disponible."),
+    ("update.toast_available", "Triphammer {0} is available.", "Triphammer {0} est disponible."),
     ("update.page", "Updates", "Mises à jour"),
     ("update.heading_settings", "Updates", "Mises à jour"),
     (
         "update.intro",
-        "Hammer Pro looks for a newer release on GitHub in the background and offers to install it. Nothing is downloaded before you click Update.",
-        "Hammer Pro cherche une version plus récente sur GitHub en arrière-plan et propose de l'installer. Rien n'est téléchargé avant que vous cliquiez sur Mettre à jour.",
+        "Triphammer looks for a newer release on GitHub in the background and offers to install it. Nothing is downloaded before you click Update.",
+        "Triphammer cherche une version plus récente sur GitHub en arrière-plan et propose de l'installer. Rien n'est téléchargé avant que vous cliquiez sur Mettre à jour.",
     ),
     ("update.check_on_startup", "Check for updates on startup", "Rechercher les mises à jour au démarrage"),
     (
@@ -309,8 +311,8 @@ pub const TR: TrTable = &[
     ("update.status_checking", "Checking...", "Recherche en cours..."),
     (
         "update.status_up_to_date",
-        "Hammer Pro is up to date (latest release: {0}).",
-        "Hammer Pro est à jour (dernière version : {0}).",
+        "Triphammer is up to date (latest release: {0}).",
+        "Triphammer est à jour (dernière version : {0}).",
     ),
     ("update.status_available", "Version {0} is available.", "La version {0} est disponible."),
     ("update.status_downloading", "Downloading version {0}...", "Téléchargement de la version {0}..."),
@@ -320,8 +322,8 @@ pub const TR: TrTable = &[
     ("update.clear_skipped", "Stop skipping", "Ne plus ignorer"),
     (
         "update.note",
-        "The check is one request to the GitHub releases API of the Hammer Pro project, made in the background: the editor never waits for it and works offline.",
-        "La recherche est une seule requête vers l'API des versions GitHub du projet Hammer Pro, faite en arrière-plan : l'éditeur ne l'attend jamais et fonctionne hors ligne.",
+        "The check is one request to the GitHub releases API of the Triphammer project, made in the background: the editor never waits for it and works offline.",
+        "La recherche est une seule requête vers l'API des versions GitHub du projet Triphammer, faite en arrière-plan : l'éditeur ne l'attend jamais et fonctionne hors ligne.",
     ),
     (
         "update.override_note",

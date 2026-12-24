@@ -49,7 +49,7 @@ domain! { "props";
             "confirm": boolean("The user asked for this (needed to change path or args)."),
         }, [];
     preview_collision: Editor, "Preview a generated collision",
-        "Computes the collision model Hammer Pro would build, without writing anything: for brushes (ids or \
+        "Computes the collision model Triphammer would build, without writing anything: for brushes (ids or \
         solid_ids, default the selection, like Convert brushes to a prop) or for a model file (file: OBJ, FBX, \
         glTF, GLB, read like the model import with its default options). mode: brushes (one convex piece per \
         brush, brushes only), pieces (one convex hull per connected part, files only), hull (one convex hull of at \

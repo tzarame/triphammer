@@ -4,20 +4,21 @@ use hp_app::{Action, AppState, ToolId, t};
 
 use crate::common::{action_enabled, tooltip_with_shortcut};
 
-const BUTTON: egui::Vec2 = egui::vec2(34.0, 32.0);
-const MIN_BUTTON_HEIGHT: f32 = 26.0;
+const MIN_BUTTON_HEIGHT: f32 = 24.0;
 const GAP: f32 = 2.0;
-const SEPARATOR: f32 = 11.0;
+const SEPARATOR: f32 = 9.0;
 const ICON_SIZE: f32 = 18.0;
-const MARGIN_X: i8 = 5;
-const MARGIN_Y: i8 = 6;
+const MARGIN_X: i8 = 4;
+const MARGIN_Y: i8 = 4;
 const RADIUS: f32 = 5.0;
 
-pub const STRIP_WIDTH: f32 = strip_width(1);
+fn button_size() -> egui::Vec2 {
+    hp_app::theme::metric(egui::vec2(30.0, 28.0), egui::vec2(34.0, 32.0))
+}
 
-pub const fn strip_width(columns: u8) -> f32 {
+pub fn strip_width(columns: u8) -> f32 {
     let n = if columns >= 2 { 2.0 } else { 1.0 };
-    n * BUTTON.x + (n - 1.0) * GAP + 2.0 * MARGIN_X as f32 + 1.0
+    n * button_size().x + (n - 1.0) * GAP + 2.0 * MARGIN_X as f32 + 1.0
 }
 
 pub fn palette_columns(workflow: &hp_app::settings::WorkflowSettings) -> u8 {
@@ -172,10 +173,10 @@ pub fn strip_rows(items: &[PaletteItem], columns: u8) -> Vec<StripRow> {
 
 pub fn button_height(available: f32, buttons: usize, separators: usize) -> f32 {
     if buttons == 0 {
-        return BUTTON.y;
+        return button_size().y;
     }
     let fixed = separators as f32 * SEPARATOR + buttons.saturating_sub(1 + separators) as f32 * GAP;
-    ((available - fixed - 1.0) / buttons as f32).floor().clamp(MIN_BUTTON_HEIGHT, BUTTON.y)
+    ((available - fixed - 1.0) / buttons as f32).floor().clamp(MIN_BUTTON_HEIGHT, button_size().y)
 }
 
 pub fn tool_strip(ui: &mut Ui, state: &mut AppState) -> Option<egui::Rect> {
@@ -248,7 +249,7 @@ pub fn tool_palette(ui: &mut Ui, state: &mut AppState) {
     let button_rows = rows.len() - separators;
     let height = button_height(ui.available_height(), button_rows, separators);
     let gaps = GAP * f32::from(columns - 1);
-    let width = ((ui.available_width() - gaps) / f32::from(columns)).clamp(1.0, BUTTON.x);
+    let width = ((ui.available_width() - gaps) / f32::from(columns)).clamp(1.0, button_size().x);
     let size = egui::vec2(width, height);
     let line_width = width * f32::from(columns) + gaps;
     let background = ui
@@ -347,7 +348,7 @@ fn strip_button(
             } else {
                 hp_app::theme::tint_idle(tint)
             };
-            let scale = (size.y / BUTTON.y).clamp(0.8, 1.0);
+            let scale = (size.y / button_size().y).clamp(0.8, 1.0);
             paint(painter, rect.center(), color, scale);
         }
         r
@@ -535,11 +536,11 @@ mod tests {
 
     #[test]
     fn buttons_flatten_then_stop() {
-        assert_eq!(button_height(2000.0, 18, 4), BUTTON.y, "room enough: full height");
+        assert_eq!(button_height(2000.0, 18, 4), button_size().y, "room enough: full height");
         let h = button_height(560.0, 18, 4);
-        assert!(h < BUTTON.y && h > MIN_BUTTON_HEIGHT, "{h}");
+        assert!(h < button_size().y && h > MIN_BUTTON_HEIGHT, "{h}");
         assert_eq!(button_height(100.0, 18, 4), MIN_BUTTON_HEIGHT, "no room: the strip scrolls");
-        assert_eq!(button_height(100.0, 0, 0), BUTTON.y);
+        assert_eq!(button_height(100.0, 0, 0), button_size().y);
     }
 
     struct Layout {
@@ -587,7 +588,7 @@ mod tests {
         assert_eq!(strip.left(), 0.0, "flush with the window edge");
         assert!((strip.top() - l.top.bottom()).abs() < 1.0, "{strip:?} under {:?}", l.top);
         assert!((strip.bottom() - l.status.top()).abs() < 1.0, "{strip:?} above {:?}", l.status);
-        assert!((strip.width() - STRIP_WIDTH).abs() < 0.5, "{strip:?}");
+        assert!((strip.width() - strip_width(1)).abs() < 0.5, "{strip:?}");
         for (what, r) in [("console", l.console), ("map tabs", l.tabs), ("views", l.views)] {
             assert!(r.left() >= strip.right() - 0.5, "{what} {r:?} right of the strip {strip:?}");
         }
@@ -657,7 +658,7 @@ mod tests {
         for tool in ToolId::ALL {
             let name = t!(tool.label_key());
             let b = buttons.iter().find(|b| b.0 == name).unwrap_or_else(|| panic!("{name} in {buttons:?}"));
-            assert!(b.3.height() >= MIN_BUTTON_HEIGHT - 0.5 && b.3.height() < BUTTON.y, "{b:?}");
+            assert!(b.3.height() >= MIN_BUTTON_HEIGHT - 0.5 && b.3.height() < button_size().y, "{b:?}");
         }
         assert_eq!(buttons.len(), shown_items().iter().filter(|i| **i != PaletteItem::Separator).count());
     }
@@ -674,7 +675,7 @@ mod tests {
         assert!(!button(t!("tool.select")).1);
         assert!(button(Action::BrushesToProp.label()).2, "Propper is disabled with nothing selected");
         let select = button(t!("tool.select")).3;
-        assert_eq!(select.size(), BUTTON);
+        assert_eq!(select.size(), button_size());
         assert!(buttons.windows(2).all(|w| w[0].3.left() == w[1].3.left() && w[0].3.top() < w[1].3.top()));
     }
 
@@ -725,8 +726,7 @@ mod tests {
         );
         assert_eq!(strip_rows(&items, 1).len(), 6);
         assert_eq!(strip_rows(&items, 0), strip_rows(&items, 1));
-        assert_eq!(STRIP_WIDTH, strip_width(1));
-        assert_eq!(strip_width(2), STRIP_WIDTH + BUTTON.x + GAP);
+        assert_eq!(strip_width(2), strip_width(1) + button_size().x + GAP);
         assert_eq!(strip_width(9), strip_width(2));
     }
 
@@ -749,7 +749,7 @@ mod tests {
         lefts.dedup();
         assert_eq!(lefts.len(), 2, "two columns: {lefts:?}");
         for b in &buttons {
-            assert_eq!(b.3.size(), BUTTON, "{b:?} at full size: two columns leave room");
+            assert_eq!(b.3.size(), button_size(), "{b:?} at full size: two columns leave room");
             assert!(strip.contains(b.3.center()), "{b:?}");
         }
         for tool in ToolId::ALL {
@@ -812,7 +812,7 @@ mod tests {
         let mut state = hp_app::testing::test_state();
         let ctx = egui::Context::default();
         let mut shapes = Vec::new();
-        let pos = egui::pos2(STRIP_WIDTH * 0.5, 30.0);
+        let pos = egui::pos2(strip_width(1) * 0.5, 30.0);
         for frame in 0..5 {
             let events = match frame {
                 2 => [true, false]

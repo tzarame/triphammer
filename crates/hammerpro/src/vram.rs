@@ -153,7 +153,7 @@ impl VramMonitor {
             if info.device_type == wgpu::DeviceType::DiscreteGpu { DISCRETE_FALLBACK } else { OTHER_FALLBACK };
         match probe.query() {
             Some(v) => log::info!(
-                "graphics memory: {} MB dedicated, the system gives Hammer Pro a budget of {} MB",
+                "graphics memory: {} MB dedicated, the system gives Triphammer a budget of {} MB",
                 mb(v.dedicated),
                 mb(v.budget)
             ),
@@ -417,13 +417,13 @@ impl VramMonitor {
 pub const TR: hp_app::i18n::TrTable = &[
     (
         "vram.high",
-        "Graphics memory is almost full ({0} of {1} MB): Hammer Pro frees what is not shown (maps of other tabs, unused textures and models), it loads again when needed.",
-        "La mémoire graphique est presque pleine ({0} sur {1} Mo) : Hammer Pro libère ce qui n'est pas affiché (maps des autres onglets, textures et modèles inutilisés), cela se recharge au besoin.",
+        "Graphics memory is almost full ({0} of {1} MB): Triphammer frees what is not shown (maps of other tabs, unused textures and models), it loads again when needed.",
+        "La mémoire graphique est presque pleine ({0} sur {1} Mo) : Triphammer libère ce qui n'est pas affiché (maps des autres onglets, textures et modèles inutilisés), cela se recharge au besoin.",
     ),
     (
         "vram.critical",
-        "The graphics card is out of memory ({0} of {1} MB): Hammer Pro freed what it could. Close some tabs or lower the graphics memory budget in Settings > Render.",
-        "La carte graphique n'a plus de mémoire ({0} sur {1} Mo) : Hammer Pro a libéré ce qu'il pouvait. Fermez des onglets ou baissez le budget de mémoire graphique dans Paramètres > Rendu.",
+        "The graphics card is out of memory ({0} of {1} MB): Triphammer freed what it could. Close some tabs or lower the graphics memory budget in Settings > Render.",
+        "La carte graphique n'a plus de mémoire ({0} sur {1} Mo) : Triphammer a libéré ce qu'il pouvait. Fermez des onglets ou baissez le budget de mémoire graphique dans Paramètres > Rendu.",
     ),
     (
         "vram.critical_textures",

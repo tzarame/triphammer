@@ -1648,7 +1648,7 @@ impl UvEditor {
             ToolOption::new(
                 "uv_keep_layers",
                 if self.layers.keep_layers { "on" } else { "off" },
-                "moving the base texture keeps the layers moved in Hammer Pro in place on the face (on/off)",
+                "moving the base texture keeps the layers moved in Triphammer in place on the face (on/off)",
             ),
             ToolOption::new(
                 "uv_fit_tiles",

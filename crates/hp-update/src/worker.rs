@@ -100,7 +100,7 @@ pub fn spawn_download(release: &Release) -> Result<Download, UpdateError> {
         return Err(UpdateError::BadRelease(format!("the archive is too large ({} bytes)", asset.size)));
     }
     let dir =
-        std::env::temp_dir().join(format!("HammerPro-update-{}-{}", std::process::id(), safe_file_name(&release.tag)));
+        std::env::temp_dir().join(format!("Triphammer-update-{}-{}", std::process::id(), safe_file_name(&release.tag)));
     let zip = dir.join(safe_file_name(&asset.name));
     let progress = Arc::new(Progress::default());
     progress.total.store(asset.size, Ordering::Relaxed);
@@ -248,7 +248,7 @@ mod tests {
     fn release_json_with(base: &str, tag: &str, zip_len: usize, digest: Option<String>) -> Vec<u8> {
         serde_json::json!({
             "tag_name": tag,
-            "name": format!("Hammer Pro {tag}"),
+            "name": format!("Triphammer {tag}"),
             "body": "- new things",
             "html_url": format!("{base}/release"),
             "assets": [{

@@ -392,7 +392,7 @@ fn apply_fields(spec: &mut GridSpec, a: &Args<'_>) -> R<()> {
 
 fn in_step<T>(state: &mut AppState, tool: &str, f: impl FnOnce(&mut AppState) -> R<T>) -> R<T> {
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     state.doc.begin(undo_label(tool));
     match f(state) {

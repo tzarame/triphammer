@@ -2,7 +2,7 @@ use serde::Serialize;
 
 use crate::{LogLocation, Severity};
 
-const COMPILE_BANNER: &str = "Hammer Pro map compiler (";
+const COMPILE_BANNER: &str = "Triphammer map compiler (";
 pub const HINTS_HEADER: &str = "---- Optimization hints ----";
 const LIGHTMAP_MAX_BYTES: u64 = hp_bsp::limits::LIGHTING.sdk;
 const LIGHTMAP_HINT_PERCENT: f64 = 90.0;
@@ -990,10 +990,10 @@ mod tests {
     use super::*;
 
     const LOG: &str = "\
-Hammer Pro map compiler (hp-bspc 0.1.0)
+Triphammer map compiler (hp-bspc 0.1.0)
 ---- Map statistics ----
 models  1/1024  48/49152  (0.1%)
-Hammer Pro map compiler (hp-bspc 0.1.0)
+Triphammer map compiler (hp-bspc 0.1.0)
 Command line: --bspc -vis gm_x
 BSP checked: every index and range is valid
 ---- Map statistics ----
@@ -1041,7 +1041,7 @@ Clusters that see the most (top 2 of 120):
 #1  cluster 7  sees 90 clusters (75.0%)  2500 faces  at (10 20 30)
 #2  cluster 8  sees 30 clusters (25.0%)  900 faces  at (-1 -2 -3)
 Hint: something
-Hammer Pro lighting (hp-bspc 0.1.0)
+Triphammer lighting (hp-bspc 0.1.0)
 ---- Lighting statistics ----
 Object names            Objects/Maxobjs       Memory / Maxmem   Fullness
 LDR worldlights                     12/8192           1056/720896  (  0.1%)

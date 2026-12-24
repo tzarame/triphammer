@@ -572,7 +572,7 @@ mod tests {
         std::fs::create_dir_all(&home).unwrap();
         Env {
             exe: PathBuf::from(if cfg!(windows) {
-                "C:\\Program Files\\Hammer Pro\\hammerpro.exe"
+                "C:\\Program Files\\Triphammer\\hammerpro.exe"
             } else {
                 "/opt/hammer pro/hammerpro"
             }),
@@ -625,7 +625,7 @@ mod tests {
 
         let mut other = env.clone();
         other.exe = root.join("old").join("hammerpro.exe");
-        assert!(matches!(status(&other, Client::ClaudeDesktop), Status::OtherExe(c) if c.contains("Hammer Pro")));
+        assert!(matches!(status(&other, Client::ClaudeDesktop), Status::OtherExe(c) if c.contains("hammerpro")));
         assert_eq!(install(&other, Client::ClaudeDesktop), Status::Configured);
         assert!(matches!(status(&env, Client::ClaudeDesktop), Status::OtherExe(_)));
 
@@ -703,7 +703,7 @@ mod tests {
         assert!(text.starts_with("# my settings\nmodel = \"gpt-5\"  # inline comment\n"), "{text}");
         assert!(text.contains("[mcp_servers.other]\ncommand = \"npx\"\nargs = [\"-y\", \"thing\"]"));
         assert!(text.contains("[profiles.fast]\nmodel = \"mini\""));
-        assert!(text.contains("[mcp_servers.hammer-pro]"), "{text}");
+        assert!(text.contains("[mcp_servers.triphammer]"), "{text}");
         let doc: toml_edit::DocumentMut = text.parse().unwrap();
         assert_eq!(doc["mcp_servers"][SERVER_NAME]["command"].as_str(), Some(env.exe_text().as_str()));
         assert_eq!(std::fs::read_to_string(backup_path(&path)).unwrap(), original);
@@ -729,7 +729,7 @@ mod tests {
         let exe = Path::new(if cfg!(windows) { "C:\\Tools\\hammerpro.exe" } else { "/tools/hammerpro" });
         let ok = |stdout: &str| process::CliOutput { code: Some(0), stdout: stdout.to_owned(), stderr: String::new() };
         let shown = format!(
-            "hammer-pro:\n  Scope: User config (available in all your projects)\n  Status: Connected\n  Type: stdio\n  Command: {}\n  Args: --mcp\n  Environment:\n",
+            "triphammer:\n  Scope: User config (available in all your projects)\n  Status: Connected\n  Type: stdio\n  Command: {}\n  Args: --mcp\n  Environment:\n",
             exe.display()
         );
         assert_eq!(parse_claude_get(&ok(&shown), exe), Status::Configured);
@@ -738,7 +738,7 @@ mod tests {
         let missing = process::CliOutput {
             code: Some(1),
             stdout: String::new(),
-            stderr: "No MCP server found with name: hammer-pro".into(),
+            stderr: "No MCP server found with name: triphammer".into(),
         };
         assert_eq!(parse_claude_get(&missing, exe), Status::NotConfigured);
         assert!(matches!(parse_claude_get(&ok("something odd"), exe), Status::Error(_)));
@@ -753,14 +753,14 @@ mod tests {
         std::fs::create_dir_all(&bin).unwrap();
         let script = "@echo off\r\n\
             if \"%~2\"==\"add\" (\r\n  echo   Command: %~7> \"%~dp0state.txt\"\r\n  echo   Args: %~8>> \"%~dp0state.txt\"\r\n  echo %*> \"%~dp0last_add.txt\"\r\n  exit /b 0\r\n)\r\n\
-            if \"%~2\"==\"get\" (\r\n  if exist \"%~dp0state.txt\" (\r\n    echo hammer-pro:\r\n    type \"%~dp0state.txt\"\r\n    exit /b 0\r\n  )\r\n  echo No MCP server found with name: %~3 1>&2\r\n  exit /b 1\r\n)\r\n\
+            if \"%~2\"==\"get\" (\r\n  if exist \"%~dp0state.txt\" (\r\n    echo triphammer:\r\n    type \"%~dp0state.txt\"\r\n    exit /b 0\r\n  )\r\n  echo No MCP server found with name: %~3 1>&2\r\n  exit /b 1\r\n)\r\n\
             if \"%~2\"==\"remove\" (\r\n  del \"%~dp0state.txt\" 2>nul\r\n  exit /b 0\r\n)\r\n\
             exit /b 2\r\n";
         std::fs::write(bin.join("claude.cmd"), script).unwrap();
         assert_eq!(status(&env, Client::ClaudeCode), Status::NotConfigured);
         assert_eq!(install(&env, Client::ClaudeCode), Status::Configured);
         let add = std::fs::read_to_string(bin.join("last_add.txt")).unwrap();
-        assert!(add.contains("mcp add --scope user hammer-pro --"), "{add}");
+        assert!(add.contains("mcp add --scope user triphammer --"), "{add}");
         assert!(add.contains("--mcp"), "{add}");
         assert_eq!(uninstall(&env, Client::ClaudeCode), Status::NotConfigured);
         assert!(!env.home.join(".claude.json").exists());
@@ -769,12 +769,12 @@ mod tests {
 
     #[test]
     fn snippets_are_valid() {
-        let exe = Path::new("C:\\Program Files\\Hammer Pro\\hammerpro.exe");
+        let exe = Path::new("C:\\Program Files\\Triphammer\\hammerpro.exe");
         let v: Value = serde_json::from_str(&snippet(Client::ClaudeDesktop, exe)).unwrap();
         assert_eq!(v["mcpServers"][SERVER_NAME]["command"], exe.to_string_lossy().as_ref());
         let doc: toml_edit::DocumentMut = snippet(Client::Codex, exe).parse().unwrap();
         assert_eq!(doc["mcp_servers"][SERVER_NAME]["args"][0].as_str(), Some("--mcp"));
-        assert!(snippet(Client::ClaudeCode, exe).starts_with("claude mcp add --scope user hammer-pro -- \""));
+        assert!(snippet(Client::ClaudeCode, exe).starts_with("claude mcp add --scope user triphammer -- \""));
         assert!(same_exe("c:/program files/hammer pro/hammerpro.exe", exe) == cfg!(windows));
     }
 }

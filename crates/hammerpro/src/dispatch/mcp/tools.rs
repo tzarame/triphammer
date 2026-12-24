@@ -81,7 +81,7 @@ impl Worker {
         let (tx, rx) = std::sync::mpsc::channel();
         let spawned = std::thread::Builder::new().name(format!("mcp-{tool}")).spawn(move || {
             let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(f)).unwrap_or_else(|_| {
-                (ToolResult::error(format!("{tool}: internal error (see the Hammer Pro log)")), None)
+                (ToolResult::error(format!("{tool}: internal error (see the Triphammer log)")), None)
             });
             let _ = tx.send(r);
             wake_after_worker();
@@ -489,7 +489,7 @@ pub(super) fn edit<T>(
     f: impl FnOnce(&mut Document) -> hp_editor::EditResult<T>,
 ) -> R<T> {
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let label = undo_label(tool);
     state.doc.transaction(label, f).map_err(|e| e.to_string())
@@ -785,7 +785,7 @@ fn compile_status(state: &AppState) -> ToolResult {
     let mut v = compile_json(state);
     v["map"] = json!(state.doc.path().map(|p| p.display().to_string()));
     v["note"] =
-        json!("get_compile_log reads the log and its problems (the Compile window of Hammer Pro shows it too).");
+        json!("get_compile_log reads the log and its problems (the Compile window of Triphammer shows it too).");
     ToolResult::json(v)
 }
 
@@ -1079,7 +1079,7 @@ fn rotate_copies(state: &mut AppState, objs: &[ObjRef], pivot: DVec3, axis: DVec
     let keep = state.settings.selection.clone_keeps_visgroups;
     let AppState { doc, assets, .. } = state;
     if doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let fgd = assets.fgd().filter(|f| !f.is_empty());
     let targets = |class: &str, key: &str| fgd.and_then(|f| hp_app::runtime::helpers::fgd_target_key(f, class, key));
@@ -1104,7 +1104,7 @@ fn select_objects(state: &mut AppState, v: &Value) -> R<ToolResult> {
         _ => SelectOp::Replace,
     };
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     state.doc.select(&objs, op);
     Ok(ToolResult::json(json!({ "selected": state.doc.selection().objects.len() })))
@@ -1128,7 +1128,7 @@ fn paste_vmf_text(state: &mut AppState, v: &Value) -> R<ToolResult> {
 
 fn undo_redo(state: &mut AppState, undo: bool) -> R<ToolResult> {
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     let label = if undo { state.doc.undo_label() } else { state.doc.redo_label() }.map(str::to_owned);
     let Some(label) = label else {
@@ -1151,7 +1151,7 @@ fn compile_map(state: &AppState, v: &Value) -> R<Outcome> {
     });
     let launch = a.opt_bool("launch_game")?.unwrap_or(false);
     if state.doc.path().is_none() {
-        return Err("the map has no file yet: save it first (save_map, or File > Save as in Hammer Pro)".to_owned());
+        return Err("the map has no file yet: save it first (save_map, or File > Save as in Triphammer)".to_owned());
     }
     if state.runtime.compile.progress.is_some() {
         return Err("a compile is already running (get_compile_status)".to_owned());
@@ -1169,13 +1169,13 @@ fn save_map(state: &mut AppState, v: &Value) -> R<ToolResult> {
     let current = state.doc.path().map(Path::to_path_buf);
     let target = match a.opt_str("path", 260)? {
         None => current.clone().ok_or(
-            "the map has no file yet: save it once from Hammer Pro (File > Save as), then save_map can save it and \
+            "the map has no file yet: save it once from Triphammer (File > Save as), then save_map can save it and \
              new versions next to it",
         )?,
         Some(name) => {
             let other = state.runtime.workflow.tabs.iter().find_map(|t| t.path.as_deref().and_then(Path::parent));
             let folder = current.as_ref().and_then(|p| p.parent()).or(other).ok_or(
-                "the map has no file yet: save it once from Hammer Pro (File > Save as); new files go in its folder",
+                "the map has no file yet: save it once from Triphammer (File > Save as); new files go in its folder",
             )?;
             let folder = folder.to_path_buf();
             folder.join(vmf_file_name(name, &folder)?)
@@ -1189,7 +1189,7 @@ fn save_map(state: &mut AppState, v: &Value) -> R<ToolResult> {
         return Err(format!("{} exists: pass overwrite true to replace it", target.display()));
     }
     if !crate::files::save_map_to(state, &target) {
-        return Err(format!("saving {} failed (see the Hammer Pro console)", target.display()));
+        return Err(format!("saving {} failed (see the Triphammer console)", target.display()));
     }
     Ok(ToolResult::json(json!({ "saved": target.display().to_string() })))
 }

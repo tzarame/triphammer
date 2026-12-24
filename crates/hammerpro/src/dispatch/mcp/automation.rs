@@ -104,7 +104,7 @@ impl UiAutomation {
 
     pub(crate) fn start(&mut self, host: &mut dyn UiHost, ctx: &egui::Context, op: UiOp, reply: Reply) {
         if self.waiting.len() >= MAX_WAITING {
-            reply(ToolResult::error("Too many calls are waiting for Hammer Pro; wait for their answers first."));
+            reply(ToolResult::error("Too many calls are waiting for Triphammer; wait for their answers first."));
             return;
         }
         let deadline = Instant::now() + DEADLINE;
@@ -239,7 +239,7 @@ impl UiAutomation {
                     describe::cancel(ctx);
                 }
                 (w.reply)(ToolResult::error(format!(
-                    "{}: Hammer Pro did not finish in time (is the window minimized?)",
+                    "{}: Triphammer did not finish in time (is the window minimized?)",
                     w.tool
                 )));
             } else {
@@ -297,7 +297,7 @@ fn finish(host: &mut dyn UiHost, ctx: &egui::Context, w: Waiting) {
                 (w.reply)(ToolResult::error("screenshot_window: no image"));
                 return;
             };
-            let mut label = "Hammer Pro window".to_owned();
+            let mut label = "Triphammer window".to_owned();
             for name in hp_app::native_window::separate_windows() {
                 label.push_str(&format!(
                     " (the {} is open as a separate window, not in this image: screenshot_window with window \
@@ -331,7 +331,7 @@ fn editor_summary(state: &AppState) -> Value {
 fn run_action(host: &mut dyn UiHost, ctx: &egui::Context, action: Action) -> ToolResult {
     let state = host.state();
     if state.doc.in_transaction() {
-        return ToolResult::error("run_action: Hammer Pro is in the middle of another edit; try again");
+        return ToolResult::error("run_action: Triphammer is in the middle of another edit; try again");
     }
     let before = state.console.revision;
     let history = matches!(action, Action::Undo | Action::Redo);

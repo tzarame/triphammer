@@ -30,8 +30,8 @@ pub const SPRINKLE_TR: TrTable = &[
     ("sprinkle.no_types", "No definition", "Aucune définition"),
     (
         "sprinkle.type_tip",
-        "Sprinkle definitions: scripts/hammer/sprinkle/*.txt of the game, the Hammer++ folder and the Hammer Pro folder",
-        "Définitions sprinkle : scripts/hammer/sprinkle/*.txt du jeu, le dossier de Hammer++ et le dossier de Hammer Pro",
+        "Sprinkle definitions: scripts/hammer/sprinkle/*.txt of the game, the Hammer++ folder and the Triphammer folder",
+        "Définitions sprinkle : scripts/hammer/sprinkle/*.txt du jeu, le dossier de Hammer++ et le dossier de Triphammer",
     ),
     ("sprinkle.refresh_tip", "Read the definitions again", "Relire les définitions"),
     (
@@ -44,7 +44,7 @@ pub const SPRINKLE_TR: TrTable = &[
         "This definition is inside an archive",
         "Cette définition se trouve dans une archive",
     ),
-    ("sprinkle.folder_tip", "Open the Hammer Pro sprinkle folder", "Ouvrir le dossier sprinkle de Hammer Pro"),
+    ("sprinkle.folder_tip", "Open the Triphammer sprinkle folder", "Ouvrir le dossier sprinkle de Triphammer"),
     ("sprinkle.loading", "Reading definitions...", "Lecture des définitions..."),
     ("sprinkle.mode.add", "Add", "Ajouter"),
     ("sprinkle.mode.subtract", "Subtract", "Retirer"),

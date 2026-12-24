@@ -7,7 +7,7 @@ use hp_app::{AppState, t, tf};
 use crate::common::heading;
 
 pub(super) fn pages() -> Vec<Box<dyn SettingsPage>> {
-    vec![Box::new(UpdatePage)]
+    if hp_app::runtime::update::UPDATES_ENABLED { vec![Box::new(UpdatePage)] } else { Vec::new() }
 }
 
 struct UpdatePage;

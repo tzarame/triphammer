@@ -532,10 +532,18 @@ pub fn dropdown(ui: &mut Ui, id_salt: &str, label: &str, highlight: bool, add: i
     r
 }
 
+const TAB_PADDING: f32 = 14.0;
+
+pub fn tab_width(ui: &Ui, label: &str) -> f32 {
+    let font = egui::TextStyle::Button.resolve(ui.style());
+    ui.painter().layout_no_wrap(label.to_owned(), font, ui.visuals().text_color()).size().x + TAB_PADDING
+}
+
 pub fn tab(ui: &mut Ui, selected: bool, label: &str) -> egui::Response {
     let font = egui::TextStyle::Button.resolve(ui.style());
     let galley = ui.painter().layout_no_wrap(label.to_owned(), font, ui.visuals().text_color());
-    let size = egui::vec2(galley.size().x + 14.0, ui.spacing().interact_size.y + 4.0);
+    let height = ui.spacing().interact_size.y + crate::theme::metric(0.0, 4.0);
+    let size = egui::vec2(galley.size().x + TAB_PADDING, height);
     let (rect, r) = ui.allocate_exact_size(size, egui::Sense::click());
     r.widget_info(|| egui::WidgetInfo::selected(egui::Role::Tab, ui.is_enabled(), selected, label));
     if ui.is_rect_visible(rect) {

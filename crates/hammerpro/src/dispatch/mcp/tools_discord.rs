@@ -9,7 +9,7 @@ domain! { "discord";
     get_discord_status: Read, "Discord presence status",
         "The state of the Discord Rich Presence: status (connected, connecting, discord_not_running, refused, \
         disabled, no_application_id, bad_application_id, off in automated runs) with its text as shown in \
-        Settings > Discord, the application ID in use (Hammer Pro's own one unless the setting \
+        Settings > Discord, the application ID in use (Triphammer's own one unless the setting \
         discord.application_id replaces it) and the details and state lines sent to Discord. The options \
         themselves are the discord.* settings (get_settings, set_setting).",
         {}, [];
@@ -43,6 +43,8 @@ mod tests {
     fn discord_status() {
         let _lang = hp_app::testing::lang_lock();
         let mut s = hp_app::testing::test_state();
+        assert!(!s.settings.discord.enabled, "off by default: it would show up as Hammer Pro");
+        s.settings.discord.enabled = true;
         let v = ok(&mut s, "get_discord_status", json!({}));
         assert_eq!(v["status"], "off");
         s.runtime.discord.status = DiscordStatus::NotRunning;

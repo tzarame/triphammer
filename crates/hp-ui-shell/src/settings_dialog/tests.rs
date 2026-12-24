@@ -140,7 +140,7 @@ fn reset_pages() {
     state.settings.edit.autosave_minutes = 0;
     reset_tab(&mut state, SettingsTab::General);
     assert_eq!(state.settings.ui.ui_scale, 1.0);
-    assert!(!state.settings.ui.native_frames, "Hammer Pro's window frames by default");
+    assert!(!state.settings.ui.native_frames, "Triphammer's window frames by default");
     assert_eq!(state.settings.edit.autosave_minutes, EditSettings::default().autosave_minutes);
 }
 

@@ -1,10 +1,10 @@
 use hp_app::i18n::TrTable;
 
 pub const TR: TrTable = &[
-    ("livelink.game.preview", "Hammer Pro preview", "Aperçu Hammer Pro"),
+    ("livelink.game.preview", "Triphammer preview", "Aperçu Triphammer"),
     ("livelink.game.removed", "Removed: compile to update", "Supprimé : compilez pour mettre à jour"),
-    ("livelink.game.ghost", "Hammer Pro: until the next compile", "Hammer Pro : jusqu'à la prochaine compilation"),
-    ("livelink.game.hud", "Hammer Pro live link", "Lien direct Hammer Pro"),
+    ("livelink.game.ghost", "Triphammer: until the next compile", "Triphammer : jusqu'à la prochaine compilation"),
+    ("livelink.game.hud", "Triphammer live link", "Lien direct Triphammer"),
     ("livelink.game.hud_previews", "{0} previews", "{0} aperçus"),
     ("livelink.already_on", "The live link is already on", "Le lien direct est déjà actif"),
     (
@@ -159,8 +159,8 @@ pub const TR: TrTable = &[
     ),
     (
         "livelink.off_hint",
-        "Edits made in Hammer Pro show at once in the running game: props, entities, lights (preview), I/O, and you can fire inputs and teleport the player.",
-        "Les modifications faites dans Hammer Pro s'affichent aussitôt dans le jeu lancé : props, entités, lumières (aperçu), I/O, et vous pouvez déclencher des entrées et téléporter le joueur.",
+        "Edits made in Triphammer show at once in the running game: props, entities, lights (preview), I/O, and you can fire inputs and teleport the player.",
+        "Les modifications faites dans Triphammer s'affichent aussitôt dans le jeu lancé : props, entités, lumières (aperçu), I/O, et vous pouvez déclencher des entrées et téléporter le joueur.",
     ),
     ("livelink.start", "Start", "Démarrer"),
     ("livelink.stop", "Stop", "Arrêter"),

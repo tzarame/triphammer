@@ -189,7 +189,7 @@ impl Controller {
                 }
             }
         }
-        ui.small(tr("Hammer Pro is free and open source. Public third-party relays avoid recurring hosting costs for the project. Service availability depends on their operator.", "Hammer Pro est gratuit et open source. Les relais publics tiers évitent des frais d'hébergement récurrents pour le projet. Leur disponibilité dépend de leur opérateur.", "Hammer Pro бесплатен и открыт. Публичные сторонние ретрансляторы позволяют избежать регулярных расходов проекта на серверы. Их доступность зависит от оператора."));
+        ui.small(tr("Triphammer is free and open source. Public third-party relays avoid recurring hosting costs for the project. Service availability depends on their operator.", "Triphammer est gratuit et open source. Les relais publics tiers évitent des frais d'hébergement récurrents pour le projet. Leur disponibilité dépend de leur opérateur.", "Triphammer бесплатен и открыт. Публичные сторонние ретрансляторы позволяют избежать регулярных расходов проекта на серверы. Их доступность зависит от оператора."));
     }
 
     fn reconnect_ui(&mut self, ui: &mut egui::Ui, state: &mut AppState, tab: u64) {

@@ -25,7 +25,7 @@ pub fn instances_dir() -> PathBuf {
     dirs::data_local_dir()
         .or_else(dirs::config_dir)
         .unwrap_or_else(std::env::temp_dir)
-        .join("HammerPro")
+        .join("Triphammer")
         .join("mcp")
         .join("instances")
 }

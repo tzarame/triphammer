@@ -97,7 +97,7 @@ struct Logger {
 }
 
 fn is_ours(target: &str) -> bool {
-    target.starts_with("hp") || target.starts_with("hammerpro")
+    target.starts_with("hp") || target.starts_with("triphammer")
 }
 
 fn to_console(target: &str, level: log::Level) -> bool {
@@ -149,9 +149,9 @@ impl log::Log for Logger {
 fn open_log_file() -> Option<std::fs::File> {
     let dir = hp_app::settings::Settings::log_dir();
     std::fs::create_dir_all(&dir).ok()?;
-    let path = dir.join("hammerpro.log");
+    let path = dir.join("triphammer.log");
     if path.exists() {
-        let _ = std::fs::rename(&path, dir.join("hammerpro.old.log"));
+        let _ = std::fs::rename(&path, dir.join("triphammer.old.log"));
     }
     std::fs::File::create(path).ok()
 }
@@ -173,7 +173,7 @@ mod tests {
     fn only_our_warnings_reach_the_console() {
         assert!(!to_console("hp_fs::fs", log::Level::Info), "English diagnostics stay out of the console");
         assert!(to_console("hp_fs::fs", log::Level::Warn));
-        assert!(to_console("hammerpro::files", log::Level::Error));
+        assert!(to_console("triphammer::files", log::Level::Error));
         assert!(!to_console("wgpu_core", log::Level::Error));
     }
 

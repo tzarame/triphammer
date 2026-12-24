@@ -25,14 +25,14 @@ domain! { "blender";
         lightmap scale and blend data of untouched vertices are kept, seams are sewn again). Without \
         displacements, selected brushes are exported as a mesh and come back as brushes, and a selected \
         prop with a model is exported as its render mesh and comes back as a recompiled model. The files \
-        go in the Hammer Pro working folder and Blender is started with a generated script that imports \
-        them and loads the Hammer Pro Bridge add-on (an Update in Hammer Pro button, and an export on \
+        go in the Triphammer working folder and Blender is started with a generated script that imports \
+        them and loads the Triphammer Bridge add-on (an Update in Triphammer button, and an export on \
         save). The format defaults to the setting blender.format (gltf, obj or fbx). scale defaults to the \
         setting blender.scale: meters (1 Blender meter is 39.37 Source units, so the geometry looks 0.0254 times \
         smaller in Blender) or source_units (1:1, one Blender unit is one Source unit, so coordinates and sizes \
-        read the same as in Hammer Pro); the link remembers the scale it was sent with and the update undoes \
+        read the same as in Triphammer); the link remembers the scale it was sent with and the update undoes \
         exactly that scale, so the geometry comes back at the same place and size. With the live link \
-        on, each time Blender writes the same file Hammer Pro applies it. When Blender is not found the \
+        on, each time Blender writes the same file Triphammer applies it. When Blender is not found the \
         file is still exported and the answer says so (set the program with blender_setup). Read the \
         state with blender_status and pull by hand with blender_pull.",
         {
@@ -59,7 +59,7 @@ domain! { "blender";
     blender_setup: Editor, "Set up the Blender bridge",
         "Change the Blender bridge settings and maintain it: path (the Blender program, checked: it must be a \
         file named blender*, or a Blender folder), format, live_link, scale, detect (search Blender again and report \
-        it), install_addon (write the Hammer Pro Bridge add-on into Blender's add-on folders, or into the \
+        it), install_addon (write the Triphammer Bridge add-on into Blender's add-on folders, or into the \
         working folder when Blender has none) and stop_link (end the live link). Returns blender_status.",
         {
             "path": string("Path to the Blender program (blender.exe) or to its folder; empty text clears it."),
@@ -67,7 +67,7 @@ domain! { "blender";
             "live_link": boolean("Default for the live link."),
             "scale": choice("Default export scale: meters (0.0254, the default) or source_units (1:1).", &["meters", "source_units"]),
             "detect": boolean("Search for Blender and report what is found."),
-            "install_addon": boolean("Install the Hammer Pro Bridge add-on."),
+            "install_addon": boolean("Install the Triphammer Bridge add-on."),
             "stop_link": boolean("End the current live link."),
         }, [];
     import_models_batch: Edit, "Import models in batch",
@@ -141,7 +141,7 @@ fn send_to_blender(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
         "blender": r.blender.map(|p| p.display().to_string()),
         "blender_found": found,
         "problem": r.problem,
-        "next": "edit in Blender, then save (export on save) or press Update in Hammer Pro; Hammer Pro picks the change up by itself, or call blender_pull",
+        "next": "edit in Blender, then save (export on save) or press Update in Triphammer; Triphammer picks the change up by itself, or call blender_pull",
     })))
 }
 

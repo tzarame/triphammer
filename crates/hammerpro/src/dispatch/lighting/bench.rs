@@ -21,7 +21,7 @@ struct Log;
 
 impl log::Log for Log {
     fn enabled(&self, m: &log::Metadata<'_>) -> bool {
-        m.target().starts_with("hammerpro")
+        m.target().starts_with("triphammer")
     }
 
     fn log(&self, r: &log::Record<'_>) {

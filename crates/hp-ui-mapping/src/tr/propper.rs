@@ -87,8 +87,8 @@ pub const TR: TrTable = &[
     ("propper.shape_auto", "Automatic", "Automatique"),
     (
         "propper.shape_auto_tip",
-        "The collision model when the model has one (the exact brushes of a prop made with Hammer Pro), else the render mesh.",
-        "Le modèle de collision quand le modèle en a un (les brushes exactes d'un prop fait avec Hammer Pro), sinon le maillage de rendu.",
+        "The collision model when the model has one (the exact brushes of a prop made with Triphammer), else the render mesh.",
+        "Le modèle de collision quand le modèle en a un (les brushes exactes d'un prop fait avec Triphammer), sinon le maillage de rendu.",
     ),
     ("propper.shape_collision", "Collision model", "Modèle de collision"),
     (

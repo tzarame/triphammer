@@ -1,14 +1,14 @@
 [package]
 name = "hammerpro"
-description = "Hammer Pro: a modern, fast level editor for Source engine maps (Garry's Mod first)."
+description = "Triphammer: a modern, fast level editor for Source engine maps (Garry's Mod first)."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 authors.workspace = true
-default-run = "hammerpro"
+default-run = "triphammer"
 
 [[bin]]
-name = "hammerpro"
+name = "triphammer"
 path = "src/main.rs"
 
 [dependencies]

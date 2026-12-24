@@ -159,14 +159,14 @@ pub(crate) fn show(app: &mut HammerProApp, ctx: &egui::Context) {
 pub(crate) const TR: hp_app::i18n::TrTable = &[
     (
         "particle_exit.question",
-        "Save changes to the particle document {0} before closing Hammer Pro?",
-        "Enregistrer les modifications du document de particules {0} avant de fermer Hammer Pro ?",
+        "Save changes to the particle document {0} before closing Triphammer?",
+        "Enregistrer les modifications du document de particules {0} avant de fermer Triphammer ?",
     ),
     ("particle_exit.files", "Particle files", "Fichiers de particules"),
     (
         "particle_exit.waiting",
-        "Choose where to save the particle file, or cancel the file dialog to keep Hammer Pro open.",
-        "Choisissez où enregistrer le fichier de particules, ou annulez la boîte de dialogue pour garder Hammer Pro ouvert.",
+        "Choose where to save the particle file, or cancel the file dialog to keep Triphammer open.",
+        "Choisissez où enregistrer le fichier de particules, ou annulez la boîte de dialogue pour garder Triphammer ouvert.",
     ),
 ];
 

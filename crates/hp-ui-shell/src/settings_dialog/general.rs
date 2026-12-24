@@ -85,6 +85,21 @@ impl SettingsDialog {
             }
             ui.end_row();
 
+            ui.label(t!("shell.settings.classic_look"));
+            let mut classic = state.settings.ui.classic_look;
+            if ui
+                .checkbox(&mut classic, t!("shell.settings.classic_look_on"))
+                .on_hover_text(t!("shell.settings.classic_look_tip"))
+                .changed()
+            {
+                state.settings.ui.classic_look = classic;
+                state.settings_dirty = true;
+                hp_app::theme::set_classic(classic);
+                hp_app::fonts::install(ui.ctx());
+                hp_app::theme::apply(ui.ctx(), state.settings.ui.theme, state.settings.ui.ui_scale);
+            }
+            ui.end_row();
+
             ui.label(t!("shell.settings.ui_scale"));
             ui.horizontal(|ui| {
                 let mut scale = self.ui_scale_edit.unwrap_or(state.settings.ui.ui_scale);
@@ -353,8 +368,10 @@ pub(super) fn reset(state: &mut AppState) {
     s.ui.ui_scale = d.ui_scale;
     s.ui.accent_color = d.accent_color;
     s.ui.monochrome = d.monochrome;
+    s.ui.classic_look = d.classic_look;
     hp_app::theme::set_accent(d.accent_color);
     hp_app::theme::set_monochrome(d.monochrome);
+    hp_app::theme::set_classic(d.classic_look);
     s.ui.background_image = d.background_image;
     s.ui.background_opacity = d.background_opacity;
     s.ui.background_offset = d.background_offset;
@@ -385,6 +402,13 @@ pub(crate) const TR: TrTable = &[
     ("shell.settings.theme_light", "Light", "Clair"),
     ("shell.settings.accent", "Accent color", "Couleur d'accent"),
     ("shell.settings.accent_none", "Default", "Par défaut"),
+    ("shell.settings.classic_look", "Look", "Apparence"),
+    ("shell.settings.classic_look_on", "Classic Triphammer look", "Apparence classique de Triphammer"),
+    (
+        "shell.settings.classic_look_tip",
+        "Use the fonts, colors and tighter spacing of the original Triphammer.",
+        "Utiliser les polices, les couleurs et l'espacement serré de Triphammer d'origine.",
+    ),
     ("shell.settings.monochrome", "Colors", "Couleurs"),
     ("shell.settings.monochrome_on", "Black and white interface", "Interface en noir et blanc"),
     (
@@ -398,15 +422,15 @@ pub(crate) const TR: TrTable = &[
     ("shell.settings.start_fullscreen", "Start maximized", "Démarrer agrandi"),
     (
         "shell.settings.start_fullscreen_tip",
-        "Hammer Pro opens maximized in the monitor's work area. The taskbar and window buttons stay visible. F11 (View > Maximize window) restores the previous window size and position or maximizes it again. Applied at the next start.",
-        "Hammer Pro s'ouvre agrandi dans la zone utile du moniteur. La barre des tâches et les boutons de fenêtre restent visibles. F11 (Affichage > Agrandir la fenêtre) restaure la taille et la position précédentes ou agrandit à nouveau la fenêtre. Appliqué au prochain démarrage.",
+        "Triphammer opens maximized in the monitor's work area. The taskbar and window buttons stay visible. F11 (View > Maximize window) restores the previous window size and position or maximizes it again. Applied at the next start.",
+        "Triphammer s'ouvre agrandi dans la zone utile du moniteur. La barre des tâches et les boutons de fenêtre restent visibles. F11 (Affichage > Agrandir la fenêtre) restaure la taille et la position précédentes ou agrandit à nouveau la fenêtre. Appliqué au prochain démarrage.",
     ),
     ("shell.settings.native_frames", "Native window frames", "Cadres de fenêtre natifs"),
     (
         "shell.settings.native_frames_tip",
-        "Use the title bars and frames of the system instead of Hammer Pro's, for remote desktop or window managers \
+        "Use the title bars and frames of the system instead of Triphammer's, for remote desktop or window managers \
          that have trouble with them. Applied at once.",
-        "Utilise les barres de titre et les cadres du système au lieu de ceux de Hammer Pro, pour le bureau à \
+        "Utilise les barres de titre et les cadres du système au lieu de ceux de Triphammer, pour le bureau à \
          distance ou les gestionnaires de fenêtres qui ont du mal avec eux. Appliqué tout de suite.",
     ),
     ("shell.settings.background", "Background image", "Image de fond"),

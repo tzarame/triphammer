@@ -17,12 +17,12 @@ domain! { "updates";
         preferences are changed with set_setting on the update.* keys.",
         {}, [];
     check_for_updates: Editor, "Check for updates",
-        "Ask GitHub, in the background, whether a newer Hammer Pro release exists (same as Help > Check for \
+        "Ask GitHub, in the background, whether a newer Triphammer release exists (same as Help > Check for \
         updates...). Answers at once; read the result with get_update_status a few seconds later. When one is \
         found, the update dialog opens for the user. Nothing is downloaded or installed.",
         {}, [];
     apply_update: Destructive, "Install the available update",
-        "Download the available update, then close Hammer Pro, replace the program and start it again. It \
+        "Download the available update, then close Triphammer, replace the program and start it again. It \
         interrupts the session (the user is asked to save unsaved maps first) and the connection to this MCP \
         server ends: run it only when the user explicitly asked to update now. Needs confirm: true, a found \
         update (check_for_updates, get_update_status shows status available) and no running compile. Ready made         builds exist for Windows only: on Linux and macOS it refuses and get_update_status gives the commands to         update the clone and build again (self_install false, source_update).",
@@ -79,6 +79,9 @@ fn get_update_status(state: &mut AppState, _a: &Args<'_>) -> R<ToolResult> {
 }
 
 fn check_for_updates(state: &mut AppState, _a: &Args<'_>) -> R<ToolResult> {
+    if !hp_app::runtime::update::UPDATES_ENABLED && !hp_update::api_url_overridden() {
+        return Err("this build of Triphammer has no update channel: update it from its source".to_owned());
+    }
     let rt = &mut state.runtime.update;
     let started = !rt.status.is_busy();
     if started {
@@ -94,7 +97,7 @@ fn check_for_updates(state: &mut AppState, _a: &Args<'_>) -> R<ToolResult> {
 fn apply_update(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     if a.opt_bool("confirm")? != Some(true) {
         return Err(
-            "confirm must be true; the update closes Hammer Pro, so run it only when the user explicitly asked for it"
+            "confirm must be true; the update closes Triphammer, so run it only when the user explicitly asked for it"
                 .to_owned(),
         );
     }
@@ -108,7 +111,7 @@ fn apply_update(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     if !rt.can_install() {
         return Err(match rt.status {
             UpdateStatus::Downloading => "the update is already downloading".to_owned(),
-            UpdateStatus::Ready => "the update is downloaded and Hammer Pro is about to restart".to_owned(),
+            UpdateStatus::Ready => "the update is downloaded and Triphammer is about to restart".to_owned(),
             _ if rt.latest.as_ref().is_some_and(|l| l.asset_name.is_none()) => t!("update.no_asset").to_owned(),
             _ => "no update is available: run check_for_updates, then get_update_status".to_owned(),
         });
@@ -121,7 +124,7 @@ fn apply_update(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     Ok(ToolResult::json(json!({
         "started": true,
         "version": version,
-        "next": "Hammer Pro downloads the update, closes and restarts by itself; this connection ends",
+        "next": "Triphammer downloads the update, closes and restarts by itself; this connection ends",
     })))
 }
 
@@ -139,7 +142,7 @@ mod tests {
         rt.latest = Some(UpdateInfo {
             tag: "v1.0.3".into(),
             version: "1.0.3".into(),
-            title: "Hammer Pro 1.0.3".into(),
+            title: "Triphammer 1.0.3".into(),
             notes: "- auto update".into(),
             page_url: "https://github.com/oracleidt/hammerpro/releases/tag/v1.0.3".into(),
             asset_name: asset.then(|| "HammerPro-1.0.3-windows.zip".to_owned()),
@@ -154,7 +157,7 @@ mod tests {
         let mut s = hp_app::testing::test_state();
         let v = ok(&mut s, "get_update_status", json!({}));
         assert_eq!(v["status"], "idle");
-        assert_eq!(v["check_on_startup"], true);
+        assert_eq!(v["check_on_startup"], false);
         assert_eq!(v["show_dialog"], true);
         assert_eq!(v["skipped_version"], "");
         assert_eq!(v["can_install"], false);
@@ -182,6 +185,11 @@ mod tests {
     fn checking_only_requests_a_check() {
         let _lang = hp_app::testing::lang_lock();
         let mut s = hp_app::testing::test_state();
+        if !hp_app::runtime::update::UPDATES_ENABLED && !hp_update::api_url_overridden() {
+            assert!(err(&mut s, "check_for_updates", json!({})).contains("no update channel"));
+            assert_eq!(s.runtime.update.check_requested, None);
+            return;
+        }
         let v = ok(&mut s, "check_for_updates", json!({}));
         assert_eq!(v["started"], true);
         assert_eq!(s.runtime.update.check_requested, Some(true));

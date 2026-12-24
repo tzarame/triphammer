@@ -587,18 +587,18 @@ const TR: TrTable = &[
     ("gpu.notice_settings", "Open the settings", "Ouvrir les réglages"),
     (
         "gpu.notice_software",
-        "Hammer Pro is drawing with {0}, a software renderer that runs on the processor: the editor is slow and uses a lot of CPU. Install or update the driver of your graphics card (from the NVIDIA, AMD or Intel website), then start Hammer Pro again. If the card is installed, pick it in Settings, Rendering, Graphics card.",
-        "Hammer Pro dessine avec {0}, un rendu logiciel qui tourne sur le processeur : l'éditeur est lent et utilise beaucoup le CPU. Installez ou mettez à jour le pilote de votre carte graphique (sur le site de NVIDIA, AMD ou Intel), puis relancez Hammer Pro. Si la carte est installée, choisissez-la dans Réglages, Rendu, Carte graphique.",
+        "Triphammer is drawing with {0}, a software renderer that runs on the processor: the editor is slow and uses a lot of CPU. Install or update the driver of your graphics card (from the NVIDIA, AMD or Intel website), then start Triphammer again. If the card is installed, pick it in Settings, Rendering, Graphics card.",
+        "Triphammer dessine avec {0}, un rendu logiciel qui tourne sur le processeur : l'éditeur est lent et utilise beaucoup le CPU. Installez ou mettez à jour le pilote de votre carte graphique (sur le site de NVIDIA, AMD ou Intel), puis relancez Triphammer. Si la carte est installée, choisissez-la dans Réglages, Rendu, Carte graphique.",
     ),
     (
         "gpu.notice_integrated",
-        "Hammer Pro is drawing with the integrated graphics {0} while this computer also has {1}. Pick {1} in Settings, Rendering, Graphics card, then start Hammer Pro again. On a laptop you can also set Hammer Pro to High performance in Windows Settings, System, Display, Graphics.",
-        "Hammer Pro dessine avec la puce graphique intégrée {0} alors que cet ordinateur a aussi {1}. Choisissez {1} dans Réglages, Rendu, Carte graphique, puis relancez Hammer Pro. Sur un portable, vous pouvez aussi régler Hammer Pro sur Performances élevées dans Paramètres Windows, Système, Écran, Graphiques.",
+        "Triphammer is drawing with the integrated graphics {0} while this computer also has {1}. Pick {1} in Settings, Rendering, Graphics card, then start Triphammer again. On a laptop you can also set Triphammer to High performance in Windows Settings, System, Display, Graphics.",
+        "Triphammer dessine avec la puce graphique intégrée {0} alors que cet ordinateur a aussi {1}. Choisissez {1} dans Réglages, Rendu, Carte graphique, puis relancez Triphammer. Sur un portable, vous pouvez aussi régler Triphammer sur Performances élevées dans Paramètres Windows, Système, Écran, Graphiques.",
     ),
     (
         "gpu.fallback",
-        "{0} could not start on this graphics card: Hammer Pro uses {1} from now on (Settings, Rendering, Graphics API)",
-        "{0} n'a pas pu démarrer sur cette carte graphique : Hammer Pro utilise {1} désormais (Réglages, Rendu, API graphique)",
+        "{0} could not start on this graphics card: Triphammer uses {1} from now on (Settings, Rendering, Graphics API)",
+        "{0} n'a pas pu démarrer sur cette carte graphique : Triphammer utilise {1} désormais (Réglages, Rendu, API graphique)",
     ),
     (
         "gpu.wanted_missing",

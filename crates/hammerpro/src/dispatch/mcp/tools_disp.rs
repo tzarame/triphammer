@@ -98,7 +98,7 @@ domain! { "displacements";
     set_displacement_flags: Edit, "Displacement flags",
         "Switch the collision flags of displacements (no physics, no hull (player) and no ray collisions, written \
         to the map like Hammer and honoured by the compiler) and whether they cast shadows when the map is lit \
-        (cast_shadows, Hammer Pro's compiler; they are still lit).",
+        (cast_shadows, Triphammer's compiler; they are still lit).",
         {
             "faces": faces("Faces (default: the selected displacements)."), "ids": target_ids(), "solid_ids": target_solid_ids(),
             "no_physics": boolean("No physics collisions."), "no_hull": boolean("No player and NPC collisions."), "no_ray": boolean("No bullet collisions."),
@@ -418,7 +418,7 @@ pub(crate) fn run_stroke(
 fn stroke_displacement(state: &mut AppState, a: &Args<'_>) -> R<Outcome> {
     let stroke = stroke_of(state, a)?;
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     Ok(Outcome::AppFn(AppFn(Box::new(move |app, _ctx| run_stroke(&mut app.tools, &mut app.state, &stroke)))))
 }
@@ -464,7 +464,7 @@ fn terrain_displacements(state: &mut AppState, a: &Args<'_>) -> R<Outcome> {
     let min = a.opt_f64("min", -1024.0, 1024.0)?;
     let max = a.opt_f64("max", -1024.0, 1024.0)?;
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     Ok(Outcome::AppFn(AppFn(Box::new(move |app, _ctx| {
         let base = app
@@ -669,7 +669,7 @@ pub(super) fn with_faces_selected<T>(
     f: impl FnOnce(&mut AppState) -> T,
 ) -> R<T> {
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     let objs = state.doc.selected_objects();
     let old_faces = state.doc.selected_faces();

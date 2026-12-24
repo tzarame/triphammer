@@ -229,8 +229,8 @@ pub(crate) const TR: TrTable = &[
     ),
     (
         "shell.lighting.pause_minimized_tip",
-        "Stops the bakes and relights while Hammer Pro is minimized and takes them up again when the window comes back.",
-        "Arrête les précalculs et les mises à jour pendant que Hammer Pro est réduit et les reprend au retour de la fenêtre.",
+        "Stops the bakes and relights while Triphammer is minimized and takes them up again when the window comes back.",
+        "Arrête les précalculs et les mises à jour pendant que Triphammer est réduit et les reprend au retour de la fenêtre.",
     ),
     (
         "shell.lighting.pause_unfocused",
@@ -239,8 +239,8 @@ pub(crate) const TR: TrTable = &[
     ),
     (
         "shell.lighting.pause_unfocused_tip",
-        "Stops the bakes and relights while you work in another program (the game, for example) and takes them up again when you come back to Hammer Pro.",
-        "Arrête les précalculs et les mises à jour pendant que vous travaillez dans un autre programme (le jeu, par exemple) et les reprend quand vous revenez dans Hammer Pro.",
+        "Stops the bakes and relights while you work in another program (the game, for example) and takes them up again when you come back to Triphammer.",
+        "Arrête les précalculs et les mises à jour pendant que vous travaillez dans un autre programme (le jeu, par exemple) et les reprend quand vous revenez dans Triphammer.",
     ),
     ("shell.lighting.drag_pause", "Relight a dragged light after", "Recalculer une lumière déplacée après"),
     (

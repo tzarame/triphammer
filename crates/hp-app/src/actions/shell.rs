@@ -104,7 +104,7 @@ action_list! { shell_actions {
 
     KeyboardShortcuts => "keyboard_shortcuts", Help, HelpDocs, sc(NONE, Key::F1), Ready;
     OpenDocs => "open_docs", Help, HelpDocs, None, Ready;
-    ReportIssue => "report_issue", Help, HelpSupport, None, Ready;
+    ReportIssue => "report_issue", Help, Hidden, None, Ready;
     About => "about", Help, HelpAbout, None, Ready;
     FaceSelectionBack => "face_selection_back", Edit, EditFaceHistory, sc(ALT, Key::Z), Ready;
     FaceSelectionForward => "face_selection_forward", Edit, EditFaceHistory, sc(ALT, Key::Y), Ready;

@@ -69,6 +69,15 @@ impl Shell {
         toolbar::toolbar(ui, state);
     }
 
+    pub fn toolbar_with_options(
+        &mut self,
+        ui: &mut egui::Ui,
+        state: &mut AppState,
+        options: impl FnMut(&mut egui::Ui, &mut AppState),
+    ) {
+        toolbar::toolbar_with_options(ui, state, options);
+    }
+
     pub fn tool_strip(&mut self, ui: &mut egui::Ui, state: &mut AppState) -> Option<egui::Rect> {
         tool_strip::tool_strip(ui, state)
     }

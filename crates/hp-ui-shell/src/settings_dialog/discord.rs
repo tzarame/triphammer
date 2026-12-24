@@ -153,11 +153,11 @@ pub(crate) const TR: TrTable = &[
     ),
     ("shell.discord.application", "Discord application", "Application Discord"),
     ("shell.discord.app_id", "Discord application ID", "ID de l'application Discord"),
-    ("shell.discord.app_id_hint", "Hammer Pro (built in)", "Hammer Pro (intégré)"),
+    ("shell.discord.app_id_hint", "Triphammer (built in)", "Triphammer (intégré)"),
     (
         "shell.discord.app_id_tip",
-        "Empty: Hammer Pro's own Discord application is used. Paste the ID of your own application only to replace it.",
-        "Vide : l'application Discord de Hammer Pro est utilisée. Collez l'ID de votre propre application seulement pour la remplacer.",
+        "Empty: Triphammer's own Discord application is used. Paste the ID of your own application only to replace it.",
+        "Vide : l'application Discord de Triphammer est utilisée. Collez l'ID de votre propre application seulement pour la remplacer.",
     ),
     ("shell.discord.status", "Status:", "État :"),
     ("shell.discord.status_off", "Off in automated runs", "Désactivé pendant les exécutions automatisées"),
@@ -180,7 +180,7 @@ pub(crate) const TR: TrTable = &[
         "Connecté : votre activité est affichée sur Discord",
     ),
     ("shell.discord.status_refused", "Discord refused the connection", "Discord a refusé la connexion"),
-    ("shell.discord.project_url", "\"Get Hammer Pro\" button link", "Lien du bouton « Obtenir Hammer Pro »"),
+    ("shell.discord.project_url", "\"Get Triphammer\" button link", "Lien du bouton « Obtenir Triphammer »"),
     (
         "shell.discord.project_url_tip",
         "Optional web page (https://...) shown as a button under the activity; empty: no button",
@@ -205,7 +205,7 @@ pub(crate) const TR: TrTable = &[
     ("shell.discord.activity_editing_hidden", "Editing a map", "Édite une map"),
     ("shell.discord.activity_no_map", "No map open", "Aucune map ouverte"),
     ("shell.discord.activity_compiling", "Compiling...", "Compilation..."),
-    ("shell.discord.activity_button", "Get Hammer Pro", "Obtenir Hammer Pro"),
+    ("shell.discord.activity_button", "Get Triphammer", "Obtenir Triphammer"),
 ];
 
 #[cfg(test)]

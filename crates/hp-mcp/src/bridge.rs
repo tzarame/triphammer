@@ -42,7 +42,7 @@ pub fn run_stdio_with(options: BridgeOptions) -> i32 {
     match run(stdin.lock(), stdout.lock(), options) {
         Ok(()) => 0,
         Err(e) => {
-            let _ = writeln!(io::stderr(), "hammer-pro mcp bridge: {e}");
+            let _ = writeln!(io::stderr(), "triphammer mcp bridge: {e}");
             1
         }
     }
@@ -74,7 +74,7 @@ impl Link {
         let addr = SocketAddr::from((Ipv4Addr::LOCALHOST, record.port));
         let (pid, port) = (record.pid, record.port);
         let fail =
-            |e: &dyn std::fmt::Display| format!("Cannot reach the Hammer Pro window (process {pid}, port {port}): {e}");
+            |e: &dyn std::fmt::Display| format!("Cannot reach the Triphammer window (process {pid}, port {port}): {e}");
         let stream = TcpStream::connect_timeout(&addr, options.connect_timeout).map_err(|e| fail(&e))?;
         stream.set_read_timeout(Some(options.call_timeout)).map_err(|e| fail(&e))?;
         let _ = stream.set_nodelay(true);
@@ -91,7 +91,7 @@ impl Link {
             json!({
                 "protocolVersion": version,
                 "capabilities": {},
-                "clientInfo": { "name": "hammer-pro-bridge", "version": crate::VERSION },
+                "clientInfo": { "name": "triphammer-bridge", "version": crate::VERSION },
             }),
         )?;
         if init.get("result").is_none() {
@@ -118,9 +118,9 @@ impl Link {
         self.next_id += 1;
         let pid = self.record.pid;
         self.send(&protocol::request(json!(id), method, params))
-            .map_err(|e| format!("Lost the connection to Hammer Pro (process {pid}): {e}"))?;
+            .map_err(|e| format!("Lost the connection to Triphammer (process {pid}): {e}"))?;
         loop {
-            let msg = self.recv().map_err(|e| format!("Lost the connection to Hammer Pro (process {pid}): {e}"))?;
+            let msg = self.recv().map_err(|e| format!("Lost the connection to Triphammer (process {pid}): {e}"))?;
             if msg.get("id") == Some(&json!(id)) {
                 return Ok(msg);
             }
@@ -143,7 +143,7 @@ impl BridgeHost {
         match self.options.pinned {
             Some(pid) => live.into_iter().find(|r| r.pid == pid).ok_or_else(|| {
                 format!(
-                    "The Hammer Pro window with process id {pid} does not have MCP switched on (or is closed). Call \
+                    "The Triphammer window with process id {pid} does not have MCP switched on (or is closed). Call \
                      list_instances, then use_instance."
                 )
             }),
@@ -160,7 +160,7 @@ impl BridgeHost {
         if self.link.is_none() {
             let record = self.choose()?;
             let link = Link::open(record, version, &self.options)?;
-            let _ = writeln!(io::stderr(), "hammer-pro mcp bridge: connected to process {}", link.record.pid);
+            let _ = writeln!(io::stderr(), "triphammer mcp bridge: connected to process {}", link.record.pid);
             self.link = Some(link);
         }
         self.link.as_mut().ok_or_else(|| crate::NO_INSTANCE_TEXT.to_owned())
@@ -183,7 +183,7 @@ impl BridgeHost {
                 if attempts < 2 {
                     continue;
                 }
-                return ToolResult::error(format!("Lost the connection to Hammer Pro (process {pid})."));
+                return ToolResult::error(format!("Lost the connection to Triphammer (process {pid})."));
             }
             let answer = loop {
                 match link.recv() {
@@ -195,13 +195,13 @@ impl BridgeHost {
             return match answer {
                 Err(e) => {
                     self.link = None;
-                    ToolResult::error(format!("Lost the connection to Hammer Pro (process {pid}) during {name}: {e}"))
+                    ToolResult::error(format!("Lost the connection to Triphammer (process {pid}) during {name}: {e}"))
                 }
                 Ok(msg) => match msg.get("result").and_then(ToolResult::from_value) {
                     Some(result) => result,
                     None => {
                         let text = msg.pointer("/error/message").and_then(Value::as_str).unwrap_or("no result");
-                        ToolResult::error(format!("Hammer Pro answered with an error: {text}"))
+                        ToolResult::error(format!("Triphammer answered with an error: {text}"))
                     }
                 },
             };

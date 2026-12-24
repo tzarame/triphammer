@@ -117,7 +117,7 @@ impl MakeError {
             MakeError::Refused(ids) => {
                 format!("{} brush(es) seal the map ({ids:?}): nothing converted (sealing: \"refuse\")", ids.len())
             }
-            MakeError::Busy => "Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned(),
+            MakeError::Busy => "Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned(),
             MakeError::Edit(e) => e.clone(),
         }
     }

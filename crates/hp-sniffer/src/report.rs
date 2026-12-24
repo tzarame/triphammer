@@ -224,7 +224,7 @@ impl SniffReport {
         line("BSP Sniffer report (Garry's Mod only)".to_owned());
         line(format!("server: {} ({})", self.server_name, self.address));
         line(format!(
-            "map: {}   game process: {}   64 bit: {}   VAC secure server: {}   -insecure: {}   launched by Hammer Pro: {}",
+            "map: {}   game process: {}   64 bit: {}   VAC secure server: {}   -insecure: {}   launched by Triphammer: {}",
             self.map,
             self.game_pid.map(|p| p.to_string()).unwrap_or_else(|| "-".to_owned()),
             self.game_is_64bit.map(|b| b.to_string()).unwrap_or_else(|| "?".to_owned()),
@@ -235,7 +235,7 @@ impl SniffReport {
         if self.unprotect.protected() {
             let u = &self.unprotect;
             line(format!(
-                "protected map (Hammer Pro protector): {} scrambled material names, {} guessed from the loaded materials ({} ambiguous), {} unresolved (renamed custom materials cannot be named)",
+                "protected map (Triphammer protector): {} scrambled material names, {} guessed from the loaded materials ({} ambiguous), {} unresolved (renamed custom materials cannot be named)",
                 u.garbage_names, u.guessed, u.guess_ambiguous, u.unresolved
             ));
             if let Some(w) = &u.watermark {
@@ -363,7 +363,7 @@ impl SniffReport {
             ));
         }
         line(format!(
-            "map file setting: {}   map file reads by Hammer Pro: {}",
+            "map file setting: {}   map file reads by Triphammer: {}",
             if self.map_file_mode.is_empty() { "compare" } else { &self.map_file_mode },
             self.map_file_opens
         ));

@@ -480,7 +480,7 @@ pub enum SettingValue {
 }
 
 pub fn default_output_dir() -> PathBuf {
-    dirs::cache_dir().unwrap_or_else(std::env::temp_dir).join("HammerPro").join("sniffer")
+    dirs::cache_dir().unwrap_or_else(std::env::temp_dir).join("Triphammer").join("sniffer")
 }
 
 pub fn local_map_of(text: &str) -> Option<String> {

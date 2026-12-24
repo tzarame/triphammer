@@ -102,7 +102,7 @@ impl HammerProApp {
         rt.device_losses += 1;
         rt.last_device_loss = Some(reason.to_owned());
         if too_many(&mut self.gpu.losses, Instant::now()) {
-            log::error!("the graphics device was lost {} times in two minutes: Hammer Pro restarts", MAX_LOSSES + 1);
+            log::error!("the graphics device was lost {} times in two minutes: Triphammer restarts", MAX_LOSSES + 1);
             self.gpu_lost_exit(reason);
             return;
         }

@@ -272,7 +272,7 @@ fn glb(model: &Model) -> Vec<u8> {
     align4(&mut bin, 0);
     let node_ids: Vec<usize> = (0..nodes.len()).collect();
     let mut doc = json!({
-        "asset": { "version": "2.0", "generator": "Hammer Pro" },
+        "asset": { "version": "2.0", "generator": "Triphammer" },
         "scene": 0,
         "scenes": [{ "nodes": node_ids }],
         "nodes": nodes,
@@ -304,8 +304,8 @@ fn glb(model: &Model) -> Vec<u8> {
 }
 
 fn obj_files(model: &Model, stem: &str) -> Vec<ExportFile> {
-    let mut obj = String::from("# Exported by Hammer Pro (meters, Y up)\n");
-    let mut mtl = String::from("# Exported by Hammer Pro\n");
+    let mut obj = String::from("# Exported by Triphammer (meters, Y up)\n");
+    let mut mtl = String::from("# Exported by Triphammer\n");
     let _ = writeln!(obj, "mtllib {stem}.mtl");
     let mut files = Vec::new();
     for &index in &used_materials(model) {
@@ -525,7 +525,7 @@ fn fbx_files(model: &Model, stem: &str) -> Vec<ExportFile> {
     w.node("FBXHeaderExtension", &[], |w| {
         w.node("FBXHeaderVersion", &[P::I(1003)], |_| {});
         w.node("FBXVersion", &[P::I(7400)], |_| {});
-        w.node("Creator", &[P::S("Hammer Pro")], |_| {});
+        w.node("Creator", &[P::S("Triphammer")], |_| {});
     });
     w.node("GlobalSettings", &[], |w| {
         w.node("Version", &[P::I(1000)], |_| {});

@@ -226,8 +226,8 @@ pub(crate) const TR: TrTable = &[
     ("shell.game.game_not_found", "This folder has no gameinfo.txt.", "Ce dossier n'a pas de gameinfo.txt."),
     (
         "shell.game.game_unsupported",
-        "Hammer Pro cannot compile maps for the game of this folder ({0}): choose another folder.",
-        "Hammer Pro ne peut pas compiler de maps pour le jeu de ce dossier ({0}) : choisissez un autre dossier.",
+        "Triphammer cannot compile maps for the game of this folder ({0}): choose another folder.",
+        "Triphammer ne peut pas compiler de maps pour le jeu de ce dossier ({0}) : choisissez un autre dossier.",
     ),
     ("shell.game.game_found", "Found: {0}", "Trouvé : {0}"),
     (
@@ -405,8 +405,8 @@ pub(crate) const TR: TrTable = &[
     ("shell.game.apps_bad", "\"{0}\" is not a Steam AppID (a number)", "« {0} » n'est pas un AppID Steam (un nombre)"),
     (
         "shell.game.apps_tip",
-        "Hammer Pro finds each game in your Steam libraries (libraryfolders.vdf and appmanifest_<AppID>.acf) and mounts what its gameinfo.txt lists, after the content of the map's game, in this order. The browsers, the 3D view and the compile use it.",
-        "Hammer Pro trouve chaque jeu dans vos bibliothèques Steam (libraryfolders.vdf et appmanifest_<AppID>.acf) et monte ce que liste son gameinfo.txt, après le contenu du jeu de la map, dans cet ordre. Les navigateurs, la vue 3D et la compilation l'utilisent.",
+        "Triphammer finds each game in your Steam libraries (libraryfolders.vdf and appmanifest_<AppID>.acf) and mounts what its gameinfo.txt lists, after the content of the map's game, in this order. The browsers, the 3D view and the compile use it.",
+        "Triphammer trouve chaque jeu dans vos bibliothèques Steam (libraryfolders.vdf et appmanifest_<AppID>.acf) et monte ce que liste son gameinfo.txt, après le contenu du jeu de la map, dans cet ordre. Les navigateurs, la vue 3D et la compilation l'utilisent.",
     ),
     (
         "shell.game.extra_dirs_empty",
@@ -434,13 +434,13 @@ pub(crate) const TR: TrTable = &[
     ("shell.game.fgd_filter", "Entity definitions", "Définitions d'entités"),
     ("shell.game.reloading", "Reloading game content...", "Rechargement du contenu du jeu..."),
     ("shell.game.testing", "Testing in game", "Tests en jeu"),
-    ("shell.game.bridge_installed", "Hammer Pro bridge: installed", "Pont Hammer Pro : installé"),
-    ("shell.game.bridge_missing", "Hammer Pro bridge: not installed", "Pont Hammer Pro : non installé"),
-    ("shell.game.bridge_unknown", "Hammer Pro bridge: no game folder", "Pont Hammer Pro : aucun dossier de jeu"),
+    ("shell.game.bridge_installed", "Triphammer bridge: installed", "Pont Triphammer : installé"),
+    ("shell.game.bridge_missing", "Triphammer bridge: not installed", "Pont Triphammer : non installé"),
+    ("shell.game.bridge_unknown", "Triphammer bridge: no game folder", "Pont Triphammer : aucun dossier de jeu"),
     (
         "shell.game.bridge_tip",
-        "A small addon in garrysmod/addons/hammerpro_bridge that lets Hammer Pro place you at the editor camera and import the props you arrange in game. It is never packed into your maps.",
-        "Un petit addon dans garrysmod/addons/hammerpro_bridge qui permet à Hammer Pro de vous placer à la caméra de l'éditeur et d'importer les props que vous disposez en jeu. Il n'est jamais inclus dans vos maps.",
+        "A small addon in garrysmod/addons/hammerpro_bridge that lets Triphammer place you at the editor camera and import the props you arrange in game. It is never packed into your maps.",
+        "Un petit addon dans garrysmod/addons/hammerpro_bridge qui permet à Triphammer de vous placer à la caméra de l'éditeur et d'importer les props que vous disposez en jeu. Il n'est jamais inclus dans vos maps.",
     ),
     ("shell.game.bridge_install", "Install", "Installer"),
     ("shell.game.bridge_update", "Update", "Mettre à jour"),

@@ -697,6 +697,7 @@ impl SettingsDialog {
                         self.reset_page(state, self.tab);
                         if self.tab == SettingsTab::General {
                             self.ui_scale_edit = None;
+                            hp_app::fonts::install(ui.ctx());
                             hp_app::theme::apply(ui.ctx(), state.settings.ui.theme, state.settings.ui.ui_scale);
                         }
                         self.confirm_reset = None;

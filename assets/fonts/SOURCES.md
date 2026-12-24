@@ -12,3 +12,11 @@ FontTools available. The directory must contain `fluent.ttf`, `fluent.json`,
 Sources: [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons)
 and [Tabler Icons](https://github.com/tabler/tabler-icons), whose pinned webfont
 is distributed in `@tabler/icons-webfont@3.50.0/dist/fonts/tabler-icons.ttf`.
+
+# UI text fonts
+
+`IBMPlexSans-Regular.ttf` and `IBMPlexMono-Regular.ttf` are the unmodified files
+from [IBM Plex](https://github.com/IBM/plex) (`packages/plex-sans` and
+`packages/plex-mono`, `fonts/complete/ttf`), under the SIL Open Font License 1.1
+in `IBMPlex-OFL.txt`. "Plex" is a reserved font name: do not ship edited copies
+under it.

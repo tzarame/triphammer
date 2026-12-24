@@ -124,13 +124,13 @@ pub(crate) const TR: hp_app::i18n::TrTable = &[
     ),
     (
         "team.refusal.host_newer",
-        "The host uses a newer Hammer Pro. Update Hammer Pro to join",
-        "L'hôte utilise un Hammer Pro plus récent. Mets à jour Hammer Pro pour rejoindre",
+        "The host uses a newer Triphammer. Update Triphammer to join",
+        "L'hôte utilise un Triphammer plus récent. Mets à jour Triphammer pour rejoindre",
     ),
     (
         "team.refusal.invitation_newer",
-        "This invitation needs a newer Hammer Pro. Update Hammer Pro to join",
-        "Cette invitation demande un Hammer Pro plus récent. Mets à jour Hammer Pro pour rejoindre",
+        "This invitation needs a newer Triphammer. Update Triphammer to join",
+        "Cette invitation demande un Triphammer plus récent. Mets à jour Triphammer pour rejoindre",
     ),
     (
         "team.refusal.replaced",

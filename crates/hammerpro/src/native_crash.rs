@@ -209,7 +209,7 @@ pub fn compile_out_of_memory_lines(step: &str, size: usize, frames: &[String]) -
         out.push(format!("Error: out of memory in: {}", ours.join(" < ")));
     }
     out.push(
-        "Error: one part of the map is probably far bigger than the rest (a huge or broken face, a very fine lightmap scale, a corrupted displacement) or the computer is short of memory. Send this compile log to the Hammer Pro developers so the step can be fixed."
+        "Error: one part of the map is probably far bigger than the rest (a huge or broken face, a very fine lightmap scale, a corrupted displacement) or the computer is short of memory. Send this compile log to the Triphammer developers so the step can be fixed."
             .to_owned(),
     );
     out
@@ -600,7 +600,7 @@ pub fn event_matches(xml: &str, pid: u32) -> Option<String> {
         let d = d.trim().to_ascii_lowercase();
         d == hex || d == format!("0x{hex}") || d == pid.to_string()
     });
-    let ours = data.iter().any(|d| d.to_ascii_lowercase().contains("hammerpro"));
+    let ours = data.iter().any(|d| d.to_ascii_lowercase().contains("triphammer"));
     if !pid_hit || !ours {
         return None;
     }
@@ -1178,7 +1178,7 @@ mod tests {
     fn a_freeze_is_logged_as_one_readable_line() {
         let line = freeze_line(2350, "render_3d > assets");
         assert_eq!(line, "The window did not answer for 2.4 s while: render_3d > assets");
-        assert!(!freeze_line(800, "a \n hammerpro.exe+0x12").contains('\n'), "the stack never reaches the log panel");
+        assert!(!freeze_line(800, "a \n triphammer.exe+0x12").contains('\n'), "the stack never reaches the log panel");
         assert!(freeze_line(5000, "").ends_with("while: (no span)"));
     }
 
@@ -1242,7 +1242,7 @@ mod tests {
         let frames = current_stack();
         assert!(frames.len() >= 3, "{frames:?}");
         let text = frames_text(&frames);
-        assert!(text.contains("hammerpro") && text.contains("+0x"), "{text}");
+        assert!(text.contains("triphammer") && text.contains("+0x"), "{text}");
         assert!(text.contains("RtlUserThreadStart") || text.contains("BaseThreadInitThunk"), "{text}");
     }
 
@@ -1305,7 +1305,7 @@ mod tests {
                 .and_then(|p| std::fs::read_to_string(p).ok())
                 .unwrap_or_else(|| panic!("{kind}: no report in {files:?}: {}", String::from_utf8_lossy(&out.stderr)));
             assert!(report.contains(expected), "{kind}: {report}");
-            assert!(report.contains("hammerpro") && report.contains("+0x"), "{kind}: {report}");
+            assert!(report.contains("triphammer") && report.contains("+0x"), "{kind}: {report}");
             assert!(report.contains("map child.vmf") && report.contains("testing a native crash"), "{kind}: {report}");
             assert!(report.contains("memory: process"), "{kind}: {report}");
             if kind == "access" {
@@ -1344,14 +1344,14 @@ mod tests {
 
     #[test]
     fn windows_events_are_matched_by_process() {
-        let crash = "<System><EventID Qualifiers='0'>1000</EventID></System><EventData><Data>hammerpro.exe</Data>\
+        let crash = "<System><EventID Qualifiers='0'>1000</EventID></System><EventData><Data>triphammer.exe</Data>\
             <Data>2.2.4.0</Data><Data>0x0</Data><Data>nvoglv64.dll</Data><Data>31.0.15.1</Data><Data>0x0</Data>\
             <Data>0xc0000005</Data><Data>0x12345</Data><Data>0x3e84</Data><Data>01dd</Data>\
-            <Data>C:\\HammerPro\\hammerpro.exe</Data></EventData>";
+            <Data>C:\\HammerPro\\triphammer.exe</Data></EventData>";
         let text = event_matches(crash, 0x3e84).expect("matched");
         assert!(text.contains("0xc0000005") && text.contains("nvoglv64.dll") && text.contains("0x12345"), "{text}");
         assert_eq!(event_matches(crash, 0x3e85), None);
-        let hang = "<System><EventID Qualifiers='0'>1002</EventID></System><EventData><Data>hammerpro.exe</Data>\
+        let hang = "<System><EventID Qualifiers='0'>1002</EventID></System><EventData><Data>triphammer.exe</Data>\
             <Data>2.2.4.0</Data><Data>3e84</Data></EventData>";
         assert!(event_matches(hang, 0x3e84).unwrap().contains("stopped answering"));
     }

@@ -649,7 +649,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("hammerpro_crash_dialog_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let _cleanup = Cleanup(dir.clone());
-        let report = crate::crash::write_report(&dir, "Hammer Pro crash report\nmessage: boom\n").unwrap();
+        let report = crate::crash::write_report(&dir, "Triphammer crash report\nmessage: boom\n").unwrap();
         let crash = crate::crash::PendingCrash { report: report.clone(), emergency_save: None, original: None };
         let mut controls = Vec::new();
         for _ in 0..3 {
@@ -670,7 +670,7 @@ mod tests {
         crash_frame(&ctx, &crash, vec![Event::PointerMoved(at)]);
         let (answer, _, copied) = crash_frame(&ctx, &crash, vec![press(true), press(false)]);
         assert_eq!(answer, CrashAnswer::Open, "copying keeps the report shown");
-        assert_eq!(copied.as_deref(), Some("Hammer Pro crash report\nmessage: boom\n"));
+        assert_eq!(copied.as_deref(), Some("Triphammer crash report\nmessage: boom\n"));
         let (_, controls, _) = crash_frame(&ctx, &crash, vec![]);
         assert!(controls.iter().any(|(l, _)| is(l, "app.crash_copied")), "{controls:?}");
         std::fs::remove_file(&report).unwrap();

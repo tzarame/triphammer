@@ -630,7 +630,7 @@ frame_cap_refresh = false",
         assert_eq!(RenderSettings::default().graphics_backend, GraphicsBackend::Auto);
         let old: RenderSettings = toml::from_str("vsync = true").expect("parse");
         assert_eq!(old.graphics_backend, GraphicsBackend::Auto);
-        assert_eq!(old.dx12_compiler, Dx12Compiler::Dxc, "DXC is the default since it ships with Hammer Pro");
+        assert_eq!(old.dx12_compiler, Dx12Compiler::Dxc, "DXC is the default since it ships with Triphammer");
         let dxc: RenderSettings = toml::from_str("dx12_compiler = \"Dxc\"").expect("parse");
         assert_eq!(dxc.dx12_compiler, Dx12Compiler::Dxc);
         assert_eq!(Dx12Compiler::ALL.map(Dx12Compiler::id), ["Fxc", "Dxc"]);

@@ -95,7 +95,7 @@ impl ObjLayout {
 
     fn header(self) -> String {
         format!(
-            "# Exported by Hammer Pro ({}, {} up)",
+            "# Exported by Triphammer ({}, {} up)",
             if self.meters { "meters" } else { "Source units" },
             if self.z_up { "Z" } else { "Y" }
         )
@@ -263,7 +263,7 @@ fn obj_name(name: &str) -> String {
 }
 
 pub fn write_mtl(out: &mut impl Write, input: &ObjInput) -> io::Result<()> {
-    writeln!(out, "# Exported by Hammer Pro")?;
+    writeln!(out, "# Exported by Triphammer")?;
     for (name, _) in &input.materials {
         if is_tool(name) {
             continue;
@@ -303,7 +303,7 @@ mod tests {
         let stats = write_obj(&mut text, &input, "room.mtl").expect("write");
         let text = String::from_utf8(text).expect("utf8");
         assert!(stats.faces > 0 && stats.triangles >= stats.faces, "{stats:?}");
-        assert!(text.starts_with("# Exported by Hammer Pro"));
+        assert!(text.starts_with("# Exported by Triphammer"));
         assert!(text.contains("mtllib room.mtl"));
         let (v, vt, vn) = (
             text.lines().filter(|l| l.starts_with("v ")).count(),

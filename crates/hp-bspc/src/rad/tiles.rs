@@ -58,7 +58,7 @@ impl Spill {
         let mut error = None;
         for _ in 0..16 {
             let id = NEXT.fetch_add(1, Ordering::Relaxed);
-            let path = std::env::temp_dir().join(format!("hammerpro-light-tiles-{}-{id}.tmp", std::process::id()));
+            let path = std::env::temp_dir().join(format!("triphammer-light-tiles-{}-{id}.tmp", std::process::id()));
             let mut options = OpenOptions::new();
             options.read(true).write(true).create_new(true);
             #[cfg(windows)]

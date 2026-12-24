@@ -430,8 +430,8 @@ pub const TR: TrTable = &[
     ("vtf.status.vmt_created", "Material created: {0}.", "Matériau créé : {0}."),
     (
         "vtf.status.external_opened",
-        "Opened in {0}: {1}. Saving there updates Hammer Pro.",
-        "Ouvert dans {0} : {1}. Enregistrer là-bas met Hammer Pro à jour.",
+        "Opened in {0}: {1}. Saving there updates Triphammer.",
+        "Ouvert dans {0} : {1}. Enregistrer là-bas met Triphammer à jour.",
     ),
     (
         "vtf.status.external_synced",

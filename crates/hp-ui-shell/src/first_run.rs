@@ -282,9 +282,9 @@ fn content_step(ui: &mut Ui, state: &mut AppState, jobs: &mut GameJobs) {
 }
 
 pub(crate) const TR: hp_app::i18n::TrTable = &[
-    ("shell.wizard.title", "Hammer Pro setup", "Configuration de Hammer Pro"),
+    ("shell.wizard.title", "Triphammer setup", "Configuration de Triphammer"),
     ("shell.wizard.step", "Step {0} of {1}", "Étape {0} sur {1}"),
-    ("shell.wizard.welcome", "Welcome to Hammer Pro!", "Bienvenue dans Hammer Pro !"),
+    ("shell.wizard.welcome", "Welcome to Triphammer!", "Bienvenue dans Triphammer !"),
     ("shell.wizard.language_intro", "Choose the language of the interface.", "Choisissez la langue de l'interface."),
     (
         "shell.wizard.language_later",
@@ -294,17 +294,17 @@ pub(crate) const TR: hp_app::i18n::TrTable = &[
     ("shell.wizard.from_title", "Coming from Hammer or Hammer++?", "Vous venez de Hammer ou de Hammer++ ?"),
     (
         "shell.wizard.from_intro",
-        "Hammer Pro can use their shortcuts and camera controls. You can change this later in the settings (Keyboard and Viewport).",
-        "Hammer Pro peut reprendre leurs raccourcis et leurs contrôles de caméra. Vous pourrez changer cela plus tard dans les paramètres (Clavier et Vues).",
+        "Triphammer can use their shortcuts and camera controls. You can change this later in the settings (Keyboard and Viewport).",
+        "Triphammer peut reprendre leurs raccourcis et leurs contrôles de caméra. Vous pourrez changer cela plus tard dans les paramètres (Clavier et Vues).",
     ),
-    ("shell.wizard.from_none", "No, Hammer Pro defaults", "Non, réglages Hammer Pro"),
+    ("shell.wizard.from_none", "No, Triphammer defaults", "Non, réglages Triphammer"),
     ("shell.wizard.from_hammer", "Hammer", "Hammer"),
     ("shell.wizard.from_hammerpp", "Hammer++", "Hammer++"),
     ("shell.wizard.game_title", "Which game do you map for?", "Pour quel jeu faites-vous des maps ?"),
     (
         "shell.wizard.game_intro",
-        "Hammer Pro reads textures, models and entity definitions from the game folder, and compiles maps for that game. Garry's Mod is the default.",
-        "Hammer Pro lit les textures, les modèles et les définitions d'entités dans le dossier du jeu, et compile les maps pour ce jeu. Garry's Mod est le jeu par défaut.",
+        "Triphammer reads textures, models and entity definitions from the game folder, and compiles maps for that game. Garry's Mod is the default.",
+        "Triphammer lit les textures, les modèles et les définitions d'entités dans le dossier du jeu, et compile les maps pour ce jeu. Garry's Mod est le jeu par défaut.",
     ),
     ("shell.wizard.game_ok", "Everything needed was found.", "Tout le nécessaire a été trouvé."),
     ("shell.wizard.content_title", "Content", "Contenu"),

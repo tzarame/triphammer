@@ -5,12 +5,12 @@ use hp_app::settings::{BlenderFormat, BlenderScale};
 pub const ADDON_ID: &str = "hammerpro_bridge";
 
 const ADDON: &str = r##"bl_info = {
-    "name": "Hammer Pro Bridge",
-    "author": "Hammer Pro",
+    "name": "Triphammer Bridge",
+    "author": "Triphammer",
     "version": (1, 0, 0),
     "blender": (2, 80, 0),
-    "location": "Top bar Hammer Pro menu, 3D View sidebar Hammer Pro tab",
-    "description": "Live link with the Hammer Pro level editor",
+    "location": "Top bar Triphammer menu, 3D View sidebar Triphammer tab",
+    "description": "Live link with the Triphammer level editor",
     "category": "Import-Export",
 }
 
@@ -173,11 +173,11 @@ def load_scene(path, fmt):
     try:
         import_file(path, fmt)
     except Exception as error:
-        print("Hammer Pro Bridge: cannot import", path, error)
+        print("Triphammer Bridge: cannot import", path, error)
     try:
         fit_view(read_link())
     except Exception as error:
-        print("Hammer Pro Bridge: cannot set the view clipping", error)
+        print("Triphammer Bridge: cannot set the view clipping", error)
     bpy.app.timers.register(frame_all, first_interval=0.5)
 
 
@@ -205,20 +205,20 @@ def on_save(_dummy):
     try:
         export_scene(link["file"], link.get("format", "gltf"), bool(link.get("selected_only", False)))
     except Exception as error:
-        print("Hammer Pro Bridge: export failed:", error)
+        print("Triphammer Bridge: export failed:", error)
 
 
 class HAMMERPRO_OT_update(bpy.types.Operator):
     bl_idname = "hammerpro.update"
-    bl_label = "Update in Hammer Pro"
-    bl_description = "Export the scene to the file Hammer Pro watches"
+    bl_label = "Update in Triphammer"
+    bl_description = "Export the scene to the file Triphammer watches"
 
     selected_only: bpy.props.BoolProperty(name="Selected only", default=False)
 
     def execute(self, context):
         link = read_link()
         if not link:
-            self.report({"ERROR"}, "No Hammer Pro link: use Send to Blender in Hammer Pro first")
+            self.report({"ERROR"}, "No Triphammer link: use Send to Blender in Triphammer first")
             return {"CANCELLED"}
         try:
             export_scene(
@@ -229,16 +229,16 @@ class HAMMERPRO_OT_update(bpy.types.Operator):
         except Exception as error:
             self.report({"ERROR"}, str(error))
             return {"CANCELLED"}
-        self.report({"INFO"}, "Sent to Hammer Pro")
+        self.report({"INFO"}, "Sent to Triphammer")
         return {"FINISHED"}
 
 
 class HAMMERPRO_PT_panel(bpy.types.Panel):
-    bl_label = "Hammer Pro"
+    bl_label = "Triphammer"
     bl_idname = "HAMMERPRO_PT_panel"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "Hammer Pro"
+    bl_category = "Triphammer"
 
     def draw(self, context):
         layout = self.layout
@@ -253,7 +253,7 @@ class HAMMERPRO_PT_panel(bpy.types.Panel):
 
 
 class HAMMERPRO_MT_menu(bpy.types.Menu):
-    bl_label = "Hammer Pro"
+    bl_label = "Triphammer"
     bl_idname = "HAMMERPRO_MT_menu"
 
     def draw(self, context):
@@ -276,7 +276,7 @@ def register():
             pass
     bpy.types.Scene.hammerpro_export_on_save = bpy.props.BoolProperty(
         name="Export on save",
-        description="Send the scene to Hammer Pro each time the file is saved",
+        description="Send the scene to Triphammer each time the file is saved",
         default=True,
     )
     bpy.types.TOPBAR_MT_editor_menus.append(draw_menu)
@@ -329,7 +329,7 @@ def load_addon():
 try:
     load_addon().start(SOURCE, FORMAT)
 except Exception as error:
-    print("Hammer Pro Bridge: cannot start:", error)
+    print("Triphammer Bridge: cannot start:", error)
 "##;
 
 fn py(text: &str) -> String {
@@ -509,7 +509,7 @@ mod tests {
             assert!(!text.contains('\u{2014}'), "no em dash");
             assert!(!text.lines().any(|l| l.trim_start().starts_with('#')), "no comment");
         }
-        assert!(addon.contains("hammerpro.update") && addon.contains("Update in Hammer Pro"));
+        assert!(addon.contains("hammerpro.update") && addon.contains("Update in Triphammer"));
         assert!(addon.contains("save_post") && addon.contains("TOPBAR_MT_editor_menus"));
         let json: serde_json::Value =
             serde_json::from_str(&link_json(Path::new("a.glb"), BlenderFormat::Gltf, true, 5, BlenderScale::Meters))
@@ -564,7 +564,7 @@ mod tests {
         let work = dir.join("work");
         let done = install(std::slice::from_ref(&root), None, &link, &work).expect("install");
         assert!(done.in_blender && done.files.len() == 1);
-        assert!(std::fs::read_to_string(&done.files[0]).expect("read").contains("Hammer Pro Bridge"));
+        assert!(std::fs::read_to_string(&done.files[0]).expect("read").contains("Triphammer Bridge"));
         let elsewhere = install(&[dir.join("none")], None, &link, &work).expect("fallback");
         assert!(!elsewhere.in_blender);
         assert!(elsewhere.files[0].starts_with(&work));

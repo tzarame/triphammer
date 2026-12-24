@@ -493,8 +493,8 @@ fn compiler_line_is_translated() {
     hp_app::i18n::set_lang(hp_app::i18n::Lang::Fr);
     let fr = tools::tools_text(&tools);
     hp_app::i18n::set_lang(hp_app::i18n::Lang::En);
-    assert_eq!(en, format!("Compiler: Hammer Pro {version} (built in), game: {dir}"));
-    assert_eq!(fr, format!("Compilateur : Hammer Pro {version} (intégré), jeu : {dir}"));
+    assert_eq!(en, format!("Compiler: Triphammer {version} (built in), game: {dir}"));
+    assert_eq!(fr, format!("Compilateur : Triphammer {version} (intégré), jeu : {dir}"));
 }
 
 #[test]

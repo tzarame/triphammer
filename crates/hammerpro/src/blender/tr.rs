@@ -45,8 +45,8 @@ pub const TR: TrTable = &[
     ),
     (
         "blender.mixed_names_lost",
-        "Blender update refused: the file lost the object names Hammer Pro needs to tell brushes, displacements and props apart (keep the objects as they were sent)",
-        "Mise à jour de Blender refusée : le fichier a perdu les noms d'objets dont Hammer Pro a besoin pour séparer brushes, déplacements et props (gardez les objets tels qu'envoyés)",
+        "Blender update refused: the file lost the object names Triphammer needs to tell brushes, displacements and props apart (keep the objects as they were sent)",
+        "Mise à jour de Blender refusée : le fichier a perdu les noms d'objets dont Triphammer a besoin pour séparer brushes, déplacements et props (gardez les objets tels qu'envoyés)",
     ),
     (
         "blender.mixed_nothing",
@@ -78,8 +78,8 @@ pub const TR: TrTable = &[
     ("blender.stopped", "The Blender live link is stopped", "Le lien direct avec Blender est arrêté"),
     (
         "blender.addon_installed",
-        "Blender add-on written to {0}. It is also loaded each time Hammer Pro starts Blender; to keep it always on, enable Hammer Pro Bridge in Edit > Preferences > Add-ons",
-        "Add-on Blender écrit dans {0}. Il est aussi chargé à chaque lancement de Blender par Hammer Pro ; pour l'avoir en permanence, activez Hammer Pro Bridge dans Edit > Preferences > Add-ons",
+        "Blender add-on written to {0}. It is also loaded each time Triphammer starts Blender; to keep it always on, enable Triphammer Bridge in Edit > Preferences > Add-ons",
+        "Add-on Blender écrit dans {0}. Il est aussi chargé à chaque lancement de Blender par Triphammer ; pour l'avoir en permanence, activez Triphammer Bridge dans Edit > Preferences > Add-ons",
     ),
     (
         "blender.addon_written",
@@ -89,8 +89,8 @@ pub const TR: TrTable = &[
     ("blender.missing_title", "Blender not found", "Blender introuvable"),
     (
         "blender.missing_body",
-        "Hammer Pro could not find Blender. Browse to blender.exe, or install Blender from blender.org.",
-        "Hammer Pro n'a pas trouvé Blender. Choisissez blender.exe, ou installez Blender depuis blender.org.",
+        "Triphammer could not find Blender. Browse to blender.exe, or install Blender from blender.org.",
+        "Triphammer n'a pas trouvé Blender. Choisissez blender.exe, ou installez Blender depuis blender.org.",
     ),
     ("blender.exported_to", "The selection was exported to {0}.", "La sélection a été exportée vers {0}."),
     ("blender.browse", "Browse...", "Parcourir..."),

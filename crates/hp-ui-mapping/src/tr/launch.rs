@@ -48,8 +48,8 @@ pub const TR: TrTable = &[
     ("launch.load_report", "Report the map load time", "Indiquer le temps de chargement de la map"),
     (
         "launch.load_report_tip",
-        "Tell how long the game took to load the map, and where the time went (needs the Hammer Pro bridge, Settings > Game)",
-        "Indiquer combien de temps le jeu a mis à charger la map, et où est passé le temps (nécessite le pont Hammer Pro, Paramètres > Jeu)",
+        "Tell how long the game took to load the map, and where the time went (needs the Triphammer bridge, Settings > Game)",
+        "Indiquer combien de temps le jeu a mis à charger la map, et où est passé le temps (nécessite le pont Triphammer, Paramètres > Jeu)",
     ),
     ("launch.last_load", "Last load: {0} in {1} s", "Dernier chargement : {0} en {1} s"),
     ("launch.timing", "Start the game:", "Démarrer le jeu :"),

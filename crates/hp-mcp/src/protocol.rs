@@ -428,9 +428,9 @@ mod tests {
             );
             assert_eq!(r["id"], 1);
             assert_eq!(r["result"]["protocolVersion"], answered, "{asked}");
-            assert_eq!(r["result"]["serverInfo"]["name"], "hammer-pro");
+            assert_eq!(r["result"]["serverInfo"]["name"], "triphammer");
             assert_eq!(r["result"]["capabilities"]["tools"]["listChanged"], false);
-            assert!(r["result"]["instructions"].as_str().is_some_and(|t| t.contains("Hammer Pro")));
+            assert!(r["result"]["instructions"].as_str().is_some_and(|t| t.contains("Triphammer")));
             assert_eq!(s.version(), answered);
         }
         let mut s = session();
@@ -438,7 +438,7 @@ mod tests {
             &mut s,
             r#"{"jsonrpc":"2.0","id":"a","method":"initialize","params":{"protocolVersion":"2025-06-18"}}"#,
         );
-        assert_eq!(r["result"]["serverInfo"]["title"], "Hammer Pro");
+        assert_eq!(r["result"]["serverInfo"]["title"], "Triphammer");
         let r = ask(
             &mut s,
             r#"{"jsonrpc":"2.0","id":"b","method":"initialize","params":{"protocolVersion":"2024-11-05"}}"#,

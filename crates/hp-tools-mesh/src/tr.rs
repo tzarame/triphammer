@@ -809,8 +809,8 @@ pub const TR: TrTable = &[
     ("disp.cast_shadows", "Cast shadows", "Projeter les ombres"),
     (
         "disp.cast_shadows_tip",
-        "The displacements cast shadows when the map is lit (off: they are still lit but light goes through them; Hammer Pro's compiler)",
-        "Les displacements projettent des ombres quand la carte est éclairée (désactivé : ils restent éclairés mais la lumière les traverse ; compilateur de Hammer Pro)",
+        "The displacements cast shadows when the map is lit (off: they are still lit but light goes through them; Triphammer's compiler)",
+        "Les displacements projettent des ombres quand la carte est éclairée (désactivé : ils restent éclairés mais la lumière les traverse ; compilateur de Triphammer)",
     ),
     ("disp.mode.tag", "Tags", "Marquages"),
     (

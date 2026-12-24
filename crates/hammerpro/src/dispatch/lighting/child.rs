@@ -175,7 +175,7 @@ pub(crate) fn run(args: &[String]) -> i32 {
     if args.first().is_some_and(|argument| argument == super::host::SERVE_ARG) {
         return super::host::server::run(&args[1..]);
     }
-    println!("Error: usage: hammerpro {LIGHT_ARG} {} [threads]", super::host::SERVE_ARG);
+    println!("Error: usage: triphammer {LIGHT_ARG} {} [threads]", super::host::SERVE_ARG);
     1
 }
 

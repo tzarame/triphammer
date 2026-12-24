@@ -10,8 +10,8 @@ const CAUSES_SHOWN: usize = 24;
 pub(crate) const TR: hp_app::i18n::TrTable = &[
     (
         "perf.reduced",
-        "Hammer Pro measured only {0} FPS in the 3D view and lowered the quality automatically ({1}). Use Restore full quality in the 3D view or in Settings, Rendering, to go back.",
-        "Hammer Pro a mesuré seulement {0} images par seconde dans la vue 3D et a baissé la qualité automatiquement ({1}). Utilisez Rétablir la qualité maximale dans la vue 3D ou dans Réglages, Rendu, pour revenir en arrière.",
+        "Triphammer measured only {0} FPS in the 3D view and lowered the quality automatically ({1}). Use Restore full quality in the 3D view or in Settings, Rendering, to go back.",
+        "Triphammer a mesuré seulement {0} images par seconde dans la vue 3D et a baissé la qualité automatiquement ({1}). Utilisez Rétablir la qualité maximale dans la vue 3D ou dans Réglages, Rendu, pour revenir en arrière.",
     ),
     (
         "perf.restored",

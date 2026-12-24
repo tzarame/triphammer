@@ -3,7 +3,7 @@ use std::sync::mpsc::{Receiver, TryRecvError};
 use std::time::Duration;
 
 use hp_app::runtime::update::{
-    PREBUILT_PLATFORM, SOURCE_UPDATE_COMMANDS, megabytes, platform_name, speed_text, time_left_text,
+    PREBUILT_PLATFORM, SOURCE_UPDATE_COMMANDS, UPDATES_ENABLED, megabytes, platform_name, speed_text, time_left_text,
 };
 use hp_app::runtime::{UpdateFailure, UpdateInfo, UpdateStatus};
 use hp_app::{AppState, Severity, t, tf};
@@ -53,8 +53,8 @@ impl UpdateController {
     pub fn new(automated: bool) -> Self {
         let overridden = hp_update::api_url_overridden();
         Self {
-            enabled: !automated || overridden,
-            startup_check: !automated || overridden,
+            enabled: (UPDATES_ENABLED && !automated) || overridden,
+            startup_check: (UPDATES_ENABLED && !automated) || overridden,
             started: false,
             check: None,
             download: None,
@@ -462,7 +462,7 @@ mod tests {
         Release {
             tag: "v1.0.3".into(),
             version: Version::parse("1.0.3").unwrap(),
-            title: "Hammer Pro 1.0.3".into(),
+            title: "Triphammer 1.0.3".into(),
             notes: "- a".into(),
             page_url: "https://github.com/oracleidt/hammerpro/releases/tag/v1.0.3".into(),
             assets: if with_asset {
@@ -523,6 +523,20 @@ mod tests {
         assert!(!controller.arm(), "nothing downloaded: nothing to install");
     }
 
+    #[test]
+    fn a_normal_start_never_asks_the_hammer_pro_releases() {
+        if hp_update::api_url_overridden() {
+            return;
+        }
+        let mut controller = UpdateController::new(false);
+        let mut state = hp_app::testing::test_state();
+        state.settings.update.check_on_startup = true;
+        state.runtime.update.check_requested = Some(true);
+        controller.tick(&mut state, &egui::Context::default());
+        assert!(controller.check.is_none());
+        assert_eq!(state.runtime.update.status, UpdateStatus::Idle);
+    }
+
     fn with_download(result: Result<Downloaded, UpdateError>) -> (UpdateController, AppState) {
         let mut controller = UpdateController::new(false);
         let (tx, rx) = std::sync::mpsc::channel();
@@ -567,6 +581,7 @@ mod tests {
 
         let (mut controller, mut state) = with_download(Err(UpdateError::Cancelled));
         state.runtime.update.cancel_requested = true;
+        controller.enabled = true;
         controller.tick(&mut state, &ctx);
         let flagged = controller.download.as_ref().is_none_or(|d| d.progress.cancel.load(Ordering::Relaxed));
         assert!(flagged);

@@ -216,8 +216,8 @@ pub const TR: hp_app::i18n::TrTable = &[
     ("soundscape.menu.options", "Soundscape options", "Options des soundscapes"),
     (
         "soundscape.ed.dsp_tip",
-        "The room effect (dsp) the engine switches to when this soundscape starts: 0 is none, 1 a generic room, 2 to 28 the standard Source rooms (metal, tunnel, chamber, bright, water, concrete, outside, cavern, weird). Only the soundscape an entity names sets it, nested ones do not; without the key the previous room effect stays. Hammer Pro plays it with a reverb, echo and filter close to each preset.",
-        "L'effet de pièce (dsp) que le moteur active au démarrage de ce soundscape : 0 aucun, 1 pièce générique, 2 à 28 les pièces standard de Source (métal, tunnel, salle, claire, eau, béton, extérieur, caverne, étrange). Seul le soundscape nommé par une entité le règle, pas les soundscapes imbriqués ; sans la clé l'effet précédent reste. Hammer Pro le joue avec une réverbération, un écho et un filtre proches de chaque préréglage.",
+        "The room effect (dsp) the engine switches to when this soundscape starts: 0 is none, 1 a generic room, 2 to 28 the standard Source rooms (metal, tunnel, chamber, bright, water, concrete, outside, cavern, weird). Only the soundscape an entity names sets it, nested ones do not; without the key the previous room effect stays. Triphammer plays it with a reverb, echo and filter close to each preset.",
+        "L'effet de pièce (dsp) que le moteur active au démarrage de ce soundscape : 0 aucun, 1 pièce générique, 2 à 28 les pièces standard de Source (métal, tunnel, salle, claire, eau, béton, extérieur, caverne, étrange). Seul le soundscape nommé par une entité le règle, pas les soundscapes imbriqués ; sans la clé l'effet précédent reste. Triphammer le joue avec une réverbération, un écho et un filtre proches de chaque préréglage.",
     ),
     ("soundscape.ed.dsp_player", "Player DSP", "DSP du joueur"),
     (

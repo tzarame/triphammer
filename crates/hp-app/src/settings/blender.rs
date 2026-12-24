@@ -87,7 +87,7 @@ impl Default for BlenderSettings {
 
 impl BlenderSettings {
     pub fn work_dir() -> std::path::PathBuf {
-        dirs::data_local_dir().unwrap_or_else(super::Settings::config_dir).join("HammerPro").join("blender")
+        dirs::data_local_dir().unwrap_or_else(super::Settings::config_dir).join("Triphammer").join("blender")
     }
 }
 

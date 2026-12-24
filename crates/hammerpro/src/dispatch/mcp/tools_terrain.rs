@@ -379,7 +379,7 @@ fn import_heightmap(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
         })));
     }
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let report = import_as(state, &opts, &undo_label("import_heightmap"))?;
     let min = report.setup.min();
@@ -538,7 +538,7 @@ fn import_blend_masks(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     let faces = super::tools_disp::disp_targets(state, a, false)?;
     let opts = mask_options(a)?;
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let r = import_masks(state, &faces, &opts, &undo_label("import_blend_masks"))?;
     Ok(ToolResult::json(json!({
@@ -716,7 +716,7 @@ fn generate_terrain(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
         _ => {}
     }
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let label = undo_label("generate_terrain");
     let report = if replace {

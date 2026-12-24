@@ -2,7 +2,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 
 fn exe() -> &'static str {
-    env!("CARGO_BIN_EXE_hammerpro")
+    env!("CARGO_BIN_EXE_triphammer")
 }
 
 fn scratch(name: &str) -> PathBuf {

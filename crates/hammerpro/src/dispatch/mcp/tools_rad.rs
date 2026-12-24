@@ -22,7 +22,7 @@ domain! { "light files";
         of their textures, never their collision model). set_texlights adds or replaces lines, remove_texlights, \
         add_noshadow, remove_noshadow, add_forcetextureshadow and remove_forcetextureshadow edit the lists; the \
         other lines and comments are kept. create true makes the file when it is missing; use true also selects it \
-        as the compile rad_file (rad_file_enabled on). Hammer Pro's compiler, Valve's vrad.exe (-lights) and the \
+        as the compile rad_file (rad_file_enabled on). Triphammer's compiler, Valve's vrad.exe (-lights) and the \
         Baked, Player view, Ray traced and Lit previews read it; the previews bake again within a second of a save. \
         The game lights.rad is never written: copy what you need into your own file.",
         {

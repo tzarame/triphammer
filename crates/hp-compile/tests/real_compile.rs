@@ -22,7 +22,7 @@ fn scratch(name: &str) -> PathBuf {
 
 fn tools() -> Option<ToolPaths> {
     let exe = std::env::var_os("HAMMERPRO_EXE").map(PathBuf::from).unwrap_or_else(|| {
-        workspace().join("target").join("release").join(if cfg!(windows) { "hammerpro.exe" } else { "hammerpro" })
+        workspace().join("target").join("release").join(if cfg!(windows) { "triphammer.exe" } else { "triphammer" })
     });
     if !exe.is_file() {
         eprintln!("{} not found, skipping", exe.display());

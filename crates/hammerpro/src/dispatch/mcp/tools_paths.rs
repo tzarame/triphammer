@@ -57,7 +57,7 @@ fn path_edit<T>(
     f: impl FnOnce(&mut Document, Option<&hp_fgd::ResolvedFgd>) -> hp_editor::EditResult<T>,
 ) -> R<T> {
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let fgd = state.assets.fgd();
     state.doc.transaction(undo_label(tool), |doc| f(doc, fgd)).map_err(|e| e.to_string())

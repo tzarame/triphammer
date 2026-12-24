@@ -412,7 +412,7 @@ impl ShaderEditor {
             let mut d = rfd::FileDialog::new()
                 .set_title(title)
                 .set_file_name(name)
-                .add_filter("Hammer Pro shader", &[hp_shader::EXTENSION]);
+                .add_filter("Triphammer shader", &[hp_shader::EXTENSION]);
             if let Some(s) = start {
                 d = d.set_directory(s);
             }
@@ -428,7 +428,7 @@ impl ShaderEditor {
         let start = self.path.as_deref().and_then(Path::parent).map(Path::to_path_buf);
         self.pending = Some(Pending::Open(PendingPick::spawn(ctx, move || {
             let mut d =
-                rfd::FileDialog::new().set_title(title).add_filter("Hammer Pro shader", &[hp_shader::EXTENSION]);
+                rfd::FileDialog::new().set_title(title).add_filter("Triphammer shader", &[hp_shader::EXTENSION]);
             if let Some(s) = start {
                 d = d.set_directory(s);
             }

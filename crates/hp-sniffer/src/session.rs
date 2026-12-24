@@ -1279,7 +1279,7 @@ fn run(shared: &Shared, cancel: &AtomicBool, settings: &SnifferSettings) -> Run<
     if vac == Some(true) {
         shared.say(
             Level::Warn,
-            "this server is VAC secured: the game runs with VAC enabled while Hammer Pro reads its memory (read only)",
+            "this server is VAC secured: the game runs with VAC enabled while Triphammer reads its memory (read only)",
         );
     }
     lap(&mut timings, "preflight", &mut t);

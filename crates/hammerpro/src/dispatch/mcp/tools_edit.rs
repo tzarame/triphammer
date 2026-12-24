@@ -412,7 +412,7 @@ domain! { "editing";
         { "ids": target_ids(), "solid_ids": target_solid_ids() }, [];
     prop_to_brushes: Destructive, "Convert prop to brushes",
         "Rebuild a prop_static, prop_dynamic or prop_physics as brushes (the reverse of Convert brushes to a static \
-        prop): one brush per convex piece of its collision model (the exact brushes of a prop made with Hammer Pro) \
+        prop): one brush per convex piece of its collision model (the exact brushes of a prop made with Triphammer) \
         or of its render mesh, faces textured from the model and nodraw where the model draws nothing. The brushes \
         go into a func_detail or the world and are selected; the prop is removed unless keep_prop. A model gives at \
         most 20000 render triangles and 4096 brushes (half of the 8192 brushes a Source map holds); the answer has \
@@ -598,7 +598,7 @@ fn duplicate_objects(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     let offset = a.opt_vec3("offset")?.unwrap_or(DVec3::new(g, g, 0.0));
     let AppState { doc, assets, .. } = state;
     if doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     let fgd = assets.fgd().filter(|f| !f.is_empty());
     let targets = |class: &str, key: &str| fgd.and_then(|f| hp_app::runtime::helpers::fgd_target_key(f, class, key));
@@ -656,7 +656,7 @@ fn grid_array(state: &mut AppState, a: &Args<'_>, objs: &[ObjRef]) -> R<ToolResu
     let spec = hp_editor::ArraySpec { axes, frame };
     let AppState { doc, assets, .. } = state;
     if doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     let fgd = assets.fgd().filter(|f| !f.is_empty());
     let targets = |class: &str, key: &str| fgd.and_then(|f| hp_app::runtime::helpers::fgd_target_key(f, class, key));
@@ -762,7 +762,7 @@ fn snap_objects_to_grid(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     let AppState { doc, assets, .. } = state;
     let f = |e: &hp_vmf::Entity| assets.entity_bounds(e);
     if doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     doc.transaction(super::tools::undo_label("snap_objects_to_grid"), |doc| doc.snap_to_grid(&objs, g, each, &f))
         .map_err(|e| e.to_string())?;
@@ -802,7 +802,7 @@ fn align_objects(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     let AppState { doc, assets, .. } = state;
     let f = |e: &hp_vmf::Entity| assets.entity_bounds(e);
     if doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     doc.transaction(super::tools::undo_label("align_objects"), |doc| {
         doc.align_objects(&objs, &reference, axis, mode, individually, &f)

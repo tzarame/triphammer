@@ -742,7 +742,7 @@ impl Job {
             Err(std::sync::mpsc::TryRecvError::Empty) => false,
             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
                 state.runtime.optimize.running = false;
-                state.runtime.optimize.error = Some("the analysis stopped (see the Hammer Pro log)".to_owned());
+                state.runtime.optimize.error = Some("the analysis stopped (see the Triphammer log)".to_owned());
                 true
             }
         }

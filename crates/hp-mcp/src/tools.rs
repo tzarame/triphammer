@@ -84,7 +84,7 @@ pub const EDITOR_TOOLS: &[ToolSpec] = &[
     ToolSpec {
         name: "get_map_info",
         title: "Map information",
-        description: "Describe the map open in the Hammer Pro window: file, unsaved changes, numbers of solids, \
+        description: "Describe the map open in the Triphammer window: file, unsaved changes, numbers of solids, \
             entities, faces and groups, map bounds, selection, undo and redo steps, game content and compile state. \
             Call it first.",
         kind: ToolKind::Read,
@@ -357,7 +357,7 @@ pub const EDITOR_TOOLS: &[ToolSpec] = &[
     ToolSpec {
         name: "compile_map",
         title: "Compile the map",
-        description: "Start compiling the saved map with a preset (Hammer Pro compiles it itself: geometry and \
+        description: "Start compiling the saved map with a preset (Triphammer compiles it itself: geometry and \
             visibility, then lighting). Returns at once: poll get_compile_status. The game is only started when \
             launch_game is true.",
         kind: ToolKind::Editor,
@@ -464,16 +464,16 @@ pub const EDITOR_TOOLS: &[ToolSpec] = &[
 pub const BRIDGE_TOOLS: &[ToolSpec] = &[
     ToolSpec {
         name: "list_instances",
-        title: "Hammer Pro windows",
-        description: "List the Hammer Pro windows that have MCP switched on (process id, map, last focus) and the \
+        title: "Triphammer windows",
+        description: "List the Triphammer windows that have MCP switched on (process id, map, last focus) and the \
             one the tools talk to.",
         kind: ToolKind::Read,
         schema: empty,
     },
     ToolSpec {
         name: "use_instance",
-        title: "Choose a Hammer Pro window",
-        description: "Send the next tool calls to the Hammer Pro window with this process id (from list_instances).",
+        title: "Choose a Triphammer window",
+        description: "Send the next tool calls to the Triphammer window with this process id (from list_instances).",
         kind: ToolKind::Editor,
         schema: || object(json!({ "pid": integer("Process id.", 1, u64::from(u32::MAX)) }), &["pid"]),
     },

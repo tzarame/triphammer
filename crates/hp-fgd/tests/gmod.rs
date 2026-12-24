@@ -231,7 +231,7 @@ fn hammer_pro_definitions_extend_the_game() {
     for class in ["light", "light_spot"] {
         let c = resolved.class(class).expect(class);
         assert_eq!(c.sphere_props(), ["_fifty_percent_distance", "_zero_percent_distance", "_distance"], "{class}");
-        assert!(c.property("_distance").is_some_and(|p| p.description.contains("Hammer Pro")), "{class}");
+        assert!(c.property("_distance").is_some_and(|p| p.description.contains("Triphammer")), "{class}");
         assert!(c.property("_light").is_some(), "{class} keeps its keys");
     }
     assert!(resolved.class("light_spot").unwrap().has_helper("lightcone"));

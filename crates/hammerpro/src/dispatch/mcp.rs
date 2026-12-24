@@ -342,7 +342,7 @@ impl HammerProApp {
                 self.state.doc.cancel();
             }
             if let Some(request) = slot.lock().unwrap_or_else(std::sync::PoisonError::into_inner).take() {
-                request.respond(ToolResult::error(format!("{name}: internal error (see the Hammer Pro log)")));
+                request.respond(ToolResult::error(format!("{name}: internal error (see the Triphammer log)")));
             }
         }
     }
@@ -374,7 +374,7 @@ impl HammerProApp {
             if self.state.doc.in_transaction() {
                 self.state.doc.cancel();
             }
-            Answer::Now(ToolResult::error(format!("{name}: internal error (see the Hammer Pro log)")))
+            Answer::Now(ToolResult::error(format!("{name}: internal error (see the Triphammer log)")))
         })
     }
 
@@ -387,7 +387,7 @@ impl HammerProApp {
                 ToolResult::json(json!({
                     "opening": path.display().to_string(),
                     "note": if waiting {
-                        "Hammer Pro asks the user to save or discard the changes of the current map first."
+                        "Triphammer asks the user to save or discard the changes of the current map first."
                     } else {
                         "The map loads in the background: call get_map_info to see it."
                     },
@@ -412,7 +412,7 @@ impl HammerProApp {
         self.pkg.mcp.compile_restore = Some(restore);
         if !started {
             self.restore_compile_settings();
-            return ToolResult::error("compile_map: the compile did not start (see the Hammer Pro console)");
+            return ToolResult::error("compile_map: the compile did not start (see the Triphammer console)");
         }
         ToolResult::json(json!({
             "started": true,
@@ -442,7 +442,7 @@ const TR: TrTable = &[
     ("mcp.started", "MCP server on (local port {0})", "Serveur MCP actif (port local {0})"),
     ("mcp.stopped", "MCP server off", "Serveur MCP inactif"),
     ("mcp.start_failed", "The MCP server could not start: {0}", "Le serveur MCP n'a pas pu démarrer : {0}"),
-    ("mcp.window_title", "Hammer Pro MCP", "Hammer Pro MCP"),
+    ("mcp.window_title", "Triphammer MCP", "Triphammer MCP"),
     ("mcp.server", "Server of this window", "Serveur de cette fenêtre"),
     ("mcp.on", "On, local port {0}, {1}", "Actif, port local {0}, {1}"),
     ("mcp.off", "Off", "Inactif"),
@@ -450,8 +450,8 @@ const TR: TrTable = &[
     ("mcp.switch_off", "Switch off", "Désactiver"),
     (
         "mcp.server_note",
-        "AI apps reach this window through \"hammerpro --mcp\", which they start themselves once installed below. Each window has its own server, off by default.",
-        "Les applications d'IA atteignent cette fenêtre via \"hammerpro --mcp\", qu'elles lancent elles-mêmes une fois installé ci-dessous. Chaque fenêtre a son propre serveur, inactif par défaut.",
+        "AI apps reach this window through \"triphammer --mcp\", which they start themselves once installed below. Each window has its own server, off by default.",
+        "Les applications d'IA atteignent cette fenêtre via \"triphammer --mcp\", qu'elles lancent elles-mêmes une fois installé ci-dessous. Chaque fenêtre a son propre serveur, inactif par défaut.",
     ),
     ("mcp.apps", "AI apps", "Applications d'IA"),
     ("mcp.install_all", "Install in Claude, Codex, Gemini", "Installer dans Claude, Codex, Gemini"),
@@ -470,8 +470,8 @@ const TR: TrTable = &[
     ("mcp.status.configured", "Installed and configured", "Installé et configuré"),
     (
         "mcp.status.other_exe",
-        "Configured for another copy of Hammer Pro ({0}): click Update",
-        "Configuré pour une autre copie de Hammer Pro ({0}) : cliquez sur Mettre à jour",
+        "Configured for another copy of Triphammer ({0}): click Update",
+        "Configuré pour une autre copie de Triphammer ({0}) : cliquez sur Mettre à jour",
     ),
     ("mcp.status.error", "Error: {0}", "Erreur : {0}"),
     ("mcp.status.unchecked", "Not checked yet: click Verify", "Pas encore vérifié : cliquez sur Vérifier"),

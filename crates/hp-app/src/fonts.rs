@@ -8,6 +8,10 @@ const SYMBOL_FONT: &str = "hp-symbols";
 const ICON_FONT: &str = "hp-icons";
 const ICON_FONT_MONO: &str = "hp-icons-mono";
 const ICON_BYTES: &[u8] = include_bytes!("../../../assets/fonts/hammerpro-icons.ttf");
+const PLEX_SANS: &[u8] = include_bytes!("../../../assets/fonts/IBMPlexSans-Regular.ttf");
+const PLEX_MONO: &[u8] = include_bytes!("../../../assets/fonts/IBMPlexMono-Regular.ttf");
+const MONO_FONT: &str = "hp-mono";
+const PLEX_LIFT: f32 = -0.065;
 
 struct Candidate {
     files: &'static [&'static str],
@@ -54,11 +58,25 @@ fn load(candidate: &Candidate, dirs: &[PathBuf]) -> Option<Vec<u8>> {
     dirs.iter().flat_map(|d| candidate.files.iter().map(move |f| d.join(f))).find_map(|p| std::fs::read(p).ok())
 }
 
+/// Plex sits low in its row: without the lift the descenders of small text leave it.
+fn plex() -> FontTweak {
+    FontTweak { y_offset_factor: PLEX_LIFT, ..crisp() }
+}
+
 fn crisp() -> FontTweak {
     FontTweak { subpixel_binning: Some(false), hinting: Some(true), ..FontTweak::default() }
 }
 
 pub fn definitions_with(ui: Option<Vec<u8>>, symbols: Option<Vec<u8>>) -> FontDefinitions {
+    build(ui.map(|b| FontData::from_owned(b).tweak(crisp())), None, symbols)
+}
+
+pub fn plex_definitions(symbols: Option<Vec<u8>>) -> FontDefinitions {
+    let font = |bytes| Some(FontData::from_static(bytes).tweak(plex()));
+    build(font(PLEX_SANS), font(PLEX_MONO), symbols)
+}
+
+fn build(ui: Option<FontData>, mono: Option<FontData>, symbols: Option<Vec<u8>>) -> FontDefinitions {
     let mut defs = FontDefinitions::default();
     for font in defs.font_data.values_mut() {
         let tweak = FontTweak { subpixel_binning: Some(false), ..font.tweak.clone() };
@@ -73,8 +91,12 @@ pub fn definitions_with(ui: Option<Vec<u8>>, symbols: Option<Vec<u8>>) -> FontDe
             }
         }
     }
-    if let Some(bytes) = ui {
-        defs.font_data.insert(UI_FONT.to_owned(), Arc::new(FontData::from_owned(bytes).tweak(crisp())));
+    if let Some(font) = mono {
+        defs.font_data.insert(MONO_FONT.to_owned(), Arc::new(font));
+        defs.families.entry(FontFamily::Monospace).or_default().insert(0, MONO_FONT.to_owned());
+    }
+    if let Some(font) = ui {
+        defs.font_data.insert(UI_FONT.to_owned(), Arc::new(font));
         if let Some(list) = defs.families.get_mut(&FontFamily::Proportional) {
             list.insert(0, UI_FONT.to_owned());
             if let Some(at) = list.iter().position(|n| n == SYMBOL_FONT) {
@@ -180,9 +202,12 @@ fn icons_fitting(icons: &[u8], text: RowMetrics) -> Option<Vec<u8>> {
 
 pub fn install(ctx: &egui::Context) {
     let dirs = font_dirs();
-    let ui = load(&UI_CANDIDATES, &dirs);
     let symbols = load(&SYMBOL_CANDIDATES, &dirs);
-    ctx.set_fonts(definitions_with(ui, symbols));
+    ctx.set_fonts(if crate::theme::is_classic() {
+        definitions_with(load(&UI_CANDIDATES, &dirs), symbols)
+    } else {
+        plex_definitions(symbols)
+    });
 }
 
 #[cfg(test)]
@@ -222,9 +247,31 @@ mod tests {
         assert!(mono.iter().any(|n| n == SYMBOL_FONT));
     }
 
+    #[test]
+    fn plex_covers_every_interface_language() {
+        let ctx = egui::Context::default();
+        let mut defs = plex_definitions(None);
+        for (family, font) in [(FontFamily::Proportional, UI_FONT), (FontFamily::Monospace, MONO_FONT)] {
+            assert_eq!(defs.families[&family][1], font);
+            defs.families.insert(family, vec![font.to_owned()]);
+        }
+        ctx.set_fonts(defs);
+        let _ = ctx.run_ui(egui::RawInput::default(), |ui| {
+            ui.ctx().fonts_mut(|fonts| {
+                for font in [egui::FontId::proportional(15.0), egui::FontId::monospace(14.0)] {
+                    assert!(fonts.has_glyphs(&font, "Русский Ёё Édition çà œuvre Textures 0123"));
+                }
+            });
+        });
+    }
+
     fn font_sets() -> Vec<(&'static str, FontDefinitions)> {
         let dirs = font_dirs();
-        let mut sets = vec![("bundled", definitions_with(None, None))];
+        let mut sets = vec![
+            ("bundled", definitions_with(None, None)),
+            ("plex", plex_definitions(None)),
+            ("plex with symbols", plex_definitions(load(&SYMBOL_CANDIDATES, &dirs))),
+        ];
         if let Some(ui) = load(&UI_CANDIDATES, &dirs) {
             sets.push(("system", definitions_with(Some(ui), load(&SYMBOL_CANDIDATES, &dirs))));
         }
@@ -254,8 +301,11 @@ mod tests {
     fn descenders_stay_inside_their_row_for_every_text_style_and_scale() {
         let styles = [
             egui::FontId::proportional(12.0),
+            egui::FontId::proportional(13.0),
             egui::FontId::proportional(14.0),
+            egui::FontId::proportional(16.0),
             egui::FontId::proportional(19.0),
+            egui::FontId::monospace(12.0),
             egui::FontId::monospace(13.0),
         ];
         for (name, defs) in font_sets() {

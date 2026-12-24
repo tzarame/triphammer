@@ -8,7 +8,7 @@ action_list! { startup_actions {
     ExportObj => "export_obj", File, FileExport, None, Ready;
     ReloadContent => "reload_content", Tools, ToolsContentIndex, None, Ready;
     RebuildContentIndex => "rebuild_content_index", Tools, ToolsContentIndex, None, Ready;
-    CheckForUpdates => "check_for_updates", Help, HelpSupport, None, Ready;
+    CheckForUpdates => "check_for_updates", Help, Hidden, None, Ready;
     InstallUpdate => "install_update", Help, Hidden, None, Ready;
     CopyPerformanceReport => "copy_performance_report", Help, HelpSupport, None, Ready;
 }}
@@ -17,7 +17,9 @@ pub(super) const REPEATS: &[Action] = &[];
 
 pub(super) fn enabled(state: &AppState, action: Action) -> Option<bool> {
     match action {
-        Action::CheckForUpdates => Some(!state.runtime.update.status.is_busy()),
+        Action::CheckForUpdates => {
+            Some(crate::runtime::update::UPDATES_ENABLED && !state.runtime.update.status.is_busy())
+        },
         Action::InstallUpdate => Some(state.runtime.update.can_install()),
         _ => None,
     }

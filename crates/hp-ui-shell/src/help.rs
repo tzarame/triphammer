@@ -370,10 +370,10 @@ pub(crate) const TR: hp_app::i18n::TrTable = &[
     ),
     (
         "shell.about.credits",
-        "Built with Rust, egui and wgpu. Thanks to the Source modding community.",
-        "Développé avec Rust, egui et wgpu. Merci à la communauté du modding Source.",
+        "Based on Hammer Pro by the HammerPro contributors. Built with Rust, egui and wgpu. Thanks to the Source modding community.",
+        "Basé sur Hammer Pro des HammerPro contributors. Développé avec Rust, egui et wgpu. Merci à la communauté du modding Source.",
     ),
-    ("shell.about.github", "Source code", "Code source"),
+    ("shell.about.github", "Hammer Pro source", "Source de Hammer Pro"),
     ("shell.about.vdc", "Valve Developer Community", "Valve Developer Community"),
     ("shell.nav.pan_2d", "Pan (2D views)", "Faire défiler (vues 2D)"),
     (

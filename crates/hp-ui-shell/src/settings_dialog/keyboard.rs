@@ -287,10 +287,10 @@ pub(crate) const TR: TrTable = &[
     ("shell.keys.preset", "Shortcut set", "Jeu de raccourcis"),
     (
         "shell.keys.preset_tip",
-        "Default shortcuts of Hammer Pro, Hammer or Hammer++. The shortcuts you changed stay.",
-        "Raccourcis par défaut de Hammer Pro, de Hammer ou de Hammer++. Les raccourcis que vous avez modifiés sont conservés.",
+        "Default shortcuts of Triphammer, Hammer or Hammer++. The shortcuts you changed stay.",
+        "Raccourcis par défaut de Triphammer, de Hammer ou de Hammer++. Les raccourcis que vous avez modifiés sont conservés.",
     ),
-    ("shell.keys.preset_hammerpro", "Hammer Pro", "Hammer Pro"),
+    ("shell.keys.preset_hammerpro", "Triphammer", "Triphammer"),
     ("shell.keys.preset_hammer", "Hammer", "Hammer"),
     ("shell.keys.preset_hammerpp", "Hammer++", "Hammer++"),
     (

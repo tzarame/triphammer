@@ -44,7 +44,7 @@ pub fn install_missing_companions(log: &mut dyn FnMut(String)) -> usize {
     let Ok(read) = std::fs::read_dir(std::env::temp_dir()) else { return 0 };
     let mut zips: Vec<(std::time::SystemTime, PathBuf)> = Vec::new();
     for entry in read.flatten() {
-        if !entry.file_name().to_string_lossy().starts_with("HammerPro-update-") {
+        if !entry.file_name().to_string_lossy().starts_with("Triphammer-update-") {
             continue;
         }
         let Ok(inner) = std::fs::read_dir(entry.path()) else { continue };
@@ -126,7 +126,7 @@ pub struct Helper {
 impl Helper {
     pub fn prepare() -> Result<Helper, UpdateError> {
         let me = std::env::current_exe()?;
-        let dir = std::env::temp_dir().join(format!("HammerPro-updater-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("Triphammer-updater-{}", std::process::id()));
         std::fs::create_dir_all(&dir)?;
         let exe = dir.join(HELPER_NAME);
         std::fs::copy(&me, &exe)?;
@@ -160,10 +160,10 @@ pub fn cleanup_stale() {
         remove_set_aside_backups(&me);
     }
     let Ok(read) = std::fs::read_dir(std::env::temp_dir()) else { return };
-    let own = format!("HammerPro-updater-{}", std::process::id());
+    let own = format!("Triphammer-updater-{}", std::process::id());
     for entry in read.flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
-        if !(name.starts_with("HammerPro-updater-") || name.starts_with("HammerPro-update-")) || name == own {
+        if !(name.starts_with("Triphammer-updater-") || name.starts_with("Triphammer-update-")) || name == own {
             continue;
         }
         let old = entry
@@ -372,7 +372,7 @@ pub fn run_helper(args: &[String]) -> Option<HelperReport> {
     let log_path = std::env::current_exe()
         .ok()
         .and_then(|p| p.parent().map(|d| d.join("update.log")))
-        .unwrap_or_else(|| std::env::temp_dir().join("hammerpro-update.log"));
+        .unwrap_or_else(|| std::env::temp_dir().join("triphammer-update.log"));
     let mut lines: Vec<String> = Vec::new();
     let result = apply(&job, &mut |line| lines.push(line));
     let error = result.err();
@@ -580,7 +580,7 @@ mod tests {
 
     #[test]
     fn stale_cleanup_ignores_recent_and_foreign_folders() {
-        let recent = std::env::temp_dir().join(format!("HammerPro-update-test-{}", std::process::id()));
+        let recent = std::env::temp_dir().join(format!("Triphammer-update-test-{}", std::process::id()));
         std::fs::create_dir_all(&recent).unwrap();
         cleanup_stale();
         assert!(recent.exists());

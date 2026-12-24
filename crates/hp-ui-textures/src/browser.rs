@@ -889,7 +889,8 @@ impl TextureBrowser {
     fn search_ui(&mut self, ui: &mut egui::Ui, state: &mut AppState) {
         let id = egui::Id::unique("hp_texture_search");
         ui.horizontal(|ui| {
-            let width = (ui.available_width() - 28.0).max(60.0);
+            let clear_w = ui.spacing().interact_size.y + ui.spacing().item_spacing.x;
+            let width = (ui.available_width() - clear_w).max(60.0);
             let r = ui.add(
                 egui::TextEdit::singleline(&mut self.search)
                     .id(id)

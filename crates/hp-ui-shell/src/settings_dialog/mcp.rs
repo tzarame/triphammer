@@ -81,13 +81,13 @@ pub(crate) const TR: TrTable = &[
     ("shell.mcp_page.server", "MCP server", "Serveur MCP"),
     (
         "shell.mcp_page.intro",
-        "The MCP server lets AI apps (Claude, Codex, Gemini) read and edit the map of a Hammer Pro window. Each window has its own server, off until you switch it on in the MCP menu.",
-        "Le serveur MCP permet aux applications d'IA (Claude, Codex, Gemini) de lire et modifier la map d'une fenêtre Hammer Pro. Chaque fenêtre a son propre serveur, inactif tant que vous ne l'activez pas dans le menu MCP.",
+        "The MCP server lets AI apps (Claude, Codex, Gemini) read and edit the map of a Triphammer window. Each window has its own server, off until you switch it on in the MCP menu.",
+        "Le serveur MCP permet aux applications d'IA (Claude, Codex, Gemini) de lire et modifier la map d'une fenêtre Triphammer. Chaque fenêtre a son propre serveur, inactif tant que vous ne l'activez pas dans le menu MCP.",
     ),
     (
         "shell.mcp_page.start_with_app",
-        "Start the MCP server when Hammer Pro starts",
-        "Démarrer le serveur MCP au lancement de Hammer Pro",
+        "Start the MCP server when Triphammer starts",
+        "Démarrer le serveur MCP au lancement de Triphammer",
     ),
     (
         "shell.mcp_page.start_with_app_tip",

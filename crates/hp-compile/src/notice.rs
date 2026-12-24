@@ -202,7 +202,7 @@ impl fmt::Display for Notice {
             Notice::FileOpFailed { path, error } => write!(f, "Could not change {}: {error}", path.display()),
             Notice::StepOutOfMemory { step, bytes } => write!(
                 f,
-                "The {} step ran out of memory: it asked for {} in one block. One part of the map is probably far bigger than the rest (a huge or broken face, a very fine lightmap scale, a corrupted displacement): run Check for problems, or send the compile log to the Hammer Pro developers.",
+                "The {} step ran out of memory: it asked for {} in one block. One part of the map is probably far bigger than the rest (a huge or broken face, a very fine lightmap scale, a corrupted displacement): run Check for problems, or send the compile log to the Triphammer developers.",
                 step.english(),
                 format_bytes(*bytes)
             ),

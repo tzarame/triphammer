@@ -32,8 +32,8 @@ pub const TR: TrTable = &[
     ("sniffer.warning.title", "Authorized use only", "Usage autorisé uniquement"),
     (
         "sniffer.warning.body",
-        "Only use the BSP Sniffer on servers and maps you are authorized to test. You are responsible for what you do with it. The Hammer Pro authors are not responsible for how it is used.",
-        "N'utilisez le BSP Sniffer que sur des serveurs et des maps que vous avez le droit de tester. Vous êtes responsable de ce que vous en faites. Les auteurs de Hammer Pro ne sont pas responsables de son utilisation.",
+        "Only use the BSP Sniffer on servers and maps you are authorized to test. You are responsible for what you do with it. The Triphammer authors are not responsible for how it is used.",
+        "N'utilisez le BSP Sniffer que sur des serveurs et des maps que vous avez le droit de tester. Vous êtes responsable de ce que vous en faites. Les auteurs de Triphammer ne sont pas responsables de son utilisation.",
     ),
     (
         "sniffer.only_gmod",
@@ -171,13 +171,13 @@ pub const TR: TrTable = &[
     ),
     (
         "sniffer.consent.body3",
-        "You are responsible for what you do with it. The Hammer Pro authors are not responsible for its use or for any consequence for your accounts, servers or maps.",
-        "Vous êtes responsable de ce que vous en faites. Les auteurs de Hammer Pro ne sont pas responsables de son utilisation ni de ses conséquences pour vos comptes, serveurs ou maps.",
+        "You are responsible for what you do with it. The Triphammer authors are not responsible for its use or for any consequence for your accounts, servers or maps.",
+        "Vous êtes responsable de ce que vous en faites. Les auteurs de Triphammer ne sont pas responsables de son utilisation ni de ses conséquences pour vos comptes, serveurs ou maps.",
     ),
     (
         "sniffer.consent.body4",
-        "On a VAC secured server the game runs with VAC while Hammer Pro reads its memory. Servers that forbid it may sanction you.",
-        "Sur un serveur protégé par VAC, le jeu tourne avec VAC pendant que Hammer Pro lit sa mémoire. Les serveurs qui l'interdisent peuvent vous sanctionner.",
+        "On a VAC secured server the game runs with VAC while Triphammer reads its memory. Servers that forbid it may sanction you.",
+        "Sur un serveur protégé par VAC, le jeu tourne avec VAC pendant que Triphammer lit sa mémoire. Les serveurs qui l'interdisent peuvent vous sanctionner.",
     ),
     ("sniffer.consent.accept", "I understand", "J'ai compris"),
     ("sniffer.consent.decline", "Cancel", "Annuler"),

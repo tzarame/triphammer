@@ -292,7 +292,7 @@ pub fn builder(
 }
 
 pub fn os_title(title: &str) -> String {
-    format!("{title} - Hammer Pro")
+    format!("{title} - Triphammer")
 }
 
 pub fn capture_window(name: &str) -> Option<Result<egui::ColorImage, String>> {
@@ -756,7 +756,7 @@ mod tests {
             PxRect::new(-50_000, 99_999, 700, 500),
             "a screen without size is left out"
         );
-        assert_eq!(os_title("Compile and run"), "Compile and run - Hammer Pro");
+        assert_eq!(os_title("Compile and run"), "Compile and run - Triphammer");
     }
 
     #[test]
@@ -783,6 +783,6 @@ mod tests {
         assert_eq!(b.inner_size, Some(egui::vec2(600.0, 800.0)));
         let b = builder(&ctx, "UV editor", egui::vec2(600.0, 800.0), egui::vec2(300.0, 300.0), None, false);
         assert_eq!(b.decorations, Some(false));
-        assert_eq!(b.title.as_deref(), Some("UV editor - Hammer Pro"));
+        assert_eq!(b.title.as_deref(), Some("UV editor - Triphammer"));
     }
 }

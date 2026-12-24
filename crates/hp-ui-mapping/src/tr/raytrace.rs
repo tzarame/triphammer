@@ -5,8 +5,8 @@ pub const TR: TrTable = &[
     ("raytrace.enable", "Use ray tracing", "Utiliser le ray tracing"),
     (
         "raytrace.enable_tip",
-        "Bake the lighting with Hammer Pro's physically based path tracer instead of the classic radiosity: global illumination with many bounces, soft shadows and color bleeding, on the GPU (CPU when there is none). Same lightmap formats, the map loads in every Source game. Off by default; only Hammer Pro's own compiler has it.",
-        "Calcule l'éclairage avec le path tracer physique de Hammer Pro au lieu de la radiosité classique : illumination globale avec de nombreux rebonds, ombres douces et couleurs qui débordent, sur le GPU (le CPU s'il n'y en a pas). Mêmes formats de lightmaps, la map se charge dans tous les jeux Source. Désactivé par défaut ; seul le compilateur de Hammer Pro le propose.",
+        "Bake the lighting with Triphammer's physically based path tracer instead of the classic radiosity: global illumination with many bounces, soft shadows and color bleeding, on the GPU (CPU when there is none). Same lightmap formats, the map loads in every Source game. Off by default; only Triphammer's own compiler has it.",
+        "Calcule l'éclairage avec le path tracer physique de Triphammer au lieu de la radiosité classique : illumination globale avec de nombreux rebonds, ombres douces et couleurs qui débordent, sur le GPU (le CPU s'il n'y en a pas). Mêmes formats de lightmaps, la map se charge dans tous les jeux Source. Désactivé par défaut ; seul le compilateur de Triphammer le propose.",
     ),
     ("raytrace.quality", "Quality", "Qualité"),
     (

@@ -28,7 +28,7 @@ impl Tasks {
         let root = if persistent {
             hp_app::settings::Settings::autosave_dir().with_file_name("team-mapping-snapshots")
         } else {
-            std::env::temp_dir().join(format!("HammerPro-team-snapshots-{}", std::process::id()))
+            std::env::temp_dir().join(format!("Triphammer-team-snapshots-{}", std::process::id()))
         };
         *self = Self { store: Some(SnapshotStore::new(root)), ..Self::default() };
     }

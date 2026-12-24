@@ -30,6 +30,38 @@ const fn c(r: u8, gr: u8, b: u8) -> Color32 {
 }
 
 pub const DARK: Palette = Palette {
+    bg0: c(0x1B, 0x1D, 0x1F),
+    bg1: c(0x2A, 0x2C, 0x2F),
+    bg2: c(0x30, 0x32, 0x36),
+    bg3: c(0x3A, 0x3D, 0x41),
+    bg4: c(0x48, 0x4C, 0x51),
+    border: c(0x41, 0x44, 0x48),
+    border_strong: c(0x5E, 0x62, 0x68),
+    selection: c(0x5A, 0x3F, 0x22),
+    text: c(0xF2, 0xF0, 0xEC),
+    text_weak: c(0xAD, 0xAF, 0xB1),
+    text_faint: c(0x7E, 0x81, 0x84),
+    strong: c(0xFF, 0xFF, 0xFF),
+    inverse: c(0x1B, 0x1D, 0x1F),
+};
+
+pub const LIGHT: Palette = Palette {
+    bg0: c(0xFF, 0xFF, 0xFF),
+    bg1: c(0xF5, 0xF3, 0xF0),
+    bg2: c(0xFC, 0xFB, 0xF9),
+    bg3: c(0xE8, 0xE5, 0xE0),
+    bg4: c(0xDA, 0xD6, 0xD0),
+    border: c(0xD6, 0xD2, 0xCB),
+    border_strong: c(0xAF, 0xA9, 0xA0),
+    selection: c(0xF4, 0xD3, 0xAC),
+    text: c(0x1C, 0x1A, 0x17),
+    text_weak: c(0x62, 0x5E, 0x58),
+    text_faint: c(0x98, 0x93, 0x8B),
+    strong: c(0x00, 0x00, 0x00),
+    inverse: c(0xFF, 0xFF, 0xFF),
+};
+
+pub const CLASSIC_DARK: Palette = Palette {
     bg0: c(0x15, 0x17, 0x1A),
     bg1: c(0x1E, 0x21, 0x25),
     bg2: c(0x25, 0x28, 0x2D),
@@ -45,7 +77,7 @@ pub const DARK: Palette = Palette {
     inverse: c(0x15, 0x17, 0x1A),
 };
 
-pub const LIGHT: Palette = Palette {
+pub const CLASSIC_LIGHT: Palette = Palette {
     bg0: g(0xFF),
     bg1: c(0xF1, 0xF3, 0xF6),
     bg2: c(0xFA, 0xFB, 0xFC),
@@ -61,8 +93,11 @@ pub const LIGHT: Palette = Palette {
     inverse: g(0xFF),
 };
 
-pub const DEFAULT_ACCENT: Color32 = c(0x4C, 0x9B, 0xFF);
-pub const DEFAULT_ACCENT_LIGHT: Color32 = c(0x1F, 0x6F, 0xD6);
+pub const CLASSIC_ACCENT: Color32 = c(0x4C, 0x9B, 0xFF);
+pub const CLASSIC_ACCENT_LIGHT: Color32 = c(0x1F, 0x6F, 0xD6);
+
+pub const DEFAULT_ACCENT: Color32 = c(0xF3, 0x9A, 0x3F);
+pub const DEFAULT_ACCENT_LIGHT: Color32 = c(0xB8, 0x5F, 0x0A);
 
 pub const MONO_DARK: Palette = Palette {
     bg0: g(0x0A),
@@ -98,6 +133,21 @@ pub const MONO_LIGHT: Palette = Palette {
 
 static IS_DARK: AtomicBool = AtomicBool::new(true);
 static MONO: AtomicBool = AtomicBool::new(false);
+static CLASSIC: AtomicBool = AtomicBool::new(false);
+
+/// The original Hammer Pro look. Fonts follow only after `fonts::install`.
+pub fn set_classic(on: bool) {
+    CLASSIC.store(on, Ordering::Relaxed);
+}
+
+pub fn is_classic() -> bool {
+    CLASSIC.load(Ordering::Relaxed)
+}
+
+/// A size of the current look: the new one, or the one Hammer Pro shipped with.
+pub fn metric<T>(new: T, classic: T) -> T {
+    if is_classic() { classic } else { new }
+}
 
 pub fn set_monochrome(on: bool) {
     MONO.store(on, Ordering::Relaxed);
@@ -117,6 +167,8 @@ pub fn palette() -> &'static Palette {
 
 pub fn palette_of(theme: ThemeChoice) -> &'static Palette {
     match (theme, is_monochrome()) {
+        (ThemeChoice::Dark, false) if is_classic() => &CLASSIC_DARK,
+        (ThemeChoice::Light, false) if is_classic() => &CLASSIC_LIGHT,
         (ThemeChoice::Dark, false) => &DARK,
         (ThemeChoice::Light, false) => &LIGHT,
         (ThemeChoice::Dark, true) => &MONO_DARK,
@@ -141,7 +193,16 @@ pub fn accent_color() -> Option<Color32> {
 }
 
 fn accent_for(dark: bool) -> Option<Color32> {
-    custom_accent().or_else(|| (!is_monochrome()).then_some(if dark { DEFAULT_ACCENT } else { DEFAULT_ACCENT_LIGHT }))
+    custom_accent().or_else(|| (!is_monochrome()).then_some(default_accent(dark)))
+}
+
+fn default_accent(dark: bool) -> Color32 {
+    match (dark, is_classic()) {
+        (true, false) => DEFAULT_ACCENT,
+        (false, false) => DEFAULT_ACCENT_LIGHT,
+        (true, true) => CLASSIC_ACCENT,
+        (false, true) => CLASSIC_ACCENT_LIGHT,
+    }
 }
 
 fn mix(a: Color32, b: Color32, t: f32) -> Color32 {
@@ -377,9 +438,9 @@ fn gray_visuals(theme: ThemeChoice) -> Visuals {
     v.faint_bg_color = if is_monochrome() {
         if dark { g(0x15) } else { g(0xF0) }
     } else if dark {
-        c(0x1A, 0x1C, 0x20)
+        metric(c(0x24, 0x26, 0x29), c(0x1A, 0x1C, 0x20))
     } else {
-        c(0xEA, 0xED, 0xF1)
+        metric(c(0xEC, 0xEA, 0xE6), c(0xEA, 0xED, 0xF1))
     };
     v.extreme_bg_color = p.bg0;
     v.text_edit_bg_color = Some(p.bg0);
@@ -462,20 +523,20 @@ pub fn apply(ctx: &egui::Context, theme: ThemeChoice, ui_scale: f32) {
     });
     ctx.set_visuals(visuals);
     ctx.all_styles_mut(|style| {
-        style.spacing.item_spacing = egui::vec2(6.0, 4.0);
-        style.spacing.button_padding = egui::vec2(7.0, 1.0);
+        style.spacing.item_spacing = metric(egui::vec2(6.0, 5.0), egui::vec2(6.0, 4.0));
+        style.spacing.button_padding = metric(egui::vec2(8.0, 2.0), egui::vec2(7.0, 1.0));
         style.spacing.menu_margin = egui::Margin::same(6);
-        style.spacing.interact_size.y = 22.0;
+        style.spacing.interact_size.y = metric(24.0, 22.0);
         style.spacing.scroll.floating = true;
         style.spacing.scroll.bar_width = 8.0;
         style.spacing.scroll.floating_allocated_width = 0.0;
         use egui::{FontFamily::Monospace, FontFamily::Proportional, FontId, TextStyle};
         style.text_styles = [
             (TextStyle::Small, FontId::new(12.0, Proportional)),
-            (TextStyle::Body, FontId::new(14.0, Proportional)),
-            (TextStyle::Button, FontId::new(14.0, Proportional)),
-            (TextStyle::Heading, FontId::new(19.0, Proportional)),
-            (TextStyle::Monospace, FontId::new(13.0, Monospace)),
+            (TextStyle::Body, FontId::new(metric(13.0, 14.0), Proportional)),
+            (TextStyle::Button, FontId::new(metric(13.0, 14.0), Proportional)),
+            (TextStyle::Heading, FontId::new(metric(16.0, 19.0), Proportional)),
+            (TextStyle::Monospace, FontId::new(metric(12.0, 13.0), Monospace)),
         ]
         .into();
     });
@@ -598,7 +659,7 @@ mod tests {
         assert!(
             luma(LIGHT.bg0) > luma(LIGHT.bg1) && luma(LIGHT.bg1) > luma(LIGHT.bg3) && luma(LIGHT.bg3) > luma(LIGHT.bg4)
         );
-        for p in [&DARK, &LIGHT] {
+        for p in [&DARK, &LIGHT, &CLASSIC_DARK, &CLASSIC_LIGHT] {
             assert!((luma(p.text) - luma(p.bg1)).abs() > 180, "primary text contrast");
             assert!((luma(p.text_weak) - luma(p.bg1)).abs() > 70, "secondary text contrast");
             assert!((luma(p.strong) - luma(p.inverse)).abs() > 225, "inverted fills");
@@ -822,6 +883,23 @@ mod tests {
         assert_eq!(text_weak(), MONO_DARK.text_weak);
         assert!(ctx.global_style().visuals.dark_mode);
         set_monochrome(false);
+    }
+
+    #[test]
+    fn the_classic_look_brings_the_old_sizes_and_colors_back() {
+        let _guard = crate::testing::lang_lock();
+        set_accent(None);
+        let ctx = egui::Context::default();
+        let look = |classic| {
+            set_classic(classic);
+            apply(&ctx, ThemeChoice::Dark, 1.0);
+            let s = ctx.global_style();
+            (s.visuals.panel_fill, accent(), s.spacing.interact_size.y, s.text_styles[&egui::TextStyle::Body].size)
+        };
+        let old = look(true);
+        let new = look(false);
+        assert_eq!(old, (CLASSIC_DARK.bg1, CLASSIC_ACCENT, 22.0, 14.0));
+        assert_eq!(new, (DARK.bg1, DEFAULT_ACCENT, 24.0, 13.0));
     }
 
     #[test]

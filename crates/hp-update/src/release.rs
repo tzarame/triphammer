@@ -95,7 +95,7 @@ mod tests {
         "url": "https://api.github.com/repos/oracleidt/hammerpro/releases/1",
         "html_url": "https://github.com/oracleidt/hammerpro/releases/tag/v1.0.3",
         "tag_name": "v1.0.3",
-        "name": "Hammer Pro 1.0.3",
+        "name": "Triphammer 1.0.3",
         "draft": false,
         "prerelease": false,
         "body": "## New\r\n- auto update\r\n- fixes",
@@ -113,7 +113,7 @@ mod tests {
         let r = parse_release(SAMPLE).unwrap();
         assert_eq!(r.tag, "v1.0.3");
         assert_eq!(r.version.to_string(), "1.0.3");
-        assert_eq!(r.title, "Hammer Pro 1.0.3");
+        assert_eq!(r.title, "Triphammer 1.0.3");
         assert_eq!(r.notes, "## New\n- auto update\n- fixes");
         assert_eq!(r.assets.len(), 3);
         assert_eq!(r.page_url, "https://github.com/oracleidt/hammerpro/releases/tag/v1.0.3");

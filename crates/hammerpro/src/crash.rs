@@ -35,7 +35,7 @@ fn now_millis() -> u128 {
 
 pub fn report_text(message: &str, location: &str, thread: &str, backtrace: &str, log: &[String]) -> String {
     let mut out = String::new();
-    out.push_str(&format!("Hammer Pro {} crash report\n", env!("CARGO_PKG_VERSION")));
+    out.push_str(&format!("Triphammer {} crash report\n", env!("CARGO_PKG_VERSION")));
     out.push_str(&format!("time (unix): {}\n", now_secs()));
     out.push_str(&format!("os: {} {}\n", std::env::consts::OS, std::env::consts::ARCH));
     out.push_str(&format!("thread: {thread}\nlocation: {location}\nmessage: {message}\n\nbacktrace:\n{backtrace}\n"));
@@ -116,7 +116,7 @@ fn marker_name(pid: u32) -> String {
 
 pub fn unexpected_end_text(previous_log: Option<&str>, previous_run: &str) -> String {
     let mut out = String::new();
-    out.push_str(&format!("Hammer Pro {} crash report\n", env!("CARGO_PKG_VERSION")));
+    out.push_str(&format!("Triphammer {} crash report\n", env!("CARGO_PKG_VERSION")));
     out.push_str(&format!("time (unix): {}\n", now_secs()));
     out.push_str(&format!("os: {} {}\n", std::env::consts::OS, std::env::consts::ARCH));
     out.push_str("message: the previous run ended without closing normally and without a panic ");

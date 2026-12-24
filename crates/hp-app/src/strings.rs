@@ -1,7 +1,7 @@
 use crate::i18n::TrTable;
 
 pub const TR: TrTable = &[
-    ("app.name", "Hammer Pro", "Hammer Pro"),
+    ("app.name", "Triphammer", "Triphammer"),
     ("app.tagline", "Modern Source map editor", "Éditeur de maps Source moderne"),
     ("app.untitled", "Untitled", "Sans titre"),
     ("app.damaged_title", "{0} (damaged)", "{0} (endommagé)"),
@@ -125,7 +125,7 @@ pub const TR: TrTable = &[
     ("action.keyboard_shortcuts", "Keyboard shortcuts", "Raccourcis clavier"),
     ("action.open_docs", "Documentation", "Documentation"),
     ("action.report_issue", "Report an issue", "Signaler un problème"),
-    ("action.about", "About Hammer Pro", "À propos de Hammer Pro"),
+    ("action.about", "About Triphammer", "À propos de Triphammer"),
     ("tool.select", "Select", "Sélection"),
     ("tool.camera", "Camera", "Caméra"),
     ("tool.entity", "Entity", "Entité"),

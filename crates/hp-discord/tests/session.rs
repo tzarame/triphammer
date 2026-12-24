@@ -120,7 +120,7 @@ fn activity(map: &str, tool: &str) -> Activity {
         state: tool.into(),
         start: Some(1_700_000_000),
         large_image: "hammerpro".into(),
-        large_text: "Hammer Pro 1.0.0".into(),
+        large_text: "Triphammer 1.0.0".into(),
         ..Activity::default()
     }
 }

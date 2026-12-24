@@ -1126,7 +1126,7 @@ fn indirect_volume(bsp: &hp_bsp::Bsp) -> Option<Arc<hp_render::IndirectVolume>> 
 pub(crate) fn child_exe() -> Option<PathBuf> {
     std::env::current_exe()
         .ok()
-        .filter(|p| !cfg!(test) || p.file_stem().is_some_and(|s| s.to_string_lossy().eq_ignore_ascii_case("hammerpro")))
+        .filter(|p| !cfg!(test) || p.file_stem().is_some_and(|s| s.to_string_lossy().eq_ignore_ascii_case("triphammer")))
 }
 
 const MIN_ATLAS: u32 = 256;

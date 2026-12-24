@@ -182,7 +182,7 @@ domain! { "entities and io";
         }, [];
     set_max_distance: Edit, "Set the maximum distance of entities",
         "One maximum distance for entities, written to the key each class honours in Garry's Mod: light and \
-        light_spot _distance (the light stops there: models in game, lightmaps with Hammer Pro's compiler), props, \
+        light_spot _distance (the light stops there: models in game, lightmaps with Triphammer's compiler), props, \
         info_overlay and env_detail_controller fademaxdist (with a fademindist start so they fade out), \
         env_lightglow OuterMaxDist, func_lod DisappearMaxDist, light_dynamic distance and point_spotlight \
         SpotlightLength (only shortened). 0 removes the limit. Classes the game cannot limit (logic entities, \
@@ -197,7 +197,7 @@ domain! { "entities and io";
 }
 
 fn fgd(state: &AppState) -> R<&hp_fgd::ResolvedFgd> {
-    state.assets.fgd().ok_or_else(|| "no FGD is loaded (configure the game in Hammer Pro's settings)".to_owned())
+    state.assets.fgd().ok_or_else(|| "no FGD is loaded (configure the game in Triphammer's settings)".to_owned())
 }
 
 fn kind_name(k: &hp_fgd::ClassKind) -> String {
@@ -671,7 +671,7 @@ pub(super) fn rename_edit<T>(
     f: impl FnOnce(&mut hp_editor::Document, Option<&hp_fgd::ResolvedFgd>) -> hp_editor::EditResult<T>,
 ) -> R<T> {
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let label = super::tools::undo_label(tool);
     let fgd = state.assets.fgd();

@@ -250,7 +250,7 @@ mod win {
                 let handle = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, 0, pid);
                 if handle.is_null() {
                     return Err(AccessError(format!(
-                        "cannot open process {pid} for reading (error {}); run Hammer Pro as the same user as the game, or as administrator",
+                        "cannot open process {pid} for reading (error {}); run Triphammer as the same user as the game, or as administrator",
                         windows_sys::Win32::Foundation::GetLastError()
                     )));
                 }

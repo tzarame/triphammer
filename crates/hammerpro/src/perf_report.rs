@@ -70,7 +70,7 @@ pub(crate) fn format_report(d: &ReportData) -> String {
         out.push_str(&s);
         out.push('\n');
     };
-    line("Hammer Pro performance report".to_owned());
+    line("Triphammer performance report".to_owned());
     line(format!("version: {}", d.version));
     match &d.adapter {
         Some(c) => {

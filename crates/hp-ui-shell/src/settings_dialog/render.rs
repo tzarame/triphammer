@@ -1211,7 +1211,7 @@ pub(crate) const TR: TrTable = &[
     ("shell.render.graphics_api_now", "In use: {0}", "Utilisée : {0}"),
     ("shell.render.dx12_compiler", "DirectX 12 shader compiler", "Compilateur de shaders DirectX 12"),
     ("shell.render.dx12_compiler_fxc", "FXC (built into Windows, slow)", "FXC (inclus dans Windows, lent)"),
-    ("shell.render.dx12_compiler_dxc", "DXC (shipped with Hammer Pro, fast)", "DXC (fourni avec Hammer Pro, rapide)"),
+    ("shell.render.dx12_compiler_dxc", "DXC (shipped with Triphammer, fast)", "DXC (fourni avec Triphammer, rapide)"),
     (
         "shell.render.dx12_compiler_tip",
         "Only used with DirectX 12, applied at the next start. FXC (default) comes with Windows and is slow on the first start only: the compiled shaders are kept for the next starts. DXC compiles about 5 times faster but is experimental and needs dxcompiler.dll (1.8.2502 or newer) next to hammerpro.exe; without the DLL, FXC is used.",
@@ -1226,8 +1226,8 @@ pub(crate) const TR: TrTable = &[
     ("shell.render.gfx_memory", "Graphics memory", "Mémoire graphique"),
     (
         "shell.render.gfx_memory_tip",
-        "How much of the graphics card Hammer Pro plans to use, and how carefully. A budget set below replaces the one of the mode.",
-        "Quelle part de la carte graphique Hammer Pro prévoit d'utiliser, et avec quelle prudence. Un budget réglé ci-dessous remplace celui du mode.",
+        "How much of the graphics card Triphammer plans to use, and how carefully. A budget set below replaces the one of the mode.",
+        "Quelle part de la carte graphique Triphammer prévoit d'utiliser, et avec quelle prudence. Un budget réglé ci-dessous remplace celui du mode.",
     ),
     ("shell.render.gfx_memory_auto", "Auto", "Auto"),
     ("shell.render.gfx_memory_low", "Low", "Faible"),
@@ -1258,8 +1258,8 @@ pub(crate) const TR: TrTable = &[
     ("shell.render.vram_auto", "Automatic", "Automatique"),
     (
         "shell.render.vram_budget_tip",
-        "How much graphics card memory Hammer Pro may use. Automatic: the budget of the Graphics memory mode (Normal: 90% of what Windows gives the program, or 3 GB, 1.5 GB on integrated graphics, when the driver does not tell, at most 2 GB on integrated graphics, which use the system memory; Low: half, 1 GB at most). Above 85% the maps open in other tabs are freed from the graphics card; textures that would go over the budget are loaded smaller, and above the budget textures are shown at a lower resolution until memory is free again.",
-        "Quantité de mémoire de la carte graphique que Hammer Pro peut utiliser. Automatique : le budget du mode de mémoire graphique (Normale : 90 % de ce que Windows donne au programme, ou 3 Go, 1,5 Go sur une puce graphique intégrée, quand le pilote ne le dit pas, au plus 2 Go sur une puce graphique intégrée, qui utilise la mémoire du système ; Faible : la moitié, 1 Go au plus). Au-delà de 85 %, les maps ouvertes dans les autres onglets sont retirées de la carte graphique ; les textures qui dépasseraient le budget sont chargées plus petites, et au-delà du budget, les textures sont affichées en plus basse résolution jusqu'à ce que la mémoire se libère.",
+        "How much graphics card memory Triphammer may use. Automatic: the budget of the Graphics memory mode (Normal: 90% of what Windows gives the program, or 3 GB, 1.5 GB on integrated graphics, when the driver does not tell, at most 2 GB on integrated graphics, which use the system memory; Low: half, 1 GB at most). Above 85% the maps open in other tabs are freed from the graphics card; textures that would go over the budget are loaded smaller, and above the budget textures are shown at a lower resolution until memory is free again.",
+        "Quantité de mémoire de la carte graphique que Triphammer peut utiliser. Automatique : le budget du mode de mémoire graphique (Normale : 90 % de ce que Windows donne au programme, ou 3 Go, 1,5 Go sur une puce graphique intégrée, quand le pilote ne le dit pas, au plus 2 Go sur une puce graphique intégrée, qui utilise la mémoire du système ; Faible : la moitié, 1 Go au plus). Au-delà de 85 %, les maps ouvertes dans les autres onglets sont retirées de la carte graphique ; les textures qui dépasseraient le budget sont chargées plus petites, et au-delà du budget, les textures sont affichées en plus basse résolution jusqu'à ce que la mémoire se libère.",
     ),
     (
         "shell.render.vram_keep_tabs",

@@ -56,7 +56,7 @@ const SPECS: &[ToolSpec] = &[
     ToolSpec {
         name: "screenshot_window",
         title: "Screenshot of the window",
-        description: "PNG of the whole Hammer Pro window as the user sees it (title bar with the menus, panels, \
+        description: "PNG of the whole Triphammer window as the user sees it (title bar with the menus, panels, \
             dialogs, views), optionally a region in window points and downscaled so the longest side is at most \
             max_size pixels. The Compile and run window is a separate window by default (setting \
             compile.separate_window): it is not in the main window's image; window \"compile\" captures it, \
@@ -198,7 +198,7 @@ const SPECS: &[ToolSpec] = &[
     ToolSpec {
         name: "wait_frames",
         title: "Wait for frames",
-        description: "Wait until Hammer Pro drew this many frames (animations, loading, a dialog opening), then \
+        description: "Wait until Triphammer drew this many frames (animations, loading, a dialog opening), then \
             answer with the editor state.",
         kind: ToolKind::Read,
         schema: || object(json!({ "frames": integer("Frames to wait (default 2).", 1, MAX_FRAMES as i64) }), &[]),

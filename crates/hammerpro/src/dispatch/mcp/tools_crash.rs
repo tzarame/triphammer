@@ -13,7 +13,7 @@ const DEFAULT_LINES: u64 = 400;
 
 domain! { "diagnostics";
     get_crash_reports: Read, "Crash reports",
-        "The crash reports Hammer Pro wrote (panics, worker thread failures, a previous run that ended \
+        "The crash reports Triphammer wrote (panics, worker thread failures, a previous run that ended \
         without closing, a lost graphics device), newest first: file name, kind, size, time and the message \
         line. Give report (a file name from the list) to read one report: its text with the backtrace and \
         the last log lines of that run (lines limits the size). Only the files of the crash folder are read.",
@@ -21,8 +21,8 @@ domain! { "diagnostics";
             "report": string("File name of one report from the list, e.g. crash-1731234567890.txt."),
             "lines": integer("Most lines of the report returned (default 400).", 1, 5000),
         }, [];
-    get_app_log: Read, "Hammer Pro log",
-        "The last lines of Hammer Pro's own log of this session (warnings, errors and notes of the editor, \
+    get_app_log: Read, "Triphammer log",
+        "The last lines of Triphammer's own log of this session (warnings, errors and notes of the editor, \
         not the compile log: use get_compile_log for that), oldest first. Filter with contains (case \
         insensitive) and limit the count with lines. The log file itself is in the logs folder shown.",
         {
@@ -170,7 +170,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("hp_mcp_crash_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("crash-100.txt"), "Hammer Pro crash report\nmessage: boom\n\nbacktrace:\na\nb\n")
+        std::fs::write(dir.join("crash-100.txt"), "Triphammer crash report\nmessage: boom\n\nbacktrace:\na\nb\n")
             .unwrap();
         std::fs::write(dir.join("crash-200-worker.txt"), "message: worker failed\n").unwrap();
         std::fs::write(dir.join("pending.txt"), "x").unwrap();
@@ -186,7 +186,7 @@ mod tests {
         assert_eq!(v["reports"][0]["kind"], "worker_thread");
         assert_eq!(v["reports"][1]["message"], "boom");
         let one = run(json!({ "report": "crash-100.txt", "lines": 2 })).unwrap().structured.unwrap();
-        assert_eq!(one["text"], "Hammer Pro crash report\nmessage: boom");
+        assert_eq!(one["text"], "Triphammer crash report\nmessage: boom");
         assert_eq!(one["truncated"], true);
         assert!(run(json!({ "report": "../settings.toml" })).is_err());
         assert!(run(json!({ "report": "crash-999.txt" })).unwrap_err().contains("no such report"));

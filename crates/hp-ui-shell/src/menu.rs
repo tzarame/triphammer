@@ -243,7 +243,7 @@ fn hammer_order(group: MenuGroup) -> &'static [Action] {
         ],
         MenuGroup::ToolsSwitch => &TOOLS_MENU_ORDER,
         MenuGroup::HelpDocs => &[A::OpenDocs, A::KeyboardShortcuts, A::EntityHelp],
-        MenuGroup::HelpSupport => &[A::ReportIssue, A::CheckForUpdates],
+        MenuGroup::HelpSupport => &[A::CopyPerformanceReport],
         _ => &[],
     }
 }
@@ -911,6 +911,11 @@ mod tests {
         for id in old {
             let action = Action::from_id(id).unwrap_or_else(|| panic!("{id} was in the 2.0.2 menus and is gone"));
             assert!(action.is_ready(), "{id}");
+            // Both lead to the Hammer Pro project, so Triphammer does not offer them.
+            if matches!(action, Action::ReportIssue | Action::CheckForUpdates) {
+                assert!(!listed.contains(&action), "{id}");
+                continue;
+            }
             assert!(listed.contains(&action), "{id} was in the 2.0.2 menus and is not in the menus now");
         }
     }
@@ -1205,8 +1210,6 @@ mod tests {
                 A::KeyboardShortcuts.id(),
                 A::EntityHelp.id(),
                 "|",
-                A::ReportIssue.id(),
-                A::CheckForUpdates.id(),
                 A::CopyPerformanceReport.id(),
                 "FirstRun",
                 "|",

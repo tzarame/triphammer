@@ -105,7 +105,7 @@ domain! { "vtf textures";
         "Open a texture in the VTF editor window, or in the external editor (VTFEdit, VTFEdit++, VTFEdit Reloaded or \
         another installed VTF editor: see list_vtf_editors) with external: true. Without arguments the empty \
         window opens. With an external editor the texture is extracted when it is inside an archive, and saving \
-        there copies it into a custom texture folder and reloads it in Hammer Pro. Shows what the user sees.",
+        there copies it into a custom texture folder and reloads it in Triphammer. Shows what the user sees.",
         {
             "texture": string("Game texture name."),
             "file": string("A .vtf file, or an image to make a new texture from."),

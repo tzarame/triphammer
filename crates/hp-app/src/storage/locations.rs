@@ -57,8 +57,8 @@ const fn dir(root: Root, rel: &'static str) -> Part {
     Part { root, rel, filter: Filter::All }
 }
 
-const TEMP_ROW_PREFIXES: &[&str] = &["hammerpro_", "hammerpro-light", ".hammerpro_build"];
-const UPDATE_PREFIXES: &[&str] = &["hammerpro-update"];
+const TEMP_ROW_PREFIXES: &[&str] = &["triphammer_", "triphammer-light", ".hammerpro_build"];
+const UPDATE_PREFIXES: &[&str] = &["triphammer-update"];
 const INDEX_PREFIXES: &[&str] = &["content_index"];
 const SETTINGS_PREFIXES: &[&str] = &["settings"];
 const RESERVED_CACHE_NAMES: &[&str] = &["mcp"];
@@ -246,7 +246,7 @@ pub struct AppDirs {
 }
 
 fn owned(p: &Path) -> bool {
-    p.components().any(|c| c.as_os_str() == "HammerPro")
+    p.components().any(|c| c.as_os_str() == "Triphammer")
 }
 
 impl AppDirs {
@@ -353,7 +353,7 @@ impl AppDirs {
         let parent = parent.canonicalize().map_err(|e| format!("the parent folder cannot be resolved: {e}"))?;
         let inside = parent.starts_with(&base);
         if !inside {
-            return Err("outside the folders of Hammer Pro".to_owned());
+            return Err("outside the folders of Triphammer".to_owned());
         }
         if root == Root::Temp {
             let lower = name.to_string_lossy().to_ascii_lowercase();
@@ -363,7 +363,7 @@ impl AppDirs {
                 .filter(|p| p.root == Root::Temp)
                 .any(|p| matches!(p.filter, Filter::Prefixes(list) if list.iter().any(|x| lower.starts_with(x))));
             if parent != base || !known {
-                return Err("not a Hammer Pro temporary item".to_owned());
+                return Err("not a Triphammer temporary item".to_owned());
             }
         }
         Ok(parent.join(name))
@@ -373,7 +373,7 @@ impl AppDirs {
 pub fn in_use(root: Root, path: &Path) -> Option<&'static str> {
     let name = path.file_name()?.to_string_lossy().to_ascii_lowercase();
     match root {
-        Root::Logs if name == "hammerpro.log" => Some("the log being written"),
+        Root::Logs if name == "triphammer.log" => Some("the log being written"),
         Root::Crash if name.starts_with("running-") => Some("a running session marker"),
         Root::Temp => {
             let pid = std::process::id();

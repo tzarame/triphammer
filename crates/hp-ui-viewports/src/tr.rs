@@ -191,13 +191,13 @@ pub const TR: TrTable = &[
     ("viewport.player.cubemaps_built", "cubemaps: built in game ({0})", "cubemaps : construites en jeu ({0})"),
     (
         "viewport.player.cubemaps_drawn",
-        "cubemaps: drawn by Hammer Pro ({0}, the map has VBSP's placeholders only)",
-        "cubemaps : dessinées par Hammer Pro ({0}, la map n'a que les cubemaps provisoires de VBSP)",
+        "cubemaps: drawn by Triphammer ({0}, the map has VBSP's placeholders only)",
+        "cubemaps : dessinées par Triphammer ({0}, la map n'a que les cubemaps provisoires de VBSP)",
     ),
     (
         "viewport.player.cubemaps_both",
-        "cubemaps: {0} built in game, {1} drawn by Hammer Pro",
-        "cubemaps : {0} construites en jeu, {1} dessinées par Hammer Pro",
+        "cubemaps: {0} built in game, {1} drawn by Triphammer",
+        "cubemaps : {0} construites en jeu, {1} dessinées par Triphammer",
     ),
     (
         "viewport.player.light_off",

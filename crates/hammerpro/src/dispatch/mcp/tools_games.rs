@@ -9,7 +9,7 @@ const MAX_ID: usize = 260;
 
 domain! { "games";
     list_games: Read, "List the games",
-        "The Source games Hammer Pro compiles maps for: those found on this computer first (Steam libraries and \
+        "The Source games Triphammer compiles maps for: those found on this computer first (Steam libraries and \
         sourcemods, with their folders), then the others (maps still compile in their format). Each with its id, \
         engine branch, BSP version, static prop format, limits, FGD files and executable.",
         { "installed_only": boolean("Only the games found on this computer.") }, [];

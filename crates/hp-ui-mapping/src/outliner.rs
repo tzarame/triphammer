@@ -537,7 +537,7 @@ impl Outliner {
         }
 
         ui.horizontal(|ui| {
-            let width = (ui.available_width() - 64.0).max(80.0);
+            let width = (ui.available_width() - hp_app::theme::metric(72.0, 64.0)).max(80.0);
             ui.allocate_ui(vec2(width, ui.spacing().interact_size.y), |ui| {
                 if hp_app::widgets::search_box(ui, &mut self.search, t!("outliner.search_hint")) {
                     self.filter = Filter::new(&self.search);

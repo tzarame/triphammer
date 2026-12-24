@@ -412,10 +412,10 @@ pub(crate) const TR: TrTable = &[
     ("shell.view.scheme", "Camera controls", "Contrôles de la caméra"),
     (
         "shell.view.scheme_tip",
-        "Mouse and keyboard controls of the views, like Hammer Pro, Hammer or Hammer++",
-        "Contrôles des vues à la souris et au clavier, comme Hammer Pro, Hammer ou Hammer++",
+        "Mouse and keyboard controls of the views, like Triphammer, Hammer or Hammer++",
+        "Contrôles des vues à la souris et au clavier, comme Triphammer, Hammer ou Hammer++",
     ),
-    ("shell.view.scheme_hammerpro", "Hammer Pro", "Hammer Pro"),
+    ("shell.view.scheme_hammerpro", "Triphammer", "Triphammer"),
     ("shell.view.scheme_hammer", "Hammer", "Hammer"),
     ("shell.view.scheme_hammerpp", "Hammer++ (middle mouse)", "Hammer++ (bouton du milieu)"),
     ("shell.view.ctl_mmb", "Middle mouse drag", "Bouton du milieu + glisser"),

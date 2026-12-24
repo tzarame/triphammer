@@ -59,8 +59,8 @@ pub const TR: TrTable = &[
     ("compile.bsp_beside_vmf", "Save BSP beside VMF", "Enregistrer le BSP à côté du VMF"),
     (
         "compile.bsp_beside_vmf_tip",
-        "Write the final BSP next to the source VMF. Temporary snapshots and intermediate files use Hammer Pro's cache instead of a .hammerpro_build folder beside the map. The source VMF is never overwritten. Applies to the next compile.",
-        "Écrire le BSP final à côté du VMF source. Les copies temporaires et fichiers intermédiaires utilisent le cache de Hammer Pro au lieu d'un dossier .hammerpro_build à côté de la map. Le VMF source n'est jamais écrasé. S'applique à la prochaine compilation.",
+        "Write the final BSP next to the source VMF. Temporary snapshots and intermediate files use Triphammer's cache instead of a .hammerpro_build folder beside the map. The source VMF is never overwritten. Applies to the next compile.",
+        "Écrire le BSP final à côté du VMF source. Les copies temporaires et fichiers intermédiaires utilisent le cache de Triphammer au lieu d'un dossier .hammerpro_build à côté de la map. Le VMF source n'est jamais écrasé. S'applique à la prochaine compilation.",
     ),
     ("compile.launch_game", "Launch the game", "Lancer le jeu"),
     ("compile.via_steam", "Through Steam", "Via Steam"),
@@ -73,8 +73,8 @@ pub const TR: TrTable = &[
     ("compile.finish_sound", "Sound when done", "Son à la fin"),
     (
         "compile.finish_sound_tip",
-        "Play a short bell when a compile ends, even when Hammer Pro is in the background: a bright ding on success, a soft low tone on failure or leak. Nothing when the compile is cancelled.",
-        "Joue une courte cloche à la fin d'une compilation, même quand Hammer Pro est en arrière plan : un ding clair en cas de réussite, un son grave et doux en cas d'échec ou de fuite. Rien quand la compilation est annulée.",
+        "Play a short bell when a compile ends, even when Triphammer is in the background: a bright ding on success, a soft low tone on failure or leak. Nothing when the compile is cancelled.",
+        "Joue une courte cloche à la fin d'une compilation, même quand Triphammer est en arrière plan : un ding clair en cas de réussite, un son grave et doux en cas d'échec ou de fuite. Rien quand la compilation est annulée.",
     ),
     ("compile.finish_sound_volume", "Volume", "Volume"),
     ("compile.finish_sound_test", "Test", "Tester"),
@@ -122,8 +122,8 @@ pub const TR: TrTable = &[
     ("compile.detecting", "Looking for the game...", "Recherche du jeu..."),
     (
         "compile.compiler_builtin",
-        "Compiler: Hammer Pro {0} (built in), game: {1}",
-        "Compilateur : Hammer Pro {0} (intégré), jeu : {1}",
+        "Compiler: Triphammer {0} (built in), game: {1}",
+        "Compilateur : Triphammer {0} (intégré), jeu : {1}",
     ),
     (
         "compile.err_no_game",
@@ -285,14 +285,14 @@ pub const TR: TrTable = &[
     ("compile.detach", "Separate window", "Fenêtre séparée"),
     (
         "compile.detach_tip",
-        "Show this window as a window of its own: move it out of Hammer Pro, to another screen, and keep working while it compiles. Remembered for the next times.",
-        "Afficher cette fenêtre dans sa propre fenêtre : sortez-la de Hammer Pro, mettez-la sur un autre écran et continuez à travailler pendant la compilation. Retenu pour les prochaines fois.",
+        "Show this window as a window of its own: move it out of Triphammer, to another screen, and keep working while it compiles. Remembered for the next times.",
+        "Afficher cette fenêtre dans sa propre fenêtre : sortez-la de Triphammer, mettez-la sur un autre écran et continuez à travailler pendant la compilation. Retenu pour les prochaines fois.",
     ),
     ("compile.attach", "Put back in the main window", "Remettre dans la fenêtre principale"),
     (
         "compile.attach_tip",
-        "Show this window inside the Hammer Pro window again. Remembered for the next times.",
-        "Afficher à nouveau cette fenêtre dans la fenêtre de Hammer Pro. Retenu pour les prochaines fois.",
+        "Show this window inside the Triphammer window again. Remembered for the next times.",
+        "Afficher à nouveau cette fenêtre dans la fenêtre de Triphammer. Retenu pour les prochaines fois.",
     ),
     ("compile.problem_list", "Problems: {0} errors, {1} warnings", "Problèmes : {0} erreurs, {1} avertissements"),
     ("compile.problem_goto", "Click to go there: {0}", "Cliquez pour y aller : {0}"),
@@ -406,8 +406,8 @@ pub const TR: TrTable = &[
     ("compile.notice.terminated", "{0} was terminated.", "{0} a été interrompu."),
     (
         "compile.notice.step_out_of_memory",
-        "The {0} step ran out of memory: it asked for {1} in one block. One part of the map is probably far bigger than the rest (a huge or broken face, a very fine lightmap scale, a corrupted displacement): run Check for problems, or send the compile log to the Hammer Pro developers.",
-        "L'étape {0} a manqué de mémoire : elle a demandé {1} d'un seul bloc. Une partie de la carte est sans doute bien plus grande que le reste (une face énorme ou cassée, une échelle de lightmap très fine, un déplacement corrompu) : lancez Vérifier les problèmes, ou envoyez le journal de compilation aux développeurs de Hammer Pro.",
+        "The {0} step ran out of memory: it asked for {1} in one block. One part of the map is probably far bigger than the rest (a huge or broken face, a very fine lightmap scale, a corrupted displacement): run Check for problems, or send the compile log to the Triphammer developers.",
+        "L'étape {0} a manqué de mémoire : elle a demandé {1} d'un seul bloc. Une partie de la carte est sans doute bien plus grande que le reste (une face énorme ou cassée, une échelle de lightmap très fine, un déplacement corrompu) : lancez Vérifier les problèmes, ou envoyez le journal de compilation aux développeurs de Triphammer.",
     ),
     (
         "compile.notice.crashed_during",
@@ -1237,8 +1237,8 @@ pub const TR: TrTable = &[
     ("compile.expert.running", "Expert mode: running the profile {0}.", "Mode expert : exécution du profil {0}."),
     (
         "compile.expert.needs_builtin",
-        "Another compiler is chosen for this game: Expert profiles only run with Hammer Pro's compiler, so this tab is not used now.",
-        "Un autre compilateur est choisi pour ce jeu : les profils experts ne tournent qu'avec le compilateur de Hammer Pro, cet onglet ne sert donc pas pour l'instant.",
+        "Another compiler is chosen for this game: Expert profiles only run with Triphammer's compiler, so this tab is not used now.",
+        "Un autre compilateur est choisi pour ce jeu : les profils experts ne tournent qu'avec le compilateur de Triphammer, cet onglet ne sert donc pas pour l'instant.",
     ),
     ("compile.expert.new", "New", "Nouveau"),
     ("compile.expert.new_name", "New profile", "Nouveau profil"),
@@ -1312,8 +1312,8 @@ pub const TR: TrTable = &[
     ("compile.rad_file", "Use a .rad file", "Utiliser un fichier .rad"),
     (
         "compile.rad_file_tip",
-        "Adds this .rad file to the lighting step (-lights): its texture lights (material r g b brightness, with optional HDR values), noshadow materials and forcetextureshadow models, read after the game lights.rad and before the map .rad, so its lines win over lights.rad. Hammer Pro's compiler and Valve's vrad.exe both get it, and the Baked, Player view, Ray traced and Lit previews use the same files. A relative path starts at the map folder. Off: the game lights.rad and the map .rad only, like before.",
-        "Ajoute ce fichier .rad à l'étape d'éclairage (-lights) : ses textures lumineuses (matériau r v b luminosité, avec des valeurs HDR facultatives), ses matériaux noshadow et ses modèles forcetextureshadow, lus après le lights.rad du jeu et avant le .rad de la map, donc ses lignes l'emportent sur lights.rad. Le compilateur de Hammer Pro et vrad.exe de Valve le reçoivent tous les deux, et les aperçus Précalculé, Vue joueur, Ray tracing et Éclairé utilisent les mêmes fichiers. Un chemin relatif part du dossier de la map. Décoché : seulement le lights.rad du jeu et le .rad de la map, comme avant.",
+        "Adds this .rad file to the lighting step (-lights): its texture lights (material r g b brightness, with optional HDR values), noshadow materials and forcetextureshadow models, read after the game lights.rad and before the map .rad, so its lines win over lights.rad. Triphammer's compiler and Valve's vrad.exe both get it, and the Baked, Player view, Ray traced and Lit previews use the same files. A relative path starts at the map folder. Off: the game lights.rad and the map .rad only, like before.",
+        "Ajoute ce fichier .rad à l'étape d'éclairage (-lights) : ses textures lumineuses (matériau r v b luminosité, avec des valeurs HDR facultatives), ses matériaux noshadow et ses modèles forcetextureshadow, lus après le lights.rad du jeu et avant le .rad de la map, donc ses lignes l'emportent sur lights.rad. Le compilateur de Triphammer et vrad.exe de Valve le reçoivent tous les deux, et les aperçus Précalculé, Vue joueur, Ray tracing et Éclairé utilisent les mêmes fichiers. Un chemin relatif part du dossier de la map. Décoché : seulement le lights.rad du jeu et le .rad de la map, comme avant.",
     ),
     ("compile.rad_file_hint", "path of the .rad file", "chemin du fichier .rad"),
     ("compile.rad_file_browse", "Browse...", "Parcourir..."),
@@ -1390,18 +1390,18 @@ pub const TR: TrTable = &[
     ("compile.managed.static_prop_shadows", "set by Static prop shadows", "réglée par Ombres des props statiques"),
     (
         "compile.flag.nodispshadows",
-        "Hammer Pro option: displacements cast no shadow at all (they are still lit). One displacement can also be kept from casting shadows with the Cast shadows option of the displacement tool.",
-        "Option de Hammer Pro : les displacements ne projettent aucune ombre (ils restent éclairés). Un seul displacement peut aussi ne pas projeter d'ombre avec l'option Projeter des ombres de l'outil displacement.",
+        "Triphammer option: displacements cast no shadow at all (they are still lit). One displacement can also be kept from casting shadows with the Cast shadows option of the displacement tool.",
+        "Option de Triphammer : les displacements ne projettent aucune ombre (ils restent éclairés). Un seul displacement peut aussi ne pas projeter d'ombre avec l'option Projeter des ombres de l'outil displacement.",
     ),
     (
         "compile.flag.nostylebounce",
-        "Hammer Pro option: named (switchable) lights light only what they see directly, like Valve's VRAD. Without it their light also bounces, in their own light style, and switches with them.",
-        "Option de Hammer Pro : les lumières nommées (commutables) n'éclairent que ce qu'elles voient directement, comme le VRAD de Valve. Sans elle, leur lumière rebondit aussi, dans leur propre style de lumière, et s'allume et s'éteint avec elles.",
+        "Triphammer option: named (switchable) lights light only what they see directly, like Valve's VRAD. Without it their light also bounces, in their own light style, and switches with them.",
+        "Option de Triphammer : les lumières nommées (commutables) n'éclairent que ce qu'elles voient directement, comme le VRAD de Valve. Sans elle, leur lumière rebondit aussi, dans leur propre style de lumière, et s'allume et s'éteint avec elles.",
     ),
     (
         "compile.flag.nostaticpropshadows",
-        "Hammer Pro option: static props cast no shadow at all (lightmaps, bounced light, detail props, ambient light, prop lighting); their shadow models are not even loaded, much faster on maps with many props.",
-        "Option de Hammer Pro : les props statiques ne projettent aucune ombre (lightmaps, lumière rebondie, props de détail, lumière ambiante, éclairage des props) ; leurs modèles d'ombre ne sont même pas chargés, bien plus rapide sur les maps avec beaucoup de props.",
+        "Triphammer option: static props cast no shadow at all (lightmaps, bounced light, detail props, ambient light, prop lighting); their shadow models are not even loaded, much faster on maps with many props.",
+        "Option de Triphammer : les props statiques ne projettent aucune ombre (lightmaps, lumière rebondie, props de détail, lumière ambiante, éclairage des props) ; leurs modèles d'ombre ne sont même pas chargés, bien plus rapide sur les maps avec beaucoup de props.",
     ),
     (
         "compile.browse_model_compiler",
@@ -1410,8 +1410,8 @@ pub const TR: TrTable = &[
     ),
     (
         "compile.flag.ao",
-        "Hammer Pro option: bake ambient occlusion like VRAD++ (-ambientocclusion works too): corners, crevices and the ground under objects get darker. The lightmaps are multiplied by 1 - scale x (1 - AO). Off by default, even in the Final preset.",
-        "Option de Hammer Pro : calcule l'occlusion ambiante comme VRAD++ (-ambientocclusion marche aussi) : les coins, les recoins et le sol sous les objets s'assombrissent. Les lightmaps sont multipliées par 1 - échelle x (1 - AO). Désactivée par défaut, même dans le préréglage Final.",
+        "Triphammer option: bake ambient occlusion like VRAD++ (-ambientocclusion works too): corners, crevices and the ground under objects get darker. The lightmaps are multiplied by 1 - scale x (1 - AO). Off by default, even in the Final preset.",
+        "Option de Triphammer : calcule l'occlusion ambiante comme VRAD++ (-ambientocclusion marche aussi) : les coins, les recoins et le sol sous les objets s'assombrissent. Les lightmaps sont multipliées par 1 - échelle x (1 - AO). Désactivée par défaut, même dans le préréglage Final.",
     ),
     (
         "compile.flag.aoradius",
@@ -1442,50 +1442,50 @@ pub const TR: TrTable = &[
     ("compile.light_stage.ambient_occlusion", "Ambient occlusion", "Occlusion ambiante"),
     (
         "compile.flag.mergestaticprops",
-        "Hammer Pro option: nearby prop_static props with the same model or materials, skin and lighting keys are combined at compile time into one static model per room area (fewer draw calls, culling kept). The VMF is not changed; the models are built with the model compiler (studiomdl) and packed into the BSP. Off by default, even in the Final preset.",
-        "Option de Hammer Pro : les prop_static proches qui ont le même modèle ou les mêmes matériaux, le même skin et les mêmes clés d'éclairage sont combinés à la compilation en un seul modèle statique par zone de pièce (moins d'appels de dessin, le culling est gardé). Le VMF n'est pas modifié ; les modèles sont construits avec le compilateur de modèles (studiomdl) et inclus dans le BSP. Désactivée par défaut, même dans le préréglage Final.",
+        "Triphammer option: nearby prop_static props with the same model or materials, skin and lighting keys are combined at compile time into one static model per room area (fewer draw calls, culling kept). The VMF is not changed; the models are built with the model compiler (studiomdl) and packed into the BSP. Off by default, even in the Final preset.",
+        "Option de Triphammer : les prop_static proches qui ont le même modèle ou les mêmes matériaux, le même skin et les mêmes clés d'éclairage sont combinés à la compilation en un seul modèle statique par zone de pièce (moins d'appels de dessin, le culling est gardé). Le VMF n'est pas modifié ; les modèles sont construits avec le compilateur de modèles (studiomdl) et inclus dans le BSP. Désactivée par défaut, même dans le préréglage Final.",
     ),
     (
         "compile.flag.autohints",
-        "Hammer Pro option: the compile measures the hint brushes the optimizer suggests and adds only the ones that lower the visibility totals (the VMF is not changed). Slower: one extra compile with fast visibility per candidate, at most 3 minutes. Needs the visibility.",
-        "Option de Hammer Pro : la compilation mesure les brushes hint que l'optimiseur propose et n'ajoute que ceux qui baissent les totaux de visibilité (le VMF n'est pas modifié). Plus lent : une compilation de plus avec la visibilité rapide par candidat, 3 minutes au plus. Demande la visibilité.",
+        "Triphammer option: the compile measures the hint brushes the optimizer suggests and adds only the ones that lower the visibility totals (the VMF is not changed). Slower: one extra compile with fast visibility per candidate, at most 3 minutes. Needs the visibility.",
+        "Option de Triphammer : la compilation mesure les brushes hint que l'optimiseur propose et n'ajoute que ceux qui baissent les totaux de visibilité (le VMF n'est pas modifié). Plus lent : une compilation de plus avec la visibilité rapide par candidat, 3 minutes au plus. Demande la visibilité.",
     ),
     (
         "compile.flag.autofadeskip",
-        "Hammer Pro option: models -autofade never gives fade distances to, separated by ; (a path like models/props_c17/fence01a.mdl, a pattern like models/props_c17/* or a model file name like fence01a). A prop with the key hp_nofade 1 is skipped too.",
-        "Option de Hammer Pro : les modèles auxquels -autofade ne donne jamais de distances de fondu, séparés par ; (un chemin comme models/props_c17/fence01a.mdl, un motif comme models/props_c17/* ou un nom de fichier de modèle comme fence01a). Un prop avec la clé hp_nofade 1 est ignoré aussi.",
+        "Triphammer option: models -autofade never gives fade distances to, separated by ; (a path like models/props_c17/fence01a.mdl, a pattern like models/props_c17/* or a model file name like fence01a). A prop with the key hp_nofade 1 is skipped too.",
+        "Option de Triphammer : les modèles auxquels -autofade ne donne jamais de distances de fondu, séparés par ; (un chemin comme models/props_c17/fence01a.mdl, un motif comme models/props_c17/* ou un nom de fichier de modèle comme fence01a). Un prop avec la clé hp_nofade 1 est ignoré aussi.",
     ),
     (
         "compile.flag.autofade",
-        "Hammer Pro option: static props without fade distances get them from their size (small props fade earlier, at most 4000 units; big props and the 3D skybox are left alone), and detail props get a fade from their size when the map has no env_detail_controller.",
-        "Option de Hammer Pro : les props statiques sans distances de fondu en reçoivent selon leur taille (les petits props disparaissent plus tôt, au plus 4000 unités ; les gros props et la skybox 3D ne sont pas touchés), et les props de détail reçoivent un fondu selon leur taille quand la map n'a pas d'env_detail_controller.",
+        "Triphammer option: static props without fade distances get them from their size (small props fade earlier, at most 4000 units; big props and the 3D skybox are left alone), and detail props get a fade from their size when the map has no env_detail_controller.",
+        "Option de Triphammer : les props statiques sans distances de fondu en reçoivent selon leur taille (les petits props disparaissent plus tôt, au plus 4000 unités ; les gros props et la skybox 3D ne sont pas touchés), et les props de détail reçoivent un fondu selon leur taille quand la map n'a pas d'env_detail_controller.",
     ),
     (
         "compile.flag.autooccluders",
-        "Hammer Pro option: big solid walls that hide many props get a func_occluder in the compile (conservative: straight box walls only, at most 16 unless -occludermax; the VMF is not changed).",
-        "Option de Hammer Pro : les grands murs pleins qui cachent beaucoup de props reçoivent un func_occluder dans la compilation (prudent : seulement des murs en boîte droits, 16 au plus sauf avec -occludermax ; le VMF n'est pas modifié).",
+        "Triphammer option: big solid walls that hide many props get a func_occluder in the compile (conservative: straight box walls only, at most 16 unless -occludermax; the VMF is not changed).",
+        "Option de Triphammer : les grands murs pleins qui cachent beaucoup de props reçoivent un func_occluder dans la compilation (prudent : seulement des murs en boîte droits, 16 au plus sauf avec -occludermax ; le VMF n'est pas modifié).",
     ),
     (
         "compile.flag.occludermax",
-        "Hammer Pro option: most func_occluder the automatic occluders may add (16 by default, 1 to 128). Each occluder costs the game a little time every frame, so more is not always faster.",
-        "Option de Hammer Pro : nombre maximal de func_occluder que les occluders automatiques peuvent ajouter (16 par défaut, de 1 à 128). Chaque occluder coûte un peu de temps au jeu à chaque image, plus n'est donc pas toujours plus rapide.",
+        "Triphammer option: most func_occluder the automatic occluders may add (16 by default, 1 to 128). Each occluder costs the game a little time every frame, so more is not always faster.",
+        "Option de Triphammer : nombre maximal de func_occluder que les occluders automatiques peuvent ajouter (16 par défaut, de 1 à 128). Chaque occluder coûte un peu de temps au jeu à chaque image, plus n'est donc pas toujours plus rapide.",
     ),
     (
         "compile.flag.mergemax",
-        "Hammer Pro option: most merged models -mergestaticprops may build (96 by default, 1 to 1024). Very large maps with many static props can raise it; each group takes one more model compiler run.",
-        "Option de Hammer Pro : nombre maximal de modèles fusionnés que -mergestaticprops peut construire (96 par défaut, de 1 à 1024). Les très grandes maps avec beaucoup de props statiques peuvent l'augmenter ; chaque groupe demande un passage de plus du compilateur de modèles.",
+        "Triphammer option: most merged models -mergestaticprops may build (96 by default, 1 to 1024). Very large maps with many static props can raise it; each group takes one more model compiler run.",
+        "Option de Triphammer : nombre maximal de modèles fusionnés que -mergestaticprops peut construire (96 par défaut, de 1 à 1024). Les très grandes maps avec beaucoup de props statiques peuvent l'augmenter ; chaque groupe demande un passage de plus du compilateur de modèles.",
     ),
     (
         "compile.flag.terrainoccluders",
-        "Hammer Pro option: with -autooccluders, also put func_occluder walls inside displacement mountains and hills, under their ridge, so props and buildings behind them are not drawn. Slower compile.",
-        "Option de Hammer Pro : avec -autooccluders, place aussi des func_occluder à l'intérieur des montagnes et collines en displacements, sous leur crête, pour que les props et bâtiments derrière ne soient pas dessinés. Compilation plus lente.",
+        "Triphammer option: with -autooccluders, also put func_occluder walls inside displacement mountains and hills, under their ridge, so props and buildings behind them are not drawn. Slower compile.",
+        "Option de Triphammer : avec -autooccluders, place aussi des func_occluder à l'intérieur des montagnes et collines en displacements, sous leur crête, pour que les props et bâtiments derrière ne soient pas dessinés. Compilation plus lente.",
     ),
     ("compile.flag_group.raytracing", "Ray tracing", "Ray tracing"),
     ("compile.managed.raytracing", "set by the Ray tracing options", "réglée par les options Ray tracing"),
     (
         "compile.flag.raytracing",
-        "Hammer Pro option: bake the lighting with the physically based path tracer (GPU with a CPU fallback) instead of the classic radiosity. Optional value: draft, normal (default), final or optimal.",
-        "Option de Hammer Pro : calcule l'éclairage avec le path tracer physique (GPU, ou CPU à défaut) au lieu de la radiosité classique. Valeur facultative : draft, normal (par défaut), final ou optimal.",
+        "Triphammer option: bake the lighting with the physically based path tracer (GPU with a CPU fallback) instead of the classic radiosity. Optional value: draft, normal (default), final or optimal.",
+        "Option de Triphammer : calcule l'éclairage avec le path tracer physique (GPU, ou CPU à défaut) au lieu de la radiosité classique. Valeur facultative : draft, normal (par défaut), final ou optimal.",
     ),
     (
         "compile.flag.rtquality",
@@ -1574,8 +1574,8 @@ pub const TR: TrTable = &[
     ),
     (
         "compile.flag.rtlang",
-        "Ray tracing: language of the messages in the log (en, fr, ru). Hammer Pro passes the language of the editor.",
-        "Ray tracing : langue des messages du journal (en, fr, ru). Hammer Pro passe la langue de l'éditeur.",
+        "Ray tracing: language of the messages in the log (en, fr, ru). Triphammer passes the language of the editor.",
+        "Ray tracing : langue des messages du journal (en, fr, ru). Triphammer passe la langue de l'éditeur.",
     ),
     (
         "compile.flag.rtgpushare",
@@ -1584,8 +1584,8 @@ pub const TR: TrTable = &[
     ),
     (
         "compile.flag.rtautocubemaps",
-        "Hammer Pro option written by the ray tracing automatic cubemaps: when the map has no env_cubemap, env_cubemap entities are placed and sized in the compiled map (never in the VMF), and the automatic cubemap sizing is on.",
-        "Option de Hammer Pro écrite par les cubemaps automatiques du ray tracing : quand la map n'a pas d'env_cubemap, des env_cubemap sont placés et dimensionnés dans la map compilée (jamais dans le VMF), et le dimensionnement automatique des cubemaps est activé.",
+        "Triphammer option written by the ray tracing automatic cubemaps: when the map has no env_cubemap, env_cubemap entities are placed and sized in the compiled map (never in the VMF), and the automatic cubemap sizing is on.",
+        "Option de Triphammer écrite par les cubemaps automatiques du ray tracing : quand la map n'a pas d'env_cubemap, des env_cubemap sont placés et dimensionnés dans la map compilée (jamais dans le VMF), et le dimensionnement automatique des cubemaps est activé.",
     ),
     (
         "compile.flag.rtao",
@@ -1695,13 +1695,13 @@ pub const TR: TrTable = &[
     ),
     (
         "compile.flag.parallaxcubemaps",
-        "Parallax corrected cubemaps: reflective world faces get box projected reflections from a shader packed in the map, matching the room around each env_cubemap (Hammer Pro compiler only).",
-        "Cubemaps à correction de parallaxe : les faces réfléchissantes reçoivent des reflets projetés sur la boîte de la pièce, par un shader intégré à la map (compilateur Hammer Pro seulement).",
+        "Parallax corrected cubemaps: reflective world faces get box projected reflections from a shader packed in the map, matching the room around each env_cubemap (Triphammer compiler only).",
+        "Cubemaps à correction de parallaxe : les faces réfléchissantes reçoivent des reflets projetés sur la boîte de la pièce, par un shader intégré à la map (compilateur Triphammer seulement).",
     ),
     (
         "compile.flag.parallaxdepth",
-        "Depth corrected parallax cubemaps (turns on -parallaxcubemaps): each env_cubemap also gets a distance map rendered with the cubemaps, so props and furniture reflect at their real place (Hammer Pro compiler only).",
-        "Cubemaps à parallaxe corrigée en profondeur (active -parallaxcubemaps) : chaque env_cubemap reçoit aussi une carte de distance rendue avec les cubemaps, pour que props et meubles se reflètent à leur vraie place (compilateur Hammer Pro seulement).",
+        "Depth corrected parallax cubemaps (turns on -parallaxcubemaps): each env_cubemap also gets a distance map rendered with the cubemaps, so props and furniture reflect at their real place (Triphammer compiler only).",
+        "Cubemaps à parallaxe corrigée en profondeur (active -parallaxcubemaps) : chaque env_cubemap reçoit aussi une carte de distance rendue avec les cubemaps, pour que props et meubles se reflètent à leur vraie place (compilateur Triphammer seulement).",
     ),
     (
         "compile.flag.rtnotonemap",
@@ -1717,8 +1717,8 @@ pub const TR: TrTable = &[
     ("compile.build_cubemaps", "Build cubemaps on compile", "Cubemaps à la compilation"),
     (
         "compile.build_cubemaps_tip",
-        "Renders every env_cubemap (placed or automatic) and the default cubemap from the lit map at the end of the compile and writes them into the BSP like buildcubemaps, so reflections are right the first time the map loads. Works with the Hammer Pro compiler (classic or ray traced lighting, on the GPU or the CPU) and with Valve compilers (Hammer Pro runs it on the BSP after vrad). Auto: on with the Final preset and with ray tracing Final or Optimal (-buildcubemaps forces it on, -nobuildcubemaps off; -rtreflections and -rtnoreflections do the same).",
-        "Rend chaque env_cubemap (placé ou automatique) et la cubemap par défaut à partir de la map éclairée à la fin de la compilation et les écrit dans le BSP comme buildcubemaps, pour des reflets justes dès le premier chargement de la map. Marche avec le compilateur Hammer Pro (éclairage classique ou ray tracé, sur la carte graphique ou le processeur) et avec les compilateurs Valve (Hammer Pro le lance sur le BSP après vrad). Auto : activé avec le préréglage Final et avec le ray tracing Final ou Optimal (-buildcubemaps force l'activation, -nobuildcubemaps désactive ; -rtreflections et -rtnoreflections font pareil).",
+        "Renders every env_cubemap (placed or automatic) and the default cubemap from the lit map at the end of the compile and writes them into the BSP like buildcubemaps, so reflections are right the first time the map loads. Works with the Triphammer compiler (classic or ray traced lighting, on the GPU or the CPU) and with Valve compilers (Triphammer runs it on the BSP after vrad). Auto: on with the Final preset and with ray tracing Final or Optimal (-buildcubemaps forces it on, -nobuildcubemaps off; -rtreflections and -rtnoreflections do the same).",
+        "Rend chaque env_cubemap (placé ou automatique) et la cubemap par défaut à partir de la map éclairée à la fin de la compilation et les écrit dans le BSP comme buildcubemaps, pour des reflets justes dès le premier chargement de la map. Marche avec le compilateur Triphammer (éclairage classique ou ray tracé, sur la carte graphique ou le processeur) et avec les compilateurs Valve (Triphammer le lance sur le BSP après vrad). Auto : activé avec le préréglage Final et avec le ray tracing Final ou Optimal (-buildcubemaps force l'activation, -nobuildcubemaps désactive ; -rtreflections et -rtnoreflections font pareil).",
     ),
     ("compile.build_cubemaps.auto", "Auto (Final, ray tracing Final or Optimal)", "Auto (Final, RT Final ou Optimal)"),
     ("compile.build_cubemaps.on", "Always", "Toujours"),
@@ -1728,13 +1728,13 @@ pub const TR: TrTable = &[
     ("compile.parallax_cubemaps.off", "Off (plain reflections)", "Désactivé (reflets simples)"),
     (
         "compile.parallax_cubemaps_tip",
-        "Reflective world faces get a box projected reflection (like CS:GO and Mapbase): each env_cubemap gets the box of its room and a shader packed in the map bends the reflection so floors and walls reflect the room where it really is instead of sliding with the camera. Works in Garry's Mod without any addon. Needs the Hammer Pro compiler; turn Build cubemaps on compile on too so the cubemaps are real. Auto: on with ray tracing Final or Optimal (-parallaxcubemaps forces it on).",
-        "Les faces réfléchissantes du monde reçoivent un reflet projeté sur une boîte (comme CS:GO et Mapbase) : chaque env_cubemap reçoit la boîte de sa pièce et un shader intégré à la map corrige le reflet pour que sols et murs reflètent la pièce là où elle est vraiment, au lieu de glisser avec la caméra. Marche dans Garry's Mod sans addon. Demande le compilateur Hammer Pro ; activez aussi Construire les cubemaps à la compilation pour des cubemaps réelles. Auto : activé avec le ray tracing Final ou Optimal (-parallaxcubemaps force l'activation).",
+        "Reflective world faces get a box projected reflection (like CS:GO and Mapbase): each env_cubemap gets the box of its room and a shader packed in the map bends the reflection so floors and walls reflect the room where it really is instead of sliding with the camera. Works in Garry's Mod without any addon. Needs the Triphammer compiler; turn Build cubemaps on compile on too so the cubemaps are real. Auto: on with ray tracing Final or Optimal (-parallaxcubemaps forces it on).",
+        "Les faces réfléchissantes du monde reçoivent un reflet projeté sur une boîte (comme CS:GO et Mapbase) : chaque env_cubemap reçoit la boîte de sa pièce et un shader intégré à la map corrige le reflet pour que sols et murs reflètent la pièce là où elle est vraiment, au lieu de glisser avec la caméra. Marche dans Garry's Mod sans addon. Demande le compilateur Triphammer ; activez aussi Construire les cubemaps à la compilation pour des cubemaps réelles. Auto : activé avec le ray tracing Final ou Optimal (-parallaxcubemaps force l'activation).",
     ),
     (
         "compile.parallax_cubemaps_builtin",
-        "Parallax corrected cubemaps need the Hammer Pro compiler (the faces are set up by its geometry step).",
-        "Les cubemaps à correction de parallaxe demandent le compilateur Hammer Pro (les faces sont préparées par son étape de géométrie).",
+        "Parallax corrected cubemaps need the Triphammer compiler (the faces are set up by its geometry step).",
+        "Les cubemaps à correction de parallaxe demandent le compilateur Triphammer (les faces sont préparées par son étape de géométrie).",
     ),
     ("compile.managed.cubemaps", "set by the Cubemaps options", "réglée par les options Cubemaps"),
     ("compile.parallax_depth", "Depth correction", "Correction de profondeur"),

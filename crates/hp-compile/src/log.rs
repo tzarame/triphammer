@@ -385,7 +385,7 @@ mod tests {
             Severity::Error
         );
         assert_eq!(sev("Warning: VBSP: Unknown option \"-foo\" (ignored)"), Severity::Warning);
-        assert_eq!(sev("Warning: -glview is not supported by the Hammer Pro compiler (ignored)"), Severity::Warning);
+        assert_eq!(sev("Warning: -glview is not supported by the Triphammer compiler (ignored)"), Severity::Warning);
         assert_eq!(sev("Brush 8 (side 2): mixed face contents"), Severity::Warning);
         let l = loc("Brush 8 (side 2): mixed face contents");
         assert_eq!((l.brush_id, l.side_id), (Some(8), Some(2)));

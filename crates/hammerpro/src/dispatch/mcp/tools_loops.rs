@@ -329,7 +329,7 @@ fn move_edge_loop(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     };
     let opts = VertexEditOptions { uv_lock: a.opt_bool("uv_lock")?.unwrap_or(true) };
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let report = transform_loop(&mut state.doc, &ids, &seeds, expand, toward, &spec, opts)?;
     Ok(ToolResult::json(json!({
@@ -385,7 +385,7 @@ fn select_displacement_loop(state: &mut AppState, a: &Args<'_>) -> R<Outcome> {
 fn edit_displacement_loop(state: &mut AppState, a: &Args<'_>, edit: LoopEdit) -> R<ToolResult> {
     let (_, sel) = disp_seed(state, a)?;
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit (a drag in a view?); try again".to_owned());
+        return Err("Triphammer is in the middle of another edit (a drag in a view?); try again".to_owned());
     }
     let changed = disp_loops::edit_loop(&mut state.doc, &sel, edit)?;
     Ok(ToolResult::json(json!({ "vertices_changed": changed })))

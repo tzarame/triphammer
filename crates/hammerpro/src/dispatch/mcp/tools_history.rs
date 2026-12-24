@@ -30,7 +30,7 @@ domain! { "history and clipboard";
         "Copy objects (default: the selection) to the system clipboard and delete them, like Ctrl+X.",
         { "ids": target_ids(), "solid_ids": target_solid_ids() }, [];
     paste_clipboard: Edit, "Paste",
-        "Paste the VMF text of the system clipboard (from Hammer Pro, Hammer or Hammer++), moved by an offset.",
+        "Paste the VMF text of the system clipboard (from Triphammer, Hammer or Hammer++), moved by an offset.",
         { "offset": vec3("Offset [x, y, z] (default none).") }, [];
     paste_special: Edit, "Paste special",
         "Paste VMF text (text, or the system clipboard with from_clipboard) several times, each copy moved and \
@@ -113,7 +113,7 @@ fn steps(state: &mut AppState, a: &Args<'_>, undo: bool) -> R<Outcome> {
         return Ok(team_step(undo, count));
     }
     if state.doc.in_transaction() {
-        return Err("Hammer Pro is in the middle of another edit; try again".to_owned());
+        return Err("Triphammer is in the middle of another edit; try again".to_owned());
     }
     let mut labels = Vec::new();
     for _ in 0..count {

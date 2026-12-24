@@ -78,7 +78,7 @@ pub fn prepare_creation(fs: &GameFs, request: PropCreationRequest) -> Result<Pre
             paths.push_str(&format!("Game \"{}/hl2\"\n", parent.to_string_lossy().replace('\\', "/")));
         }
     }
-    write(&game.join("gameinfo.txt"), format!("\"GameInfo\" {{ game \"Hammer Pro prop build\" FileSystem {{ SteamAppId 4000 SearchPaths {{ {paths} }} }} }}").as_bytes())?;
+    write(&game.join("gameinfo.txt"), format!("\"GameInfo\" {{ game \"Triphammer prop build\" FileSystem {{ SteamAppId 4000 SearchPaths {{ {paths} }} }} }}").as_bytes())?;
     let files = materials.publish;
     for (path, bytes) in materials.files {
         write(&destination(&game, &path)?, &bytes)?;

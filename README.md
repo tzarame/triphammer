@@ -1,3 +1,15 @@
+# Triphammer
+
+A map editor for the Source engine, with a denser, calmer interface that leaves more room for the viewports.
+
+Triphammer is a fork of [Hammer Pro](https://github.com/oracleidt/hammerpro) by the HammerPro contributors, used under the MIT license (see [LICENSE](LICENSE)). It keeps its own settings, logs and cache in a `Triphammer` folder, so both programs can be installed and run side by side. It does not check for updates.
+
+Build: `cargo build --profile fast -p hammerpro`. The program is `target/fast/triphammer`.
+
+The original Hammer Pro readme follows; the documentation in `docs/` still describes Hammer Pro.
+
+---
+
 <p align="center"><img src="assets/hammer-pro.png" width="96" alt="Hammer Pro logo: a white hammer on a black square"></p>
 
 # Hammer Pro

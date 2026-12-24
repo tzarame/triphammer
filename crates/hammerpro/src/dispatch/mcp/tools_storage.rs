@@ -13,21 +13,21 @@ use super::tools::{Args, R, Worker};
 const MAX_ITEMS: usize = 32;
 
 domain! { "storage";
-    get_storage_usage: Read, "Disk usage of Hammer Pro",
-        "How much disk space Hammer Pro itself uses and what uses the most, scanned on a background thread (the \
+    get_storage_usage: Read, "Disk usage of Triphammer",
+        "How much disk space Triphammer itself uses and what uses the most, scanned on a background thread (the \
         answer comes when the scan is done). Returns total_bytes, total_files and items sorted by size, \
         largest first: id (use it with delete_storage), name, description, risk (safe: caches and temporary \
         files rebuilt on demand; recovery: autosaves and crash reports; user_data: settings, prefabs, sprinkle \
         presets and per map state), bytes, human size, files, percent of the total, paths, in_use_items (kept \
-        while Hammer Pro uses them) and freeable_bytes. Only Hammer Pro's own settings, cache, autosave, log, \
+        while Triphammer uses them) and freeable_bytes. Only Triphammer's own settings, cache, autosave, log, \
         crash and temporary folders are listed: maps and game folders are never part of it.",
         {}, [];
-    delete_storage: Destructive, "Delete Hammer Pro files",
+    delete_storage: Destructive, "Delete Triphammer files",
         "Delete the files of storage items listed by get_storage_usage, to free disk space. Nothing is deleted \
         unless confirm is true: without it the tool deletes nothing and only reports what would be deleted and \
         how much space it frees. Items of risk user_data (settings, prefabs, sprinkle presets, per map state) \
         also need allow_user_data true. Files in use are skipped and errors are reported per item. Compile \
-        related items are refused while a compile runs. The folders of Hammer Pro are emptied, maps and game \
+        related items are refused while a compile runs. The folders of Triphammer are emptied, maps and game \
         folders are never touched, and the result cannot be undone.",
         {
             "ids": strings("Item ids from get_storage_usage, for example thumbnails or builds.", MAX_ITEMS),
@@ -187,8 +187,8 @@ mod tests {
         }
         .join(name);
         let _ = std::fs::remove_dir_all(&base);
-        let local = base.join("Local").join("HammerPro");
-        let roaming = base.join("Roaming").join("HammerPro");
+        let local = base.join("Local").join("Triphammer");
+        let roaming = base.join("Roaming").join("Triphammer");
         let dirs = AppDirs {
             config: roaming.clone(),
             cache: local.clone(),

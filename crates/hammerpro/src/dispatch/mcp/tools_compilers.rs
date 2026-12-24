@@ -59,7 +59,7 @@ domain! { "compile and play";
     set_compiler: Editor, "Change a compiler",
         "Change a compiler of the user (ids user:N) or a detected one (ids detected:..., the changes are kept and \
         restore: true forgets them): its name (the user's only), mode_flags, or its whole list of steps with \
-        their options (steps need confirm: true, only when the user asked: they run programs). Hammer Pro's own \
+        their options (steps need confirm: true, only when the user asked: they run programs). Triphammer's own \
         compiler is set with set_compile_options. Answers the compiler like get_compiler.",
         {
             "compiler": string("Id or name of the compiler."),
@@ -70,7 +70,7 @@ domain! { "compile and play";
             "confirm": boolean("The user asked for this (needed with steps)."),
         }, ["compiler"];
     delete_compiler: Editor, "Delete a compiler",
-        "Delete a compiler of the user. The games that used it go back to Hammer Pro's compiler. Detected \
+        "Delete a compiler of the user. The games that used it go back to Triphammer's compiler. Detected \
         compilers cannot be deleted (set_compiler restore forgets their changes).",
         { "compiler": string("Id or name of the compiler.") }, ["compiler"];
     select_compiler: Editor, "Choose the compiler",
@@ -78,11 +78,11 @@ domain! { "compile and play";
         Pro's compiler, a detected id or a compiler of the user. Saved in the settings, kept for each game; F9, \
         compile_map and the compile window use it.",
         {
-            "compiler": string("Compiler id or name (list_compilers); builtin for Hammer Pro's compiler."),
+            "compiler": string("Compiler id or name (list_compilers); builtin for Triphammer's compiler."),
             "game": string("Game id (list_games). Default: the game of the map."),
         }, ["compiler"];
     reset_compilers: Editor, "Reset the compilers",
-        "Delete every compiler of the user and the changes to the detected ones, and go back to Hammer Pro's \
+        "Delete every compiler of the user and the changes to the detected ones, and go back to Triphammer's \
         compiler for every game. Needs confirm: true (only when the user asked).",
         { "confirm": boolean("The user asked for this.") }, ["confirm"];
 }
@@ -354,7 +354,7 @@ fn get_compiler(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     }
     if p.is_builtin() {
         out["note"] =
-            json!("Hammer Pro's compiler: get_compilers lists its steps and flags, set_compile_options sets them.");
+            json!("Triphammer's compiler: get_compilers lists its steps and flags, set_compile_options sets them.");
     }
     Ok(ToolResult::json(out))
 }
@@ -458,7 +458,7 @@ fn set_compiler(state: &mut AppState, a: &Args<'_>) -> R<ToolResult> {
     let tools = tools.as_ref();
     let mut p = find(state, &key, tools)?;
     if p.is_builtin() {
-        return Err("Hammer Pro's own compiler is set with set_compile_options".to_owned());
+        return Err("Triphammer's own compiler is set with set_compile_options".to_owned());
     }
     if restore == Some(true) {
         if !p.is_detected() {

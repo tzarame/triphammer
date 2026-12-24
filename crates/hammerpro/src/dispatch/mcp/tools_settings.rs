@@ -153,7 +153,7 @@ const SPECS: &[ToolSpec] = &[
     ToolSpec {
         name: "get_settings",
         title: "Read the settings",
-        description: "Read Hammer Pro's settings: all of them, a table (\"view\", \"edit\", \"ui\", \"render\"...) or \
+        description: "Read Triphammer's settings: all of them, a table (\"view\", \"edit\", \"ui\", \"render\"...) or \
             one setting by dotted path (\"view.fov_deg\", \"ui.theme\"). Lists the paths MCP cannot change. \
             The \"discord\" table is Discord Rich Presence (enabled, show_map, show_elapsed, show_tool, \
             application_id). The \"update\" table is the auto update (check_on_startup, show_dialog, skipped_version; \
@@ -478,9 +478,14 @@ pub(crate) fn apply(state: &mut AppState, ctx: &egui::Context, new: Settings, pa
         || s.ui.ui_scale != old.ui.ui_scale
         || s.ui.accent_color != old.ui.accent_color
         || s.ui.monochrome != old.ui.monochrome
+        || s.ui.classic_look != old.ui.classic_look
     {
         hp_app::theme::set_accent(s.ui.accent_color);
         hp_app::theme::set_monochrome(s.ui.monochrome);
+        if s.ui.classic_look != old.ui.classic_look {
+            hp_app::theme::set_classic(s.ui.classic_look);
+            hp_app::fonts::install(ctx);
+        }
         hp_app::theme::apply(ctx, s.ui.theme, s.ui.ui_scale);
     }
     if s.workflow.keymap_preset != old.workflow.keymap_preset {
@@ -725,14 +730,14 @@ mod tests {
         let _lang = hp_app::testing::lang_lock();
         let mut state = hp_app::testing::test_state();
         let d = ok(&mut state, "get_settings", json!({ "path": "discord" }));
-        assert_eq!(d["value"]["enabled"], true);
+        assert_eq!(d["value"]["enabled"], false);
         assert_eq!(d["value"]["show_map"], true);
         assert_eq!(d["value"]["application_id"], "");
         set(&mut state, "discord.show_map", json!(false));
         set(&mut state, "discord.application_id", json!("1234567890123456789"));
-        set(&mut state, "discord.enabled", json!(false));
+        set(&mut state, "discord.enabled", json!(true));
         let s = &state.settings.discord;
-        assert!(!s.enabled && !s.show_map && s.show_tool);
+        assert!(s.enabled && !s.show_map && s.show_tool);
         assert_eq!(s.application_id, "1234567890123456789");
         assert!(read_only("discord.project_url").is_some());
     }
@@ -807,13 +812,13 @@ mod tests {
         let _lang = hp_app::testing::lang_lock();
         let mut state = hp_app::testing::test_state();
         let v = ok(&mut state, "get_settings", json!({ "path": "update" }));
-        assert_eq!(v["value"]["check_on_startup"], true);
+        assert_eq!(v["value"]["check_on_startup"], false);
         assert_eq!(v["value"]["show_dialog"], true);
         assert_eq!(v["value"]["skipped_version"], "");
-        set(&mut state, "update.check_on_startup", json!(false));
+        set(&mut state, "update.check_on_startup", json!(true));
         set(&mut state, "update.show_dialog", json!(false));
         set(&mut state, "update.skipped_version", json!("v1.0.3"));
-        assert!(!state.settings.update.check_on_startup);
+        assert!(state.settings.update.check_on_startup);
         assert!(!state.settings.update.show_dialog);
         assert_eq!(state.settings.update.skipped_version, "v1.0.3");
         let v = ok(&mut state, "get_settings", json!({ "path": "update.skipped_version" }));
@@ -875,7 +880,7 @@ mod tests {
         let _lang = hp_app::testing::lang_lock();
         let mut state = hp_app::testing::test_state();
         let v = ok(&mut state, "get_settings", json!({ "path": "ui.native_frames" }));
-        assert_eq!(v["value"], false, "Hammer Pro's frames by default");
+        assert_eq!(v["value"], false, "Triphammer's frames by default");
         set(&mut state, "ui.native_frames", json!(true));
         assert!(state.settings.ui.native_frames);
         set(&mut state, "ui.native_frames", json!(false));

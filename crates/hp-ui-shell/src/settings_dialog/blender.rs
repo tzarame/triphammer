@@ -150,8 +150,8 @@ pub(super) const TR: TrTable = &[
     ("shell.blender.heading", "Blender link", "Lien avec Blender"),
     (
         "shell.blender.intro",
-        "Send displacements (or brushes, or the model of a prop) to Blender, sculpt and edit them there, and Hammer Pro picks the result up by itself: displacements are reshaped in place, brushes are replaced, props are recompiled.",
-        "Envoyez des displacements (ou des brushes, ou le modèle d'un prop) vers Blender, sculptez et modifiez-les là-bas, et Hammer Pro récupère le résultat tout seul : les displacements sont remodelés sur place, les brushes remplacés, les props recompilés.",
+        "Send displacements (or brushes, or the model of a prop) to Blender, sculpt and edit them there, and Triphammer picks the result up by itself: displacements are reshaped in place, brushes are replaced, props are recompiled.",
+        "Envoyez des displacements (ou des brushes, ou le modèle d'un prop) vers Blender, sculptez et modifiez-les là-bas, et Triphammer récupère le résultat tout seul : les displacements sont remodelés sur place, les brushes remplacés, les props recompilés.",
     ),
     ("shell.blender.path", "Blender program", "Programme Blender"),
     ("shell.blender.path_hint", "automatic", "automatique"),
@@ -170,8 +170,8 @@ pub(super) const TR: TrTable = &[
     ("shell.blender.scale_source", "Source units (1:1)", "Unités Source (1:1)"),
     (
         "shell.blender.scale_tip",
-        "Meters: the geometry arrives in Blender in real world size (1 Source unit = 0.0254 m). Source units: one Blender unit is one Source unit, so coordinates and sizes read the same as in Hammer Pro, handy to model props for a precise spot of the map. Either way the update brings the geometry back at the same place and size.",
-        "Mètres : la géométrie arrive dans Blender à sa taille réelle (1 unité Source = 0,0254 m). Unités Source : une unité Blender vaut une unité Source, les coordonnées et les tailles se lisent comme dans Hammer Pro, pratique pour modéliser des props pour un endroit précis de la map. Dans les deux cas la mise à jour ramène la géométrie au même endroit et à la même taille.",
+        "Meters: the geometry arrives in Blender in real world size (1 Source unit = 0.0254 m). Source units: one Blender unit is one Source unit, so coordinates and sizes read the same as in Triphammer, handy to model props for a precise spot of the map. Either way the update brings the geometry back at the same place and size.",
+        "Mètres : la géométrie arrive dans Blender à sa taille réelle (1 unité Source = 0,0254 m). Unités Source : une unité Blender vaut une unité Source, les coordonnées et les tailles se lisent comme dans Triphammer, pratique pour modéliser des props pour un endroit précis de la map. Dans les deux cas la mise à jour ramène la géométrie au même endroit et à la même taille.",
     ),
     (
         "shell.blender.linked_scale",
@@ -180,8 +180,8 @@ pub(super) const TR: TrTable = &[
     ),
     (
         "shell.blender.live_link_tip",
-        "Hammer Pro watches the exported file and updates the map each time Blender saves or presses Update in Hammer Pro.",
-        "Hammer Pro surveille le fichier exporté et met la map à jour à chaque enregistrement dans Blender ou clic sur Update in Hammer Pro.",
+        "Triphammer watches the exported file and updates the map each time Blender saves or presses Update in Triphammer.",
+        "Triphammer surveille le fichier exporté et met la map à jour à chaque enregistrement dans Blender ou clic sur Update in Triphammer.",
     ),
     ("shell.blender.actions", "Actions", "Actions"),
     (

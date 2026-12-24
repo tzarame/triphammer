@@ -29,7 +29,7 @@ domain! { "skybox";
         "Place a skybox switch (point_hammerpro_skybox) that shows the 3D skybox of this sky camera in game when \
         it gets the Activate input (Deactivate shows the map's own skybox again, Toggle switches). The sky camera \
         gets a name when it has none. Wire it with add_connection (for example a trigger's OnStartTouch to \
-        <switch name>,Activate). Hammer Pro ships the switch's Lua with the map (development addon of test \
+        <switch name>,Activate). Triphammer ships the switch's Lua with the map (development addon of test \
         compiles, Build and save as content). One undo step.",
         {
             "sky_camera": integer("Sky camera entity id.", 1, i64::from(u32::MAX)),

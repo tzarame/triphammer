@@ -612,7 +612,7 @@ pub(crate) fn parse_bspc_args(args: &[String]) -> Result<BspcArgs, String> {
                 || lower.starts_with("-mpi") =>
             {
                 let skip = UNSUPPORTED_WITH_VALUE.iter().find(|(n, _)| *n == lower).map_or(0, |(_, k)| *k);
-                a.notes.push(format!("Warning: {arg} is not supported by the Hammer Pro compiler (ignored)"));
+                a.notes.push(format!("Warning: {arg} is not supported by the Triphammer compiler (ignored)"));
                 i += skip;
             }
             _ if arg.starts_with('-') => a.notes.push(format!("Warning: VBSP: Unknown option \"{arg}\" (ignored)")),
@@ -825,7 +825,7 @@ pub fn run(args: &[String]) -> i32 {
     if let Some(map) = &a.map {
         open_log(&map.with_extension(""));
     }
-    say(&format!("Hammer Pro map compiler (hp-bspc {})", env!("CARGO_PKG_VERSION")));
+    say(&format!("Triphammer map compiler (hp-bspc {})", env!("CARGO_PKG_VERSION")));
     say(&format!("Command line: {}", args.join(" ")));
     for n in &a.notes {
         say(n);
@@ -838,7 +838,7 @@ pub fn run(args: &[String]) -> i32 {
         set_low_priority();
     }
     let Some(map) = a.map.clone() else {
-        say("Error: no map given (hammerpro --bspc [-game dir] [-leaktest] <map.vmf>)");
+        say("Error: no map given (triphammer --bspc [-game dir] [-leaktest] <map.vmf>)");
         return 1;
     };
     if a.embed.is_some() && (a.only_ents || a.only_props) {
@@ -1314,7 +1314,7 @@ pub(crate) fn parse_rad_args(args: &[String]) -> Result<RadArgs, String> {
                     "rgbe" => opts.lightmap_alpha = false,
                     "rgbeastyle3" => opts.lightmap_alpha = true,
                     _ => r.notes.push(format!(
-                        "Warning: -lightmapformat {v} is not supported by the Hammer Pro compiler, use rgbe or rgbeastyle3 (the lightmaps are written in the standard format)"
+                        "Warning: -lightmapformat {v} is not supported by the Triphammer compiler, use rgbe or rgbeastyle3 (the lightmaps are written in the standard format)"
                     )),
                 }
                 i += 1;
@@ -1560,12 +1560,12 @@ pub fn run_rad(args: &[String]) -> i32 {
     if let Some(m) = &map {
         open_log(&m.with_extension(""));
     }
-    say(&format!("Hammer Pro lighting (hp-bspc {})", env!("CARGO_PKG_VERSION")));
+    say(&format!("Triphammer lighting (hp-bspc {})", env!("CARGO_PKG_VERSION")));
     for a in &ignored {
         say(&format!("Warning: option {a} is not supported by this lighting compiler: ignored"));
     }
     let Some(map) = map else {
-        say("Error: no map given (hammerpro --rad [-both] [-final] <map.bsp>)");
+        say("Error: no map given (triphammer --rad [-both] [-final] <map.bsp>)");
         return 1;
     };
     let map = std::path::absolute(&map).unwrap_or(map);
@@ -1658,12 +1658,12 @@ pub fn run_cubemaps(args: &[String]) -> i32 {
     let models =
         LazyModels { gmod, game, profile: cli.profile.clone(), mount, search_paths, fs: std::sync::OnceLock::new() };
     let Some(map) = map else {
-        println!("Error: no map given (hammerpro --cubemaps [-final] <map.bsp>)");
+        println!("Error: no map given (triphammer --cubemaps [-final] <map.bsp>)");
         return 1;
     };
     let map = std::path::absolute(&map).unwrap_or(map);
     open_log(&map.with_extension(""));
-    say(&format!("Hammer Pro cubemaps (hp-bspc {})", env!("CARGO_PKG_VERSION")));
+    say(&format!("Triphammer cubemaps (hp-bspc {})", env!("CARGO_PKG_VERSION")));
     let bsp = map.with_extension("bsp");
     let data = match std::fs::read(&bsp) {
         Ok(d) => d,
@@ -2140,8 +2140,8 @@ mod tests {
         let a =
             parse_bspc_args(&args("-foo -glview -block 1 2 -skyvis -maxlightmapdim 500 -tmpin map")).expect("parsed");
         assert!(a.notes.contains(&"Warning: VBSP: Unknown option \"-foo\" (ignored)".to_owned()), "{:?}", a.notes);
-        assert!(a.notes.contains(&"Warning: -glview is not supported by the Hammer Pro compiler (ignored)".to_owned()));
-        assert!(a.notes.contains(&"Warning: -block is not supported by the Hammer Pro compiler (ignored)".to_owned()));
+        assert!(a.notes.contains(&"Warning: -glview is not supported by the Triphammer compiler (ignored)".to_owned()));
+        assert!(a.notes.contains(&"Warning: -block is not supported by the Triphammer compiler (ignored)".to_owned()));
         assert!(
             a.notes
                 .iter()

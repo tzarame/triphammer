@@ -344,7 +344,7 @@ impl ToolHost for ChannelHost<'_> {
         let (reply, answer) = mpsc::sync_channel(1);
         let request = ToolRequest { name: name.to_owned(), arguments, version, reply };
         if self.tx.send(request).is_err() {
-            return Some(ToolResult::error("The Hammer Pro MCP server stopped."));
+            return Some(ToolResult::error("The Triphammer MCP server stopped."));
         }
         wake(self.config);
         let deadline = Instant::now() + self.config.call_timeout;
@@ -352,7 +352,7 @@ impl ToolHost for ChannelHost<'_> {
             let left = deadline.saturating_duration_since(Instant::now());
             if left.is_zero() {
                 return Some(ToolResult::error(format!(
-                    "Hammer Pro did not answer within {} s (a dialog may be open, or the window is busy). Try again.",
+                    "Triphammer did not answer within {} s (a dialog may be open, or the window is busy). Try again.",
                     self.config.call_timeout.as_secs()
                 )));
             }
@@ -360,7 +360,7 @@ impl ToolHost for ChannelHost<'_> {
                 Ok(result) => return Some(result),
                 Err(mpsc::RecvTimeoutError::Timeout) => wake(self.config),
                 Err(mpsc::RecvTimeoutError::Disconnected) => {
-                    return Some(ToolResult::error("The Hammer Pro MCP server stopped before answering."));
+                    return Some(ToolResult::error("The Triphammer MCP server stopped before answering."));
                 }
             }
         }

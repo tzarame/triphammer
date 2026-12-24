@@ -26,7 +26,7 @@ impl Preview {
         hp_app::theme::apply(ctx, state.settings.ui.theme, state.settings.ui.ui_scale);
         state.settings.recent_files =
             vec![PathBuf::from("C:/maps/ttt_minecraft_b5.vmf"), PathBuf::from("C:/maps/gm_flatgrass_edit.vmf")];
-        state.console.info("Hammer Pro 1.0.0 started");
+        state.console.info("Triphammer 1.0.0 started");
         state.console.info("Mounted 14 VPK archives, 37 addons (1.2 s)");
         state.console.success("Loaded 18432 materials, 9211 models");
         state.console.warn("Missing material: custom/old/brick_broken");
@@ -155,7 +155,7 @@ fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([1280.0, 800.0])
-            .with_title("Hammer Pro shell preview"),
+            .with_title("Triphammer shell preview"),
         ..Default::default()
     };
     eframe::run_native(

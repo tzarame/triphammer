@@ -1016,8 +1016,8 @@ pub const TR: TrTable = &[
     ),
     (
         "entities.maxdist_note_light",
-        "Maximum distance: the light stops at this distance (0: no limit). The game cuts the light of models there, Hammer Pro's compiler also fades the lightmaps out over its last quarter. Edit > Set maximum distance sets it on a selection.",
-        "Distance maximale : la lumière s'arrête à cette distance (0 : sans limite). Le jeu coupe la lumière des modèles à cette distance, le compilateur de Hammer Pro fait aussi disparaître l'éclairage des lightmaps sur le dernier quart. Édition > Définir la distance maximale la règle sur une sélection.",
+        "Maximum distance: the light stops at this distance (0: no limit). The game cuts the light of models there, Triphammer's compiler also fades the lightmaps out over its last quarter. Edit > Set maximum distance sets it on a selection.",
+        "Distance maximale : la lumière s'arrête à cette distance (0 : sans limite). Le jeu coupe la lumière des modèles à cette distance, le compilateur de Triphammer fait aussi disparaître l'éclairage des lightmaps sur le dernier quart. Édition > Définir la distance maximale la règle sur une sélection.",
     ),
     (
         "entities.maxdist_note_length",

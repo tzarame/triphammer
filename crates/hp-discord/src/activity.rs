@@ -125,7 +125,7 @@ impl Texts<'static> {
         editing_hidden: "Editing a map",
         no_map: "No map open",
         compiling: "Compiling...",
-        button: "Get Hammer Pro",
+        button: "Get Triphammer",
     };
 }
 
@@ -172,7 +172,7 @@ pub fn build_activity(status: &Status, privacy: Privacy, texts: &Texts) -> Activ
         state,
         start: if privacy.show_elapsed && status.map.is_some() { status.opened_at } else { None },
         large_image: LOGO_KEY.to_owned(),
-        large_text: format!("Hammer Pro {}", status.version),
+        large_text: format!("Triphammer {}", status.version),
         small_text: small.as_ref().map(|_| status.game_name.to_owned()).filter(|n| !n.is_empty()),
         small_image: small,
         button,
@@ -208,7 +208,7 @@ mod tests {
         assert_eq!(act["state"], "Block");
         assert_eq!(act["timestamps"]["start"], 1_700_000_000u64);
         assert_eq!(act["assets"]["large_image"], "hammerpro");
-        assert_eq!(act["assets"]["large_text"], "Hammer Pro 1.0.0");
+        assert_eq!(act["assets"]["large_text"], "Triphammer 1.0.0");
         assert_eq!(act["assets"]["small_image"], "gmod");
         assert_eq!(act["assets"]["small_text"], "Garry's Mod");
         assert!(act.get("buttons").is_none());
@@ -238,7 +238,7 @@ mod tests {
         assert_eq!(act["state"], "Team Fortress 2");
         assert!(act.get("timestamps").is_none());
         assert_eq!(act["assets"]["small_image"], "tf2");
-        assert_eq!(act["buttons"][0]["label"], "Get Hammer Pro");
+        assert_eq!(act["buttons"][0]["label"], "Get Triphammer");
         assert_eq!(act["buttons"][0]["url"], "https://example.org/hammerpro");
         let s = Status { compiling: true, project_url: "javascript:x", ..status() };
         let c = build_activity(&s, Privacy::default(), &Texts::EN);

@@ -138,7 +138,7 @@ pub const TR: TrTable = &[
     ),
     ("mapassets.err_output", "Cannot create {0}: {1}", "Impossible de créer {0} : {1}"),
     ("mapassets.err_report", "Cannot write the report {0}: {1}", "Impossible d'écrire le rapport {0} : {1}"),
-    ("mapassets.report_title", "Hammer Pro: assets of the map {0}", "Hammer Pro : ressources de la map {0}"),
+    ("mapassets.report_title", "Triphammer: assets of the map {0}", "Triphammer : ressources de la map {0}"),
     ("mapassets.report_output", "Output folder: {0}", "Dossier de sortie : {0}"),
     (
         "mapassets.report_counts",

@@ -60,7 +60,7 @@ domain! { "detail";
         "Give faces (brush faces and displacements) their own detail type instead of the %detailtype of their \
         material, so you choose where grass grows: type is a group of detail.vbsp, none to keep the face bare \
         (no detail props even when the material has a %detailtype), or empty to go back to the material. It is \
-        stored as the side key hp_detailtype in the VMF (Hammer ignores it), honoured by the Hammer Pro compiler \
+        stored as the side key hp_detailtype in the VMF (Hammer ignores it), honoured by the Triphammer compiler \
         and by the detail props preview. Faces: faces, or ids / solid_ids (every face), default the selected \
         faces. Also the Foliage tool in the Detail per face mode. One undo step.",
         {

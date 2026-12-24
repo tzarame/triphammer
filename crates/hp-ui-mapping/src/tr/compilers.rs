@@ -1,13 +1,13 @@
 use hp_app::i18n::TrTable;
 
 pub const TR: TrTable = &[
-    ("compilers.builtin", "Hammer Pro (built-in)", "Hammer Pro (intégré)"),
+    ("compilers.builtin", "Triphammer (built-in)", "Triphammer (intégré)"),
     ("compilers.detected_name", "{0}, detected", "{0}, détecté"),
     ("compilers.label", "Compiler", "Compilateur"),
     (
         "compilers.label_tip",
-        "The programs that build the map for this game. Hammer Pro's own compiler is the default; the Valve tools found next to the game and your own compilers can be chosen instead. The choice is kept for each game.",
-        "Les programmes qui construisent la map pour ce jeu. Le compilateur de Hammer Pro est celui par défaut ; les outils de Valve trouvés à côté du jeu et vos propres compilateurs peuvent être choisis à la place. Le choix est gardé pour chaque jeu.",
+        "The programs that build the map for this game. Triphammer's own compiler is the default; the Valve tools found next to the game and your own compilers can be chosen instead. The choice is kept for each game.",
+        "Les programmes qui construisent la map pour ce jeu. Le compilateur de Triphammer est celui par défaut ; les outils de Valve trouvés à côté du jeu et vos propres compilateurs peuvent être choisis à la place. Le choix est gardé pour chaque jeu.",
     ),
     ("compilers.tab", "Compilers", "Compilateurs"),
     ("compilers.edit", "Edit compilers...", "Modifier les compilateurs..."),
@@ -39,16 +39,16 @@ pub const TR: TrTable = &[
     ("compilers.delete", "Delete", "Supprimer"),
     (
         "compilers.delete_tip",
-        "Delete this compiler of yours. The games that used it go back to Hammer Pro's compiler.",
-        "Supprime ce compilateur à vous. Les jeux qui l'utilisaient reviennent au compilateur de Hammer Pro.",
+        "Delete this compiler of yours. The games that used it go back to Triphammer's compiler.",
+        "Supprime ce compilateur à vous. Les jeux qui l'utilisaient reviennent au compilateur de Triphammer.",
     ),
     ("compilers.move_up", "Move up", "Monter"),
     ("compilers.move_down", "Move down", "Descendre"),
     ("compilers.reset", "Reset to defaults", "Valeurs par défaut"),
     (
         "compilers.reset_tip",
-        "Removes your compilers and your changes to the detected ones, and goes back to Hammer Pro's compiler for every game.",
-        "Supprime vos compilateurs et vos changements des compilateurs détectés, et revient au compilateur de Hammer Pro pour chaque jeu.",
+        "Removes your compilers and your changes to the detected ones, and goes back to Triphammer's compiler for every game.",
+        "Supprime vos compilateurs et vos changements des compilateurs détectés, et revient au compilateur de Triphammer pour chaque jeu.",
     ),
     ("compilers.reset_confirm", "Remove your compilers and changes?", "Supprimer vos compilateurs et changements ?"),
     ("compilers.used_for", "Used for {0}", "Utilisé pour {0}"),
@@ -60,10 +60,10 @@ pub const TR: TrTable = &[
     ),
     (
         "compilers.builtin_info",
-        "Hammer Pro compiles the map itself (hammerpro --bspc, hammerpro --rad): nothing else is needed. The presets, the modes, the option menus below and the smart recompile of the compile window apply.",
-        "Hammer Pro compile lui-même la map (hammerpro --bspc, hammerpro --rad) : rien d'autre n'est nécessaire. Les préréglages, les modes, les menus d'options ci-dessous et la recompilation intelligente de la fenêtre de compilation s'appliquent.",
+        "Triphammer compiles the map itself (hammerpro --bspc, hammerpro --rad): nothing else is needed. The presets, the modes, the option menus below and the smart recompile of the compile window apply.",
+        "Triphammer compile lui-même la map (hammerpro --bspc, hammerpro --rad) : rien d'autre n'est nécessaire. Les préréglages, les modes, les menus d'options ci-dessous et la recompilation intelligente de la fenêtre de compilation s'appliquent.",
     ),
-    ("compilers.builtin_options", "Options of Hammer Pro's compiler", "Options du compilateur de Hammer Pro"),
+    ("compilers.builtin_options", "Options of Triphammer's compiler", "Options du compilateur de Triphammer"),
     (
         "compilers.detected_info",
         "Found in the folders of the game. Your changes are kept; Restore goes back to what was found.",
@@ -111,8 +111,8 @@ pub const TR: TrTable = &[
     ("compilers.col_step", "Step", "Étape"),
     (
         "compilers.kind_tip",
-        "What the step does. Geometry is checked for leaks and for the written BSP like Hammer Pro's own; Start the game does not wait.",
-        "Ce que fait l'étape. La géométrie est vérifiée pour les fuites et le BSP écrit comme celle de Hammer Pro ; Lancer le jeu n'attend pas.",
+        "What the step does. Geometry is checked for leaks and for the written BSP like Triphammer's own; Start the game does not wait.",
+        "Ce que fait l'étape. La géométrie est vérifiée pour les fuites et le BSP écrit comme celle de Triphammer ; Lancer le jeu n'attend pas.",
     ),
     ("compilers.step_up", "Run this step earlier", "Lancer cette étape plus tôt"),
     ("compilers.step_down", "Run this step later", "Lancer cette étape plus tard"),
@@ -214,8 +214,8 @@ pub const TR: TrTable = &[
     ("compilers.var.light_exe", "Program of the lighting step", "Programme de l'étape d'éclairage"),
     (
         "compilers.external_note",
-        "Compiled by {0}. Change its VBSP, VVIS and VRAD options below. The compiler profile keeps these choices separately from Hammer Pro's built-in compiler; its preset flags setting controls whether the window's modes are added.",
-        "Compilé par {0}. Réglez ses options VBSP, VVIS et VRAD ci-dessous. Le profil garde ces choix séparément du compilateur intégré de Hammer Pro ; son réglage des options de préréglage contrôle l'ajout des modes de la fenêtre.",
+        "Compiled by {0}. Change its VBSP, VVIS and VRAD options below. The compiler profile keeps these choices separately from Triphammer's built-in compiler; its preset flags setting controls whether the window's modes are added.",
+        "Compilé par {0}. Réglez ses options VBSP, VVIS et VRAD ci-dessous. Le profil garde ces choix séparément du compilateur intégré de Triphammer ; son réglage des options de préréglage contrôle l'ajout des modes de la fenêtre.",
     ),
     ("compilers.kind.bsp", "Geometry (BSP)", "Géométrie (BSP)"),
     ("compilers.kind.vis", "Visibility (VIS)", "Visibilité (VIS)"),
@@ -226,8 +226,8 @@ pub const TR: TrTable = &[
     ("compilers.running", "Compiler: {0}.", "Compilateur : {0}."),
     (
         "compilers.missing_choice",
-        "The compiler chosen for this game ({0}) is not available any more: Hammer Pro's compiler is used.",
-        "Le compilateur choisi pour ce jeu ({0}) n'est plus disponible : le compilateur de Hammer Pro est utilisé.",
+        "The compiler chosen for this game ({0}) is not available any more: Triphammer's compiler is used.",
+        "Le compilateur choisi pour ce jeu ({0}) n'est plus disponible : le compilateur de Triphammer est utilisé.",
     ),
     (
         "compilers.instances_fixed",

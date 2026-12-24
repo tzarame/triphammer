@@ -774,7 +774,7 @@ mod tests {
     use super::*;
 
     const LOG: &[&str] = &[
-        "Hammer Pro map compiler (hp-bspc 0.1.0)",
+        "Triphammer map compiler (hp-bspc 0.1.0)",
         "---- Map statistics ----",
         "Object names            Objects/Maxobjs       Memory / Maxmem   Fullness",
         "brushsides                   60000/65536      480000/524288  ( 91.6%)",

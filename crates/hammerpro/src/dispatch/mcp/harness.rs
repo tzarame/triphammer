@@ -458,7 +458,7 @@ fn chrome_frame(ctx: &egui::Context, host: &mut TestHost, ui: &mut UiAutomation,
         let ctx = root.ctx().clone();
         ui.poll(host, &ctx);
         let native = host.state.settings.ui.native_frames;
-        let spec = hp_app::chrome::ChromeSpec::main("test.vmf - Hammer Pro".to_owned(), native);
+        let spec = hp_app::chrome::ChromeSpec::main("test.vmf - Triphammer".to_owned(), native);
         let mut chrome = hp_app::chrome::Chrome::begin(root, spec);
         chrome.title_bar(root, |t| t.label("File"));
         chrome.body(root, |b| b.label("content"));

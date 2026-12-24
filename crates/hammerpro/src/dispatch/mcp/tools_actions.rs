@@ -12,7 +12,7 @@ use super::tools::{Domain, Outcome, R, args};
 pub(crate) const DOMAIN: Domain = Domain { category: "actions", specs: SPECS, run };
 
 pub(crate) const NEEDS_CONFIRM: &[(&str, &str)] = &[
-    ("exit", "closes Hammer Pro"),
+    ("exit", "closes Triphammer"),
     ("toggle_mcp_server", "switches this MCP server off"),
     ("mcp_install", "changes the configuration of other apps and runs their programs"),
     ("publish_workshop", "publishes to the Steam Workshop"),
@@ -21,8 +21,8 @@ pub(crate) const NEEDS_CONFIRM: &[(&str, &str)] = &[
     ("import_from_game", "talks to the running game"),
     ("compile_now", "runs the compiler and may start the game (use compile_map)"),
     ("batch_compile", "runs the compiler on several maps"),
-    ("edit_instance", "may start another Hammer Pro window"),
-    ("install_update", "downloads an update, closes Hammer Pro and replaces the program (use apply_update)"),
+    ("edit_instance", "may start another Triphammer window"),
+    ("install_update", "downloads an update, closes Triphammer and replaces the program (use apply_update)"),
     ("open_docs", "opens the web browser"),
     ("report_issue", "opens the web browser"),
     ("open_map", "shows a file dialog the user must answer (use the open_map tool)"),
@@ -70,7 +70,7 @@ const SPECS: &[ToolSpec] = &[
     ToolSpec {
         name: "list_actions",
         title: "List the editor actions",
-        description: "Every command of Hammer Pro (menus, toolbars, shortcuts, command palette): id, English \
+        description: "Every command of Triphammer (menus, toolbars, shortcuts, command palette): id, English \
             label, menu, menu_path (where it sits in the menu bar, e.g. \"File > Import\"), shortcut, whether it is enabled now and checked (toggles), and whether run_action needs \
             confirm. Filter by menu or text.",
         kind: ToolKind::Read,
@@ -90,7 +90,7 @@ const SPECS: &[ToolSpec] = &[
     ToolSpec {
         name: "run_action",
         title: "Run an editor action",
-        description: "Run a command of Hammer Pro by id (from list_actions), like a click in its menu: tools, \
+        description: "Run a command of Triphammer by id (from list_actions), like a click in its menu: tools, \
             selection, groups, hiding, carve, views, render modes, panels, dialogs... One undo step. Actions that \
             close the app, publish, start the game or a program, or show a file dialog need confirm: true, only \
             when the user asked for exactly that.",
@@ -342,7 +342,7 @@ mod tests {
             Outcome::Ui(UiOp::RunAction(Action::ToolClip))
         ));
         let e = err(&mut state, "run_action", json!({ "action": "exit" }));
-        assert!(e.contains("closes Hammer Pro") && e.contains("confirm"), "{e}");
+        assert!(e.contains("closes Triphammer") && e.contains("confirm"), "{e}");
         assert!(matches!(
             call(&mut state, "run_action", json!({ "action": "exit", "confirm": true })),
             Outcome::Ui(UiOp::RunAction(Action::Exit))

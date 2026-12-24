@@ -147,7 +147,7 @@ pub(super) fn schema(key: &str) -> Value {
 fn schema_base(key: &str) -> Value {
     match key {
         "raytracing" => {
-            json!({ "type": "boolean", "description": "Bake the lighting with Hammer Pro's physically based path tracer (ray tracing, on the GPU with a CPU fallback) instead of the classic radiosity (-raytracing). Off by default; only Hammer Pro's own compiler has it, Valve's VRAD never gets these options." })
+            json!({ "type": "boolean", "description": "Bake the lighting with Triphammer's physically based path tracer (ray tracing, on the GPU with a CPU fallback) instead of the classic radiosity (-raytracing). Off by default; only Triphammer's own compiler has it, Valve's VRAD never gets these options." })
         }
         "raytracing_quality" => {
             json!({ "type": "string", "enum": ["draft", "normal", "final", "optimal"], "description": "Ray tracing quality level (-rtquality): draft, normal (default), final, or optimal (the compiler picks the best balance for the map and this computer and logs why)." })

@@ -14,7 +14,7 @@ pub struct DiscordSettings {
 impl Default for DiscordSettings {
     fn default() -> Self {
         Self {
-            enabled: true,
+            enabled: false,
             show_map: true,
             show_elapsed: true,
             show_tool: true,

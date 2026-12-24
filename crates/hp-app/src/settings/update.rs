@@ -10,7 +10,7 @@ pub struct UpdateSettings {
 
 impl Default for UpdateSettings {
     fn default() -> Self {
-        Self { check_on_startup: true, show_dialog: true, skipped_version: String::new() }
+        Self { check_on_startup: false, show_dialog: true, skipped_version: String::new() }
     }
 }
 
@@ -35,9 +35,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn defaults_check_on_startup_and_skip_nothing() {
+    fn defaults_leave_the_releases_of_hammer_pro_alone_and_skip_nothing() {
         let s = UpdateSettings::default();
-        assert!(s.check_on_startup);
+        assert!(!s.check_on_startup);
         assert!(!s.skips("v1.0.3"));
     }
 
@@ -57,9 +57,9 @@ mod tests {
         let back: UpdateSettings = toml::from_str(&text).unwrap();
         assert_eq!(back, s);
         let old: UpdateSettings = toml::from_str("").unwrap();
-        assert!(old.check_on_startup && old.show_dialog && old.skipped_version.is_empty());
+        assert!(!old.check_on_startup && old.show_dialog && old.skipped_version.is_empty());
         let partial: UpdateSettings = toml::from_str("skipped_version = \"v1.0.9\"").unwrap();
-        assert!(partial.check_on_startup && partial.show_dialog);
+        assert!(!partial.check_on_startup && partial.show_dialog);
         assert_eq!(partial.skipped_version, "v1.0.9");
     }
 

@@ -49,7 +49,7 @@ impl Url {
 pub const MAX_REDIRECTS: usize = 5;
 
 pub fn user_agent() -> String {
-    format!("HammerPro/{} (auto update)", env!("CARGO_PKG_VERSION"))
+    format!("Triphammer/{} (auto update)", env!("CARGO_PKG_VERSION"))
 }
 
 pub enum Reply {

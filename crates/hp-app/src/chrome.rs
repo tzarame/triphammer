@@ -16,6 +16,7 @@ const INNER_GRIP: f32 = 4.0;
 const MIN_GRIP_PX: f32 = 4.0;
 pub const CORNER_GRAB: f32 = 16.0;
 pub const MAIN_TITLE_HEIGHT: f32 = 34.0;
+const SLIM_TITLE_HEIGHT: f32 = 30.0;
 pub const DIALOG_TITLE_HEIGHT: f32 = 32.0;
 pub const BUTTON_WIDTH: f32 = 46.0;
 pub const CLOSE_HOVER: Color32 = Color32::from_rgb(0xE8, 0x11, 0x23);
@@ -27,7 +28,7 @@ pub const TR: TrTable = &[
     ("chrome.maximize", "Maximize", "Agrandir"),
     ("chrome.restore", "Restore", "Restaurer"),
     ("chrome.close", "Close", "Fermer"),
-    ("chrome.attach", "Put back in Hammer Pro", "Remettre dans Hammer Pro"),
+    ("chrome.attach", "Put back in Triphammer", "Remettre dans Triphammer"),
     ("chrome.detach", "Open as a separate window", "Ouvrir dans une fenêtre séparée"),
 ];
 
@@ -251,7 +252,7 @@ impl ChromeSpec {
             title,
             dirty: false,
             title_tooltip: None,
-            title_height: MAIN_TITLE_HEIGHT,
+            title_height: crate::theme::metric(SLIM_TITLE_HEIGHT, MAIN_TITLE_HEIGHT),
             buttons: vec![ChromeButton::Minimize, ChromeButton::Maximize, ChromeButton::Close],
             resizable: true,
             external: false,
@@ -1036,7 +1037,7 @@ mod tests {
         set_transparency_available(true);
         let mut content = Rect::NOTHING;
         let _ = ctx.run_ui(input(), |ui| {
-            let mut chrome = Chrome::begin(ui, ChromeSpec::main("map.vmf - Hammer Pro".into(), false));
+            let mut chrome = Chrome::begin(ui, ChromeSpec::main("map.vmf - Triphammer".into(), false));
             let used = chrome.title_bar(ui, |ui| ui.label("File")).is_some();
             assert!(used);
             content = chrome.body(ui, |ui| ui.max_rect());

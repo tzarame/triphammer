@@ -42,6 +42,7 @@ pub(crate) struct RecoverPrompt {
     pub original: PathBuf,
 }
 
+const OPTIONS_MAX_WIDTH: f32 = 8000.0;
 const OPTIONS_ROW_HEIGHT: f32 = 30.0;
 const DOCK_SELECTION: &str = "selection";
 const DOCK_TABS: &str = "tabs";
@@ -274,14 +275,77 @@ impl TitleCache {
         let name = files::map_display_name(state);
         self.map_title = state.map_title();
         self.dirty = dirty;
-        self.chrome = format!("{name} - Hammer Pro");
-        self.os = format!("{name}{} - Hammer Pro", if dirty { "*" } else { "" });
+        self.chrome = format!("{name} - Triphammer");
+        self.os = format!("{name}{} - Triphammer", if dirty { "*" } else { "" });
         let file = match path {
             Some(p) => p.display().to_string(),
             None => t!("shell.menu.not_saved_yet").to_owned(),
         };
         self.tooltip = if dirty { format!("{file}\n{}", t!("shell.menu.unsaved_changes")) } else { file };
     }
+}
+
+const DOCK_ROW_BUTTON: f32 = 26.0;
+
+/// Which tabs fit in `room`, in order. The `open` one is always in.
+fn fitting_tabs(widths: &[f32], open: usize, room: f32) -> Vec<usize> {
+    if widths.iter().sum::<f32>() <= room {
+        return (0..widths.len()).collect();
+    }
+    let mut left = room - widths.get(open).copied().unwrap_or(0.0);
+    let mut fits = true;
+    let mut shown = Vec::new();
+    for (i, width) in widths.iter().enumerate() {
+        if i == open {
+            shown.push(i);
+        } else if fits && *width <= left {
+            left -= width;
+            shown.push(i);
+        } else {
+            fits = false;
+        }
+    }
+    shown
+}
+
+/// The name of the tool and its options, in the space `ui` has left.
+fn options_row(ui: &mut egui::Ui, state: &mut AppState, tool: &mut dyn Tool) {
+    let row = ui.spacing().interact_size.y.max(OPTIONS_FIRST_ROW);
+    let bar = ui.available_rect_before_wrap();
+    let inner = egui::Rect::from_center_size(bar.center(), egui::vec2(bar.width(), row.min(bar.height())));
+    let layout = egui::Layout::left_to_right(egui::Align::Center);
+    let mut lead = ui.new_child(egui::UiBuilder::new().max_rect(inner).layout(layout));
+    lead.label(egui::RichText::new(t!(state.tool.label_key())).strong());
+    let gap = lead.spacing().item_spacing.x;
+    let (line, _) = lead.allocate_exact_size(egui::vec2(gap, row), egui::Sense::hover());
+    let stroke = ui.visuals().widgets.noninteractive.bg_stroke;
+    let x = ui.painter().round_to_pixel_center(line.center().x);
+    ui.painter().vline(x, inner.y_range(), stroke);
+    let options = egui::Rect::from_min_max(egui::pos2(line.right() + gap * 0.5, inner.top()), inner.max);
+    let wants_panel = tool.wants_side_panel();
+    let mut strip = ui.new_child(egui::UiBuilder::new().max_rect(options).layout(layout));
+    strip.set_clip_rect(options.intersect(strip.clip_rect()));
+    let shown = egui::ScrollArea::horizontal()
+        .id_salt("hp_tool_options")
+        .max_height(row)
+        .max_width(options.width())
+        .auto_shrink([false, true])
+        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
+        .show(&mut strip, |ui| {
+            ui.set_height(row);
+            // Without this a wrapping layout puts what does not fit on a second line, which this row hides.
+            ui.set_max_width(OPTIONS_MAX_WIDTH);
+            ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
+            ui.horizontal_centered(|ui| {
+                if wants_panel {
+                    ui.label(egui::RichText::new(t!("app.options_in_dock")).weak());
+                } else {
+                    tool.options_ui(ui, state);
+                }
+            });
+        });
+    let need = options.left() - bar.left() + shown.content_size.x;
+    hp_ui_shell::toolbar::report_options_width(ui.ctx(), state.tool, need);
 }
 
 impl HammerProApp {
@@ -306,6 +370,7 @@ impl HammerProApp {
         hp_app::i18n::set_lang(cli.lang.unwrap_or(settings.language));
         hp_app::theme::set_accent(settings.ui.accent_color);
         hp_app::theme::set_monochrome(settings.ui.monochrome);
+        hp_app::theme::set_classic(settings.ui.classic_look);
         hp_app::fonts::install(&cc.egui_ctx);
         hp_app::hover::install(&cc.egui_ctx);
         hp_app::theme::apply(&cc.egui_ctx, settings.ui.theme, settings.ui.ui_scale);
@@ -342,7 +407,7 @@ impl HammerProApp {
             state.tool = tool;
         }
         state.ui.maximized_view = cli.maximize_view;
-        state.console.info(format!("Hammer Pro {}", env!("CARGO_PKG_VERSION")));
+        state.console.info(format!("Triphammer {}", env!("CARGO_PKG_VERSION")));
 
         let (mut tools, tools_available) = make_tools();
         let active = tool_index(state.tool);
@@ -357,7 +422,7 @@ impl HammerProApp {
         let crash_prompt = if automated {
             None
         } else {
-            let previous_log = Settings::log_dir().join("hammerpro.old.log");
+            let previous_log = Settings::log_dir().join("triphammer.old.log");
             crash::begin_session(
                 &Settings::crash_dir(),
                 std::process::id(),
@@ -791,48 +856,18 @@ impl HammerProApp {
             if menu_bar {
                 self.shell.menu_bar(ui, &mut self.state);
             }
-            self.shell.toolbar(ui, &mut self.state);
-            let i = tool_index(self.state.tool);
-            ui.separator();
-            let row = ui.spacing().interact_size.y.max(OPTIONS_FIRST_ROW);
-            let pad = ((OPTIONS_ROW_HEIGHT - row) / 2.0).max(0.0);
-            let (bar, _) =
-                ui.allocate_exact_size(egui::vec2(ui.available_width(), OPTIONS_ROW_HEIGHT), egui::Sense::hover());
-            let inner = bar.shrink2(egui::vec2(0.0, pad));
-            let label = egui::RichText::new(t!(self.state.tool.label_key())).strong();
-            let mut lead = ui.new_child(
-                egui::UiBuilder::new().max_rect(inner).layout(egui::Layout::left_to_right(egui::Align::Center)),
-            );
-            lead.label(label);
-            let gap = lead.spacing().item_spacing.x;
-            let (line, _) = lead.allocate_exact_size(egui::vec2(gap, row), egui::Sense::hover());
-            let stroke = ui.visuals().widgets.noninteractive.bg_stroke;
-            let x = ui.painter().round_to_pixel_center(line.center().x);
-            ui.painter().vline(x, inner.y_range(), stroke);
-            let left = line.right() + gap * 0.5;
-            let options = egui::Rect::from_min_max(egui::pos2(left, inner.top()), inner.max);
-            let wants_panel = self.tools[i].wants_side_panel();
-            let mut strip = ui.new_child(
-                egui::UiBuilder::new().max_rect(options).layout(egui::Layout::left_to_right(egui::Align::Center)),
-            );
-            strip.set_clip_rect(options.intersect(strip.clip_rect()));
-            egui::ScrollArea::horizontal()
-                .id_salt("hp_tool_options")
-                .max_height(row)
-                .max_width(options.width())
-                .auto_shrink([false, true])
-                .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::VisibleWhenNeeded)
-                .show(&mut strip, |ui| {
-                    ui.set_height(row);
-                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Extend);
-                    ui.horizontal_centered(|ui| {
-                        if wants_panel {
-                            ui.label(egui::RichText::new(t!("app.options_in_dock")).weak());
-                        } else {
-                            self.tools[i].options_ui(ui, &mut self.state);
-                        }
-                    });
-                });
+            let tool = self.tools[tool_index(self.state.tool)].as_mut();
+            if hp_ui_shell::toolbar::shares_row(ui, &self.state) {
+                self.shell.toolbar_with_options(ui, &mut self.state, |ui, state| options_row(ui, state, tool));
+            } else {
+                self.shell.toolbar(ui, &mut self.state);
+                ui.separator();
+                let size = egui::vec2(ui.available_width(), OPTIONS_ROW_HEIGHT);
+                let (bar, _) = ui.allocate_exact_size(size, egui::Sense::hover());
+                let layout = egui::Layout::left_to_right(egui::Align::Center);
+                let mut row = ui.new_child(egui::UiBuilder::new().max_rect(bar).layout(layout));
+                options_row(&mut row, &mut self.state, tool);
+            }
         });
 
         let tool_hint = {
@@ -867,9 +902,12 @@ impl HammerProApp {
             }
         }
 
-        egui::Panel::top("hp_map_tabs").exact_size(crate::tabs::TAB_BAR_HEIGHT).show(ui, |ui| {
-            self.map_tabs_ui(ui);
-        });
+        // The title already names a map that is open alone.
+        if hp_app::theme::is_classic() || self.state.runtime.workflow.tabs.len() > 1 {
+            egui::Panel::top("hp_map_tabs").exact_size(crate::tabs::TAB_BAR_HEIGHT).show(ui, |ui| {
+                self.map_tabs_ui(ui);
+            });
+        }
 
         self.phases.mark(Phase::Panels);
         {
@@ -971,6 +1009,76 @@ impl HammerProApp {
         }
     }
 
+    fn dock_header_classic(&mut self, ui: &mut egui::Ui, tabs: &[(RightTab, String)]) {
+        if !self.state.settings.ui.collapsed_dock.contains(DOCK_SELECTION) {
+            self.shell.selection_bar(ui, &mut self.state);
+        }
+        self.dock_divider(ui, DOCK_SELECTION);
+        if !self.state.settings.ui.collapsed_dock.contains(DOCK_TABS) {
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing.x = 2.0;
+                for (tab, label) in tabs {
+                    self.dock_tab(ui, *tab, label);
+                }
+                self.detach_button(ui);
+            });
+        }
+        self.dock_divider(ui, DOCK_TABS);
+    }
+
+    /// One row: the tabs that do not fit are in the menu at its end, the open one always shows.
+    fn dock_tab_row(&mut self, ui: &mut egui::Ui, tabs: &[(RightTab, String)]) {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 2.0;
+            let widths: Vec<f32> = tabs.iter().map(|(_, l)| hp_app::widgets::tab_width(ui, l) + 2.0).collect();
+            let open = tabs.iter().position(|(tab, _)| *tab == self.state.ui.right_tab).unwrap_or(0);
+            let shown = fitting_tabs(&widths, open, ui.available_width() - DOCK_ROW_BUTTON);
+            for &i in &shown {
+                self.dock_tab(ui, tabs[i].0, &tabs[i].1);
+            }
+            ui.menu_button("\u{00bb}", |ui| {
+                for (i, (tab, label)) in tabs.iter().enumerate() {
+                    if !shown.contains(&i) && ui.button(label).clicked() {
+                        self.state.ui.right_tab = *tab;
+                        ui.close();
+                    }
+                }
+                if shown.len() < tabs.len() {
+                    ui.separator();
+                }
+                if ui.button(t!("dock.detach")).on_hover_text(t!("dock.detach_tip")).clicked() {
+                    self.detach_panel(self.state.ui.right_tab);
+                    ui.close();
+                }
+            });
+        });
+    }
+
+    fn dock_tab(&mut self, ui: &mut egui::Ui, tab: RightTab, label: &str) {
+        let response = hp_app::widgets::tab(ui, self.state.ui.right_tab == tab, label);
+        if response.clicked() {
+            self.state.ui.right_tab = tab;
+        }
+        response.context_menu(|ui| {
+            if ui.button(t!("dock.detach")).on_hover_text(t!("dock.detach_tip")).clicked() {
+                self.detach_panel(tab);
+                ui.close();
+            }
+        });
+    }
+
+    fn detach_button(&mut self, ui: &mut egui::Ui) {
+        let tip = format!("{}\n{}", t!("dock.detach"), t!("dock.detach_tip"));
+        if ui.add(egui::Button::new("\u{29c9}").frame(false)).on_hover_text(tip).clicked() {
+            self.detach_panel(self.state.ui.right_tab);
+        }
+    }
+
+    fn detach_panel(&mut self, tab: RightTab) {
+        self.state.settings.ui.floating_panels.insert(panel_key(tab));
+        self.state.settings_dirty = true;
+    }
+
     fn dock(&mut self, ui: &mut egui::Ui) {
         let available = self.dock_tabs();
         let tabs: Vec<_> = available
@@ -989,40 +1097,14 @@ impl HammerProApp {
         let max = pl::dock_max(ui.available_width());
         let wanted = self.state.settings.ui.dock_width;
         let r = pl::sized_panel(ui, pl::Side::Right, "hp_dock", wanted, (pl::DOCK_MIN, max), |ui| {
-            if !self.state.settings.ui.collapsed_dock.contains(DOCK_SELECTION) {
+            if hp_app::theme::is_classic() {
+                self.dock_header_classic(ui, &tabs);
+            } else {
                 self.shell.selection_bar(ui, &mut self.state);
+                ui.separator();
+                self.dock_tab_row(ui, &tabs);
+                ui.add_space(2.0);
             }
-            self.dock_divider(ui, DOCK_SELECTION);
-            let tabs_open = !self.state.settings.ui.collapsed_dock.contains(DOCK_TABS);
-            if tabs_open {
-                ui.horizontal_wrapped(|ui| {
-                    ui.spacing_mut().item_spacing.x = 2.0;
-                    for (tab, label) in &tabs {
-                        let selected = self.state.ui.right_tab == *tab;
-                        let response = hp_app::widgets::tab(ui, selected, label.as_str());
-                        if response.clicked() {
-                            self.state.ui.right_tab = *tab;
-                        }
-                        response.context_menu(|ui| {
-                            if ui.button(t!("dock.detach")).on_hover_text(t!("dock.detach_tip")).clicked() {
-                                self.state.settings.ui.floating_panels.insert(panel_key(*tab));
-                                self.state.settings_dirty = true;
-                                ui.close();
-                            }
-                        });
-                    }
-                    let float = ui.add(egui::Button::new("\u{29c9}").frame(false)).on_hover_text(format!(
-                        "{}\n{}",
-                        t!("dock.detach"),
-                        t!("dock.detach_tip")
-                    ));
-                    if float.clicked() {
-                        self.state.settings.ui.floating_panels.insert(panel_key(self.state.ui.right_tab));
-                        self.state.settings_dirty = true;
-                    }
-                });
-            }
-            self.dock_divider(ui, DOCK_TABS);
             self.dock_panel_ui(ui, self.state.ui.right_tab);
         });
         self.state.ui.dock_size = r.size;
@@ -2034,7 +2116,7 @@ pub const TR: hp_app::i18n::TrTable = &[
     ("app.recover_keep", "Keep the saved map", "Garder la map enregistrée"),
     ("app.recover_detail", "Autosave: {0}", "Sauvegarde automatique : {0}"),
     ("app.autosave_folder", "Open the autosave folder", "Ouvrir le dossier des sauvegardes automatiques"),
-    ("app.crash_title", "Hammer Pro closed unexpectedly", "Hammer Pro s'est fermé de façon inattendue"),
+    ("app.crash_title", "Triphammer closed unexpectedly", "Triphammer s'est fermé de façon inattendue"),
     (
         "app.crash_body",
         "A crash report was saved. To report the problem, send this file (or copy its text into your message).",
@@ -2073,13 +2155,13 @@ pub const TR: hp_app::i18n::TrTable = &[
     ),
     (
         "app.gpu_lost",
-        "The graphics device was lost ({0}), usually because the graphics card ran out of memory or its driver was reset. Your modified maps were autosaved and Hammer Pro starts the graphics again.",
-        "Le périphérique graphique a été perdu ({0}), en général parce que la carte graphique manquait de mémoire ou que son pilote a été réinitialisé. Vos maps modifiées ont été sauvegardées automatiquement et Hammer Pro relance le graphisme.",
+        "The graphics device was lost ({0}), usually because the graphics card ran out of memory or its driver was reset. Your modified maps were autosaved and Triphammer starts the graphics again.",
+        "Le périphérique graphique a été perdu ({0}), en général parce que la carte graphique manquait de mémoire ou que son pilote a été réinitialisé. Vos maps modifiées ont été sauvegardées automatiquement et Triphammer relance le graphisme.",
     ),
     (
         "app.gpu_recovering",
-        "The graphics card stopped answering: Hammer Pro starts the graphics again, the map comes back in a moment.",
-        "La carte graphique ne répond plus : Hammer Pro relance le graphisme, la map revient dans un instant.",
+        "The graphics card stopped answering: Triphammer starts the graphics again, the map comes back in a moment.",
+        "La carte graphique ne répond plus : Triphammer relance le graphisme, la map revient dans un instant.",
     ),
     (
         "app.gpu_recovered",
@@ -2089,12 +2171,12 @@ pub const TR: hp_app::i18n::TrTable = &[
     ("app.gpu_lost_title", "Graphics device lost", "Périphérique graphique perdu"),
     (
         "app.gpu_lost_restart",
-        "The graphics device was lost ({0}), usually a reset of the graphics driver or a graphics card out of memory. Hammer Pro cannot draw any more and must close. Your modified maps were saved and a crash report was written.
+        "The graphics device was lost ({0}), usually a reset of the graphics driver or a graphics card out of memory. Triphammer cannot draw any more and must close. Your modified maps were saved and a crash report was written.
 
-Restart Hammer Pro now? It opens your maps again, with the saved changes.",
-        "Le périphérique graphique a été perdu ({0}), en général une réinitialisation du pilote graphique ou une carte graphique sans mémoire libre. Hammer Pro ne peut plus dessiner et doit se fermer. Vos maps modifiées ont été sauvegardées et un rapport de plantage a été écrit.
+Restart Triphammer now? It opens your maps again, with the saved changes.",
+        "Le périphérique graphique a été perdu ({0}), en général une réinitialisation du pilote graphique ou une carte graphique sans mémoire libre. Triphammer ne peut plus dessiner et doit se fermer. Vos maps modifiées ont été sauvegardées et un rapport de plantage a été écrit.
 
-Relancer Hammer Pro maintenant ? Il rouvre vos maps, avec les modifications sauvegardées.",
+Relancer Triphammer maintenant ? Il rouvre vos maps, avec les modifications sauvegardées.",
     ),
     (
         "app.low_memory",
@@ -2103,8 +2185,8 @@ Relancer Hammer Pro maintenant ? Il rouvre vos maps, avec les modifications sauv
     ),
     (
         "app.restored_session",
-        "Hammer Pro restarted after a graphics device loss: your maps are opened again.",
-        "Hammer Pro a redémarré après la perte du périphérique graphique : vos maps sont rouvertes.",
+        "Triphammer restarted after a graphics device loss: your maps are opened again.",
+        "Triphammer a redémarré après la perte du périphérique graphique : vos maps sont rouvertes.",
     ),
     ("app.compile_exit_title", "A compile is running", "Une compilation est en cours"),
     (
@@ -2119,7 +2201,7 @@ Relancer Hammer Pro maintenant ? Il rouvre vos maps, avec les modifications sauv
         "Contenu du jeu prêt : {0} matériaux, {1} modèles",
     ),
     ("app.fgd_loaded", "Entity definitions loaded: {0} classes", "Définitions d'entités chargées : {0} classes"),
-    ("app.started", "Hammer Pro started in {0} ms", "Hammer Pro a démarré en {0} ms"),
+    ("app.started", "Triphammer started in {0} ms", "Triphammer a démarré en {0} ms"),
     ("app.map_filter", "Quake style map (Valve 220)", "Map de style Quake (Valve 220)"),
     (
         "app.map_imported",
@@ -2158,6 +2240,16 @@ Relancer Hammer Pro maintenant ? Il rouvre vos maps, avec les modifications sauv
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn dock_tabs_fit_one_row_and_keep_the_open_one() {
+        let widths = [60.0, 70.0, 50.0, 60.0, 65.0, 60.0];
+        assert_eq!(super::fitting_tabs(&widths, 0, 400.0), [0, 1, 2, 3, 4, 5]);
+        assert_eq!(super::fitting_tabs(&widths, 0, 254.0), [0, 1, 2, 3]);
+        assert_eq!(super::fitting_tabs(&widths, 5, 254.0), [0, 1, 2, 5]);
+        assert_eq!(super::fitting_tabs(&widths, 3, 14.0), [3]);
+        assert!(super::fitting_tabs(&[], 0, 14.0).is_empty());
+    }
+
 
     #[test]
     fn binary_table_is_clean() {

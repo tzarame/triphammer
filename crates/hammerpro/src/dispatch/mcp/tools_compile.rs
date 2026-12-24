@@ -22,7 +22,7 @@ domain! { "compile and play";
         settings, the flags of the extra arguments, the flags the preset adds and the resulting command_flags), \
         cordon compile, smart pipeline, packing, cubemaps, threads, copy to the maps folder and its folder, \
         starting the game, expert mode and its profiles, the compiler chosen for the game (compiler: \
-        Hammer Pro's own by default, see list_compilers), and the ray tracing options (raytracing, \
+        Triphammer's own by default, see list_compilers), and the ray tracing options (raytracing, \
         raytracing_quality, the rt_ parameters with null for automatic, and rt_defaults: the values the quality \
         gives them). set_compile_options changes them.",
         {}, [];
@@ -31,7 +31,7 @@ domain! { "compile and play";
         modes (entities only, fast vis, final rad...), lighting, cordon only, smart pipeline, hidden objects, \
         threads, an expert profile, ray tracing (raytracing, raytracing_quality, raytracing_optimal and the rt_ \
         parameters), or another compiler (compiler: an id or name of list_compilers, builtin for \
-        Hammer Pro's own). Never starts the game (compile_map does with launch_game). Poll get_compile_status \
+        Triphammer's own). Never starts the game (compile_map does with launch_game). Poll get_compile_status \
         and get_compile_log.",
         {
             "preset": choice("Preset.", &["draft", "normal", "final", "custom"]),
@@ -50,11 +50,11 @@ domain! { "compile and play";
                 automatic ones of autocubemaps and rt_cubemaps) and the default cubemap are rendered from the lit map (final \
                 lightmaps, textures, static props, sky, light sources) and written into the BSP pakfile where buildcubemaps \
                 writes them, so reflections are right the first time the map loads. Works with the classic and the ray \
-                traced lighting (GPU or CPU) and with Valve compilers (Hammer Pro runs hammerpro --cubemaps on the BSP \
+                traced lighting (GPU or CPU) and with Valve compilers (Triphammer runs hammerpro --cubemaps on the BSP \
                 after vrad.exe). auto (default): on with the Final preset and with ray tracing Final or Optimal; on \
                 (-buildcubemaps, -rtreflections): every compile with lighting; off (-nobuildcubemaps, -rtnoreflections): \
                 placeholders until buildcubemaps runs in game. rt_reflections is the same setting.", &["auto", "on", "off"]),
-            "parallax_cubemaps": choice("Parallax corrected cubemaps (-parallaxcubemaps, Hammer Pro compiler only; auto, on, off or true / false; off by default, auto is on with ray tracing Final or Optimal and off otherwise\
+            "parallax_cubemaps": choice("Parallax corrected cubemaps (-parallaxcubemaps, Triphammer compiler only; auto, on, off or true / false; off by default, auto is on with ray tracing Final or Optimal and off otherwise\
 ): every env_cubemap gets the box of its room (rays from the cubemap to the walls, floor and ceiling, \
                 or the brush of its parallaxobb), its reflective LightmappedGeneric world faces keep their material for \
                 the diffuse and the lightmap (the stock reflection is turned off on them) and get an overlay drawn by a box \
@@ -63,7 +63,7 @@ domain! { "compile and play";
                 with build_cubemaps so the cubemaps are real. parallax_cubemaps_on in the result tells whether the next compile uses it.", &["auto", "on", "off"]),
             "parallax_depth": boolean("Depth correction of the parallax cubemaps (-parallaxdepth, on by default, used when                 parallax_cubemaps is on): every env_cubemap also gets a distance map (materials/maps/<map>/hpdepth<x>_<y>_<z>.vtf)                 rendered with the cubemaps, and the shader (hp_boxcube_depth_ps20b.vcs) refines the box projection with it, so                 furniture, pillars, static and dynamic props (captured where they are placed) reflect at their real place.                 Until the cubemaps are built the distance map is a placeholder that gives the plain box projection."),
             "cubemap_size": integer("Size in pixels of every built cubemap (-cubemapsize on the cubemap step): 32, 64, 128, 256,                 512 or 1024 (rounded up to a power of two); 0 (default) keeps the size of each env_cubemap, 128 when left                 at the default.", 0, 1024),
-            "rad_file_enabled": boolean("Use the rad_file .rad file in the lighting (-lights, Hammer Pro's compiler and \
+            "rad_file_enabled": boolean("Use the rad_file .rad file in the lighting (-lights, Triphammer's compiler and \
                 Valve's vrad.exe) and in the Baked, Player view, Ray traced and Lit previews. false (default): the game \
                 lights.rad and <map>.rad only."),
             "rad_file": string("The .rad file of rad_file_enabled: texture lights (material r g b brightness, optional \
@@ -87,8 +87,8 @@ domain! { "compile and play";
                 even in the final preset): {\"ao\": true, \"aoradius\": 32, \"aoscale\": 0.5, \"aofacesamples\": 32, \
                 \"aopropsamples\": 32, \"aodebug\": false}."),
             "copy_to_maps": boolean("Copy the BSP to the game's maps folder after this compile."),
-            "bsp_beside_vmf": boolean("Save the final BSP beside the source VMF and keep intermediate files in Hammer Pro's cache. The source VMF is preserved."),
-            "compiler": string("Compiler for this compile only: an id or name of list_compilers (builtin: Hammer Pro's own)."),
+            "bsp_beside_vmf": boolean("Save the final BSP beside the source VMF and keep intermediate files in Triphammer's cache. The source VMF is preserved."),
+            "compiler": string("Compiler for this compile only: an id or name of list_compilers (builtin: Triphammer's own)."),
             "raytracing": super::tools_compile_rt::schema("raytracing"),
             "raytracing_quality": super::tools_compile_rt::schema("raytracing_quality"),
             "raytracing_optimal": super::tools_compile_rt::schema("raytracing_optimal"),
@@ -169,11 +169,11 @@ domain! { "compile and play";
                 automatic ones of autocubemaps and rt_cubemaps) and the default cubemap are rendered from the lit map (final \
                 lightmaps, textures, static props, sky, light sources) and written into the BSP pakfile where buildcubemaps \
                 writes them, so reflections are right the first time the map loads. Works with the classic and the ray \
-                traced lighting (GPU or CPU) and with Valve compilers (Hammer Pro runs hammerpro --cubemaps on the BSP \
+                traced lighting (GPU or CPU) and with Valve compilers (Triphammer runs hammerpro --cubemaps on the BSP \
                 after vrad.exe). auto (default): on with the Final preset and with ray tracing Final or Optimal; on \
                 (-buildcubemaps, -rtreflections): every compile with lighting; off (-nobuildcubemaps, -rtnoreflections): \
                 placeholders until buildcubemaps runs in game. rt_reflections is the same setting.", &["auto", "on", "off"]),
-            "parallax_cubemaps": choice("Parallax corrected cubemaps (-parallaxcubemaps, Hammer Pro compiler only; auto, on, off or true / false; off by default, auto is on with ray tracing Final or Optimal and off otherwise\
+            "parallax_cubemaps": choice("Parallax corrected cubemaps (-parallaxcubemaps, Triphammer compiler only; auto, on, off or true / false; off by default, auto is on with ray tracing Final or Optimal and off otherwise\
 ): every env_cubemap gets the box of its room (rays from the cubemap to the walls, floor and ceiling, \
                 or the brush of its parallaxobb), its reflective LightmappedGeneric world faces keep their material for \
                 the diffuse and the lightmap (the stock reflection is turned off on them) and get an overlay drawn by a box \
@@ -182,7 +182,7 @@ domain! { "compile and play";
                 with build_cubemaps so the cubemaps are real. parallax_cubemaps_on in the result tells whether the next compile uses it.", &["auto", "on", "off"]),
             "parallax_depth": boolean("Depth correction of the parallax cubemaps (-parallaxdepth, on by default, used when                 parallax_cubemaps is on): every env_cubemap also gets a distance map (materials/maps/<map>/hpdepth<x>_<y>_<z>.vtf)                 rendered with the cubemaps, and the shader (hp_boxcube_depth_ps20b.vcs) refines the box projection with it, so                 furniture, pillars, static and dynamic props (captured where they are placed) reflect at their real place.                 Until the cubemaps are built the distance map is a placeholder that gives the plain box projection."),
             "cubemap_size": integer("Size in pixels of every built cubemap (-cubemapsize on the cubemap step): 32, 64, 128, 256,                 512 or 1024 (rounded up to a power of two); 0 (default) keeps the size of each env_cubemap, 128 when left                 at the default.", 0, 1024),
-            "rad_file_enabled": boolean("Use the rad_file .rad file in the lighting (-lights, Hammer Pro's compiler and \
+            "rad_file_enabled": boolean("Use the rad_file .rad file in the lighting (-lights, Triphammer's compiler and \
                 Valve's vrad.exe) and in the Baked, Player view, Ray traced and Lit previews. false (default): the game \
                 lights.rad and <map>.rad only."),
             "rad_file": string("The .rad file of rad_file_enabled: texture lights (material r g b brightness, optional \
@@ -196,7 +196,7 @@ domain! { "compile and play";
             "smart": boolean("Smart pipeline (skip steps whose input did not change)."),
             "compile_hidden": boolean("Compile hidden objects too."),
             "save_before_compile": boolean("Save the map before compiling."),
-            "separate_window": boolean("The Compile and run window is a window of its own (it can leave Hammer Pro, \
+            "separate_window": boolean("The Compile and run window is a window of its own (it can leave Triphammer, \
                 go to another screen); false: inside the main window."),
             "load_pointfile_on_leak": boolean("Load the leak pointfile when a compile leaks."),
             "finish_sound": boolean("Play a short bell when a compile ends (bright on success, soft and low on failure or leak, none when cancelled)."),
@@ -276,7 +276,7 @@ domain! { "compile and play";
         "The steps and log of the last compile (running or finished): last lines, only warnings and errors, or \
         lines containing a text; counts, leak pointfile and result. Lines reporting a known problem (leak, \
         microbrush, too many planes, missing material... the Valve messages) carry its code, explanation, fix and \
-        the brush, side, entity or position they name; problems sums them up. While Hammer Pro's lighting runs, \
+        the brush, side, entity or position they name; problems sums them up. While Triphammer's lighting runs, \
         its step carries light: the stage (scene, direct lighting, bounce rays, bounced light, \
         leaf ambient, detail props, static props, writing), stage_percent, stage_index of stage_count, \
         overall_percent, elapsed_s and left_s (estimated seconds left, null while estimating); the log shows these \
@@ -308,7 +308,7 @@ domain! { "compile and play";
         "The past compiles of the map: date, preset, step times, total time, success, leak, portal counts.",
         { "limit": limit() }, [];
     get_compilers: Read, "Compiler",
-        "Hammer Pro's own compiler, the default one (geometry, portals, leak test and visibility with \
+        "Triphammer's own compiler, the default one (geometry, portals, leak test and visibility with \
         hammerpro --bspc, lighting with hammerpro --rad, packing built in): version, executable, the flags of \
         each step with what they do, and the content arguments the editor adds to both steps so they mount the \
         content it shows (content_args: -wsaddons, -serveraddons, -insert_search_path). Also the compiler chosen \
@@ -583,7 +583,7 @@ fn apply_flag_options(
             format!("{key}: the {step_name} step has no option \"{name}\" (get_compilers lists them)")
         })?;
         if let Some(by) = info.managed_by() {
-            return Err(format!("{key}: Hammer Pro writes {} itself: set {} instead", info.flag, by.option()));
+            return Err(format!("{key}: Triphammer writes {} itself: set {} instead", info.flag, by.option()));
         }
         let choice = match v {
             Value::Null => None,
@@ -1232,7 +1232,7 @@ fn get_compilers(state: &mut AppState, _a: &Args<'_>) -> R<ToolResult> {
     };
     let exe = std::env::current_exe().map(|p| p.display().to_string()).unwrap_or_default();
     Ok(ToolResult::json(json!({
-        "compiler": "Hammer Pro",
+        "compiler": "Triphammer",
         "version": env!("CARGO_PKG_VERSION"),
         "executable": exe,
         "choice": true,
@@ -1671,7 +1671,7 @@ mod tests {
         err(&mut s, "portal_file", json!({ "action": "load" }));
         err(&mut s, "launch_game", json!({ "confirm": false }));
         let c = ok(&mut s, "get_compilers", json!({}));
-        assert_eq!(c["compiler"], "Hammer Pro");
+        assert_eq!(c["compiler"], "Triphammer");
         assert_eq!(c["choice"], true);
         assert_eq!(c["active_compiler"], "builtin");
         assert!(c["steps"][0]["flags"].as_array().is_some_and(|f| f.iter().any(|f| f["flag"] == "-vis")));
@@ -1934,7 +1934,7 @@ mod tests {
         std::fs::create_dir_all(&build).unwrap();
         std::fs::write(
             build.join("gm_test.log"),
-            "Hammer Pro geometry\r\nBrush 12: WARNING, microbrush\r\n**** leaked ****\r\nDone\r\n",
+            "Triphammer geometry\r\nBrush 12: WARNING, microbrush\r\n**** leaked ****\r\nDone\r\n",
         )
         .unwrap();
         let r = ok(&mut s, "get_compile_log", json!({ "from_file": true }));
@@ -1956,7 +1956,7 @@ mod tests {
         assert_eq!(r["found"], false);
         std::fs::write(
             build.join("gm_test.log"),
-            "Hammer Pro map compiler (hp-bspc 0)\r\n---- Map statistics ----\r\n\
+            "Triphammer map compiler (hp-bspc 0)\r\n---- Map statistics ----\r\n\
              brushsides                   60000/65536      480000/524288  ( 91.6%)\r\n\
              ---- Geometry details ----\r\nBrushes: 40 total, 30 structural, 5 detail, 1 water, 2 tool, 2 in brush entities\r\n\
              Small structural brushes (top 1 of 25):\r\n#1  brush 77  16 x 16 x 16 units  at (8 8 8)\r\n",

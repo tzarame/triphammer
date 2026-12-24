@@ -11,7 +11,7 @@ pub(crate) const DOMAIN: Domain = Domain { category: "help", specs: SPECS, run }
 const SPECS: &[ToolSpec] = &[ToolSpec {
     name: "get_capabilities",
     title: "Help: what the tools can do",
-    description: "Every Hammer Pro MCP tool by category with an example call, and tips; or one category, or one \
+    description: "Every Triphammer MCP tool by category with an example call, and tips; or one category, or one \
         tool with its full description and argument schema. Start here.",
     kind: ToolKind::Read,
     schema: || {
@@ -297,7 +297,7 @@ fn capabilities(v: &Value) -> R<ToolResult> {
         })
         .collect();
     Ok(ToolResult::json(json!({
-        "server": format!("Hammer Pro {}", env!("CARGO_PKG_VERSION")),
+        "server": format!("Triphammer {}", env!("CARGO_PKG_VERSION")),
         "tools": catalog.len(),
         "categories": list,
         "tips": TIPS,

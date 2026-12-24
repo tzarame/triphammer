@@ -498,7 +498,7 @@ fn main() -> eframe::Result<()> {
     ));
     let margin = if native_frames { 0.0 } else { 2.0 * hp_app::chrome::MARGIN };
     let viewport = egui::ViewportBuilder::default()
-        .with_title("Hammer Pro")
+        .with_title("Triphammer")
         .with_inner_size([cli.width + margin, cli.height + margin])
         .with_min_inner_size([960.0 + margin, 600.0 + margin])
         .with_icon(icon::app_icon())
@@ -516,7 +516,7 @@ fn main() -> eframe::Result<()> {
     };
 
     let result = eframe::run_native(
-        "HammerPro",
+        "Triphammer",
         options,
         Box::new(move |cc| {
             WINDOW_STARTED.store(true, std::sync::atomic::Ordering::Release);
@@ -577,7 +577,7 @@ fn relaunch_with_backend(backend: hp_app::settings::GraphicsBackend, from: &str)
     match std::process::Command::new(exe).args(args).spawn() {
         Ok(_) => true,
         Err(e) => {
-            log::error!("graphics: cannot start Hammer Pro again with {}: {e}", backend.id());
+            log::error!("graphics: cannot start Triphammer again with {}: {e}", backend.id());
             false
         }
     }

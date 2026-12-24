@@ -134,7 +134,8 @@ impl MapAssetsPanel {
             }
         });
         ui.horizontal_wrapped(|ui| {
-            let width = (ui.available_width() - 28.0).max(80.0);
+            let clear_w = ui.spacing().interact_size.y + ui.spacing().item_spacing.x;
+            let width = (ui.available_width() - clear_w).max(80.0);
             filter_box(ui, &mut self.filter.text, t!("mapassets.search"), width);
         });
         if before != self.filter {

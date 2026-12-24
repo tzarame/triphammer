@@ -12,8 +12,8 @@ fn scratch(name: &str) -> (AppDirs, PathBuf) {
     }
     .join(name);
     let _ = std::fs::remove_dir_all(&base);
-    let local = base.join("Local").join("HammerPro");
-    let roaming = base.join("Roaming").join("HammerPro");
+    let local = base.join("Local").join("Triphammer");
+    let roaming = base.join("Roaming").join("Triphammer");
     let dirs = AppDirs {
         config: roaming.clone(),
         cache: local.clone(),
@@ -51,7 +51,7 @@ fn sizes_are_summed_per_row_and_sorted() {
     put(&d.cache.join("prefab_thumbs").join("c.png"), 100);
     put(&d.cache.join("builds").join("m").join("m.bsp"), 5000);
     put(&d.autosave.join("x.vmf"), 300);
-    put(&d.logs.join("hammerpro.log"), 200);
+    put(&d.logs.join("triphammer.log"), 200);
     put(&d.config.join("settings.toml"), 50);
     put(&d.cache.join("stray.bin"), 7);
     put(&d.cache.join("mcp").join("instances").join("1.json"), 9999);
@@ -117,11 +117,11 @@ fn guard_only_accepts_items_inside_the_roots() {
 #[test]
 fn temp_items_need_the_hammer_pro_prefix_directly_in_temp() {
     let (d, _base) = scratch("temp_guard");
-    put(&d.temp.join("hammerpro_lab").join("a.bin"), 10);
+    put(&d.temp.join("triphammer_lab").join("a.bin"), 10);
     put(&d.temp.join("other_tool").join("a.bin"), 10);
-    assert!(d.guard(Root::Temp, &d.temp.join("hammerpro_lab")).is_ok());
+    assert!(d.guard(Root::Temp, &d.temp.join("triphammer_lab")).is_ok());
     assert!(d.guard(Root::Temp, &d.temp.join("other_tool")).is_err());
-    assert!(d.guard(Root::Temp, &d.temp.join("hammerpro_lab").join("a.bin")).is_err(), "only top level items");
+    assert!(d.guard(Root::Temp, &d.temp.join("triphammer_lab").join("a.bin")).is_err(), "only top level items");
     let r = scan(&d);
     assert_eq!(r.entry("temp").unwrap().bytes, 10, "foreign temp items are not listed");
 }
@@ -174,24 +174,24 @@ fn deleting_many_rows_reports_each_and_refuses_unknown_ids() {
 #[test]
 fn items_in_use_are_skipped_and_reported() {
     let (d, _base) = scratch("in_use");
-    put(&d.logs.join("hammerpro.log"), 100);
-    put(&d.logs.join("hammerpro.old.log"), 60);
+    put(&d.logs.join("triphammer.log"), 100);
+    put(&d.logs.join("triphammer.old.log"), 60);
     put(&d.crash.join("running-123.txt"), 5);
     put(&d.crash.join("crash-1.txt"), 20);
     let out = delete_rows(&d, &ids(&["logs", "crash"]), &Progress::default()).unwrap();
-    assert!(d.logs.join("hammerpro.log").is_file());
-    assert!(!d.logs.join("hammerpro.old.log").exists());
+    assert!(d.logs.join("triphammer.log").is_file());
+    assert!(!d.logs.join("triphammer.old.log").exists());
     assert!(d.crash.join("running-123.txt").is_file());
     assert!(!d.crash.join("crash-1.txt").exists());
     assert_eq!(out[0].skipped, 1);
     assert!(out[0].errors[0].error.contains("in use"));
     assert_eq!(out[0].freed, 60);
-    let temp_name = format!("hammerpro-light-{}-1.bsp", std::process::id());
+    let temp_name = format!("triphammer-light-{}-1.bsp", std::process::id());
     put(&d.temp.join(&temp_name), 10);
-    put(&d.temp.join("hammerpro-light-1-1.bsp"), 10);
+    put(&d.temp.join("triphammer-light-1-1.bsp"), 10);
     let out = delete_rows(&d, &ids(&["temp"]), &Progress::default()).unwrap();
     assert!(d.temp.join(&temp_name).is_file(), "files of this session stay");
-    assert!(!d.temp.join("hammerpro-light-1-1.bsp").exists());
+    assert!(!d.temp.join("triphammer-light-1-1.bsp").exists());
     assert_eq!(out[0].deleted, 1);
 }
 
@@ -270,7 +270,7 @@ fn current_dirs_are_the_hammer_pro_folders() {
     let d = AppDirs::current();
     for root in [Root::Config, Root::Cache, Root::Autosave, Root::Logs, Root::Crash] {
         let p = d.root(root);
-        assert!(p.as_os_str().is_empty() || p.components().any(|c| c.as_os_str() == "HammerPro"), "{p:?}");
+        assert!(p.as_os_str().is_empty() || p.components().any(|c| c.as_os_str() == "Triphammer"), "{p:?}");
     }
 }
 
@@ -301,9 +301,9 @@ fn index_file_and_update_downloads_have_their_own_rows() {
     put(&d.cache.join("content_index.bin"), 700);
     put(&d.cache.join("content_index.bin.tmp"), 30);
     put(&d.cache.join("stray.bin"), 5);
-    put(&d.temp.join("HammerPro-update-1-v1.0.3").join("HammerPro.zip"), 900);
-    put(&d.temp.join("hammerpro-update.log"), 11);
-    put(&d.temp.join("hammerpro_lab").join("a.bin"), 3);
+    put(&d.temp.join("Triphammer-update-1-v1.0.3").join("HammerPro.zip"), 900);
+    put(&d.temp.join("triphammer-update.log"), 11);
+    put(&d.temp.join("triphammer_lab").join("a.bin"), 3);
     let r = scan(&d);
     assert_eq!(r.entry("content_index").unwrap().bytes, 730);
     assert_eq!(r.entry("other_cache").unwrap().bytes, 5);
@@ -312,7 +312,7 @@ fn index_file_and_update_downloads_have_their_own_rows() {
     let out = delete_rows(&d, &ids(&["content_index", "updates"]), &Progress::default()).unwrap();
     assert_eq!(out.iter().map(|o| o.freed).sum::<u64>(), 730 + 911);
     assert!(d.cache.join("stray.bin").is_file());
-    assert!(d.temp.join("hammerpro_lab").is_dir());
+    assert!(d.temp.join("triphammer_lab").is_dir());
 }
 
 #[cfg(windows)]

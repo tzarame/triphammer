@@ -149,7 +149,7 @@ fn main() -> eframe::Result {
         ..Default::default()
     };
     eframe::run_native(
-        "Hammer Pro tool preview",
+        "Triphammer tool preview",
         options,
         Box::new(move |_cc| {
             Ok(Box::new(Preview { state, vertex, disp, frames: 0, out, saved: Arc::new(Mutex::new(false)) }))

@@ -58,7 +58,7 @@ domain! { "documents";
         }, [];
     get_map_properties: Read, "Map properties",
         "The worldspawn keyvalues (skyname, detail material, light settings...), the map file, its format version \
-        and the editor version that saved it, and compiler_keys: the worldspawn keys Hammer Pro's lighting compiler \
+        and the editor version that saved it, and compiler_keys: the worldspawn keys Triphammer's lighting compiler \
         reads (_lightsrad: the map's texture light file) with their value, default and meaning.",
         {}, [];
     set_map_properties: Edit, "Set map properties",

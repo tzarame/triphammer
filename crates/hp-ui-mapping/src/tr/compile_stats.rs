@@ -10,8 +10,8 @@ pub const TR: TrTable = &[
     ),
     (
         "compilestats.none",
-        "No statistics in this log: they come with the compiles of the Hammer Pro compiler.",
-        "Aucune statistique dans ce journal : elles viennent avec les compilations du compilateur de Hammer Pro.",
+        "No statistics in this log: they come with the compiles of the Triphammer compiler.",
+        "Aucune statistique dans ce journal : elles viennent avec les compilations du compilateur de Triphammer.",
     ),
     (
         "compilestats.running",

@@ -544,7 +544,7 @@ fn content_cache(app: &HammerProApp) -> PathBuf {
     if app.persist_settings {
         hp_app::settings::Settings::cache_dir()
     } else {
-        std::env::temp_dir().join("hammerpro_lab")
+        std::env::temp_dir().join("triphammer_lab")
     }
 }
 

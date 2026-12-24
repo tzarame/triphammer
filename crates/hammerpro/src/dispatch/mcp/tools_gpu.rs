@@ -7,10 +7,10 @@ use super::tools::{AppFn, Args, Outcome, R};
 
 domain! { "graphics memory";
     get_gpu_memory: Read, "Graphics memory",
-        "How much graphics memory (VRAM) Hammer Pro uses and its budget: usage (from the driver when it reports \
+        "How much graphics memory (VRAM) Triphammer uses and its budget: usage (from the driver when it reports \
         it, else an estimate), budget (render.vram_budget_mb, 0 means automatic: 90% of what the system gives \
         the process), pressure (normal, high above 85%, critical when over the budget or after an out of memory \
-        error: Hammer Pro frees memory quietly at these levels), card_mb and card_pressure (what the graphics card \
+        error: Triphammer frees memory quietly at these levels), card_mb and card_pressure (what the graphics card \
         really gives the program and the level against it: the warnings only come from card_pressure, high above 95% \
         of the card, critical over it or after an out of memory error), the estimated split (geometry, textures, models, lightmaps, compiled world, other, maps parked \
         in background tabs), the texture size limit applied under pressure, what was freed so far, and \
@@ -19,7 +19,7 @@ domain! { "graphics memory";
         comfort_budget_mb (an eighth of the texture budget, between 192 and 512 MB: above it textures are held at \
         the screen resolution they are seen at, reduction level 2, which looks the same) and the reduction level \
         used (1 when the comfort budget is not reached). allocations itemizes every graphics memory allocation \
-        Hammer Pro made (Vulkan and DirectX 12): allocated_mb, reserved_mb (memory blocks taken from the driver), \
+        Triphammer made (Vulkan and DirectX 12): allocated_mb, reserved_mb (memory blocks taken from the driver), \
         unused_in_blocks_mb, emptiest_blocks, by_category_mb (textures, models, geometry, render_targets, shadows, \
         lightmaps, cubemaps_reflections, particles_sprites, animation, interface, staging, lighting, other) and \
         largest (the 40 biggest groups by label with their count, size and category). textures_by_format splits \
@@ -69,7 +69,7 @@ domain! { "graphics memory";
         again at half their size limit (they come back to full size when memory is free for a while).",
         { "lower_textures": boolean("Also lower the texture size limit one step.") }, [];
     simulate_gpu_device_loss: Editor, "Simulate a graphics device loss",
-        "Test tool: destroy the graphics device the way a driver reset or an out of memory error loses it, to         check the recovery. Modified maps are autosaved, a new device is created, and the map, textures,         thumbnails and lighting preview load again without closing Hammer Pro (get_gpu_memory device shows the         losses and recoveries). After more than 3 losses in two minutes Hammer Pro saves and offers a restart instead.",
+        "Test tool: destroy the graphics device the way a driver reset or an out of memory error loses it, to         check the recovery. Modified maps are autosaved, a new device is created, and the map, textures,         thumbnails and lighting preview load again without closing Triphammer (get_gpu_memory device shows the         losses and recoveries). After more than 3 losses in two minutes Triphammer saves and offers a restart instead.",
         {}, [];
 }
 
