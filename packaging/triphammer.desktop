@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Triphammer
+GenericName=Map Editor
+Comment=Level editor for Source engine maps
+Exec=triphammer %f
+Icon=triphammer
+Terminal=false
+Categories=Development;Graphics;3DGraphics;
+Keywords=hammer;source;vmf;map;level;
