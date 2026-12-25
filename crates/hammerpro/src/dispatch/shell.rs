@@ -404,7 +404,7 @@ pub fn docs_url(lang: hp_app::i18n::Lang) -> String {
     format!("{}/blob/HEAD/{file}", hp_ui_shell::help::REPOSITORY_URL)
 }
 
-pub const ISSUES_URL: &str = "https://github.com/oracleidt/hammerpro/issues";
+pub const ISSUES_URL: &str = "https://github.com/tzarame/triphammer/issues";
 
 pub(crate) const PASTE_REACH: f64 = 4096.0;
 pub(crate) const PASTE_FALLBACK: f64 = 128.0;

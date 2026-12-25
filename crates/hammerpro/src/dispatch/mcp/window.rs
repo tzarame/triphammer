@@ -28,7 +28,7 @@ pub(crate) struct McpWindow {
     job: Option<(Task, Job<Results>)>,
 }
 
-fn this_exe() -> PathBuf {
+pub(crate) fn this_exe() -> PathBuf {
     std::env::current_exe()
         .ok()
         .and_then(|p| std::fs::canonicalize(&p).ok().or(Some(p)))

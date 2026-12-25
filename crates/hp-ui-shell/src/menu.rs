@@ -228,7 +228,7 @@ fn hammer_order(group: MenuGroup) -> &'static [Action] {
             &[A::ShaderEditor, A::VtfEditor, A::OpenSoundEditor, A::OpenColorCorrectionEditor, A::ParticleEditor]
         }
         MenuGroup::ToolsBlender => &[A::SendToBlender, A::PullFromBlender, A::StopBlenderLink, A::InstallBlenderAddon],
-        MenuGroup::ToolsMcp => &[A::ToggleMcpServer, A::McpPanel, A::McpInstall],
+        MenuGroup::ToolsMcp => &[A::Assistant, A::ToggleMcpServer, A::McpPanel, A::McpInstall],
         MenuGroup::ToolsLiveLink => &[
             A::LiveLinkStart,
             A::LiveLinkStop,
@@ -601,6 +601,10 @@ fn mcp_menu(ui: &mut Ui, state: &mut AppState) {
         };
         ui.label(RichText::new(status).small().color(ui.visuals().weak_text_color()));
         ui.separator();
+        if ui.button(format!("💬  {}", hp_app::Action::Assistant.label())).clicked() {
+            state.request(hp_app::Action::Assistant);
+            ui.close();
+        }
         if ui.button(format!("⚙  {}", t!("shell.mcp.more"))).clicked() {
             state.request(hp_app::Action::McpPanel);
             ui.close();

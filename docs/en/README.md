@@ -74,6 +74,7 @@ New to Hammer Pro? Read [Installation](getting-started/installation.md), [Game s
 | Page | What you will find |
 | --- | --- |
 | [Texture browser](features/texture-browser.md) | Search syntax, filters, favorites, drag and drop. |
+| [AI in the editor](features/ai.md) | A chat that edits the map, textures from a description; subscription, key or local model. |
 | [Texture tool](features/texture-tool.md) | Face Edit: apply, scale, shift, rotate, justify, align, lightmap scale. |
 | [Find and replace textures](features/find-replace-textures.md) | Replacing materials in the selection or the whole map. |
 | [Custom texture folders](features/custom-texture-folders.md) | Your own folders, plain images as materials, image import. |

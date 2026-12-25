@@ -6,6 +6,7 @@ action_list! { mcp_actions {
     ToggleMcpServer => "toggle_mcp_server", Tools, ToolsMcp, None, Ready;
     McpInstall => "mcp_install", Tools, ToolsMcp, None, Ready;
     McpPanel => "mcp_panel", Tools, ToolsMcp, None, Ready;
+    Assistant => "assistant", Tools, ToolsMcp, None, Ready;
 }}
 
 pub(super) const REPEATS: &[Action] = &[];
@@ -29,6 +30,7 @@ pub(super) fn icon(action: Action) -> Option<&'static str> {
         Action::ToggleMcpServer => Some("🔌"),
         Action::McpInstall => Some("⬇"),
         Action::McpPanel => Some("⚙"),
+        Action::Assistant => Some("💬"),
         _ => None,
     }
 }
@@ -38,6 +40,7 @@ pub(super) const TR: TrTable = &[
     ("action.toggle_mcp_server", "MCP server", "Serveur MCP"),
     ("action.mcp_install", "Install MCP in Claude, Codex and Gemini", "Installer MCP dans Claude, Codex et Gemini"),
     ("action.mcp_panel", "MCP...", "MCP..."),
+    ("action.assistant", "Assistant...", "Assistant..."),
     ("shell.undo.mcp_create_entity", "MCP: create entity", "MCP : création d'entité"),
     ("shell.undo.mcp_set_entity_keyvalues", "MCP: edit keyvalues", "MCP : modification des keyvalues"),
     ("shell.undo.mcp_delete_objects", "MCP: delete objects", "MCP : suppression d'objets"),

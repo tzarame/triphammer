@@ -4,6 +4,7 @@ use hp_editor::{EditError, EditResult, ObjRef};
 
 use crate::app::HammerProApp;
 
+mod assistant;
 mod blender;
 mod brush;
 pub(crate) mod combine;
@@ -102,6 +103,7 @@ const PACKAGES: &[&dyn Package] = &[
     &soundscape::Soundscape,
     &blender::Bridge,
     &mcp::Mcp,
+    &assistant::Assistant,
     &livelink::LiveLink,
     &spline::Spline,
 ];
@@ -132,6 +134,7 @@ pub(crate) struct Packages {
     pub soundscape: soundscape::State,
     pub blender: blender::State,
     pub mcp: mcp::State,
+    pub assistant: assistant::State,
     pub livelink: livelink::State,
 }
 

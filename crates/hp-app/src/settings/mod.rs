@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::i18n::Lang;
 
+mod assistant;
 mod blender;
 mod brush;
 mod compile;
@@ -37,6 +38,7 @@ mod visibility;
 mod vtf;
 mod workflow;
 
+pub use assistant::{AssistantProgram, AssistantSettings};
 pub use blender::{BlenderFormat, BlenderScale, BlenderSettings};
 pub use brush::{
     BlockDrawSettings, BrushSettings, DetailSplitSetting, ExtrudeAxisSetting, ExtrudeDirectionSetting,
@@ -170,6 +172,8 @@ pub struct Settings {
     #[serde(skip_serializing_if = "is_default")]
     pub generate: GenerateSettings,
     #[serde(skip_serializing_if = "is_default")]
+    pub assistant: AssistantSettings,
+    #[serde(skip_serializing_if = "is_default")]
     pub grid: GridSettings,
     #[serde(skip_serializing_if = "is_default")]
     pub discord: DiscordSettings,
@@ -224,6 +228,7 @@ impl Default for Settings {
             lab: LabSettings::default(),
             mcp: McpSettings::default(),
             generate: GenerateSettings::default(),
+            assistant: AssistantSettings::default(),
             grid: GridSettings::default(),
             discord: DiscordSettings::default(),
             scan: ScanSettings::default(),

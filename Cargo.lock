@@ -2963,6 +2963,7 @@ name = "hp-ui-textures"
 version = "2.5.2"
 dependencies = [
  "ahash",
+ "base64 0.22.1",
  "eframe",
  "egui",
  "glam 0.34.1",
