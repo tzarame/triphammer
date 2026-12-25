@@ -1,12 +1,12 @@
 use crate::error::{FileKind, MdlError};
-use crate::reader::{Reader, Result};
+use crate::reader::{Reader, Result, RowBudget};
 
 const VERSION: i32 = 7;
 const HEADER_SIZE: usize = 36;
 const BODYPART_SIZE: usize = 8;
-const MODEL_SIZE: usize = 8;
-const LOD_SIZE: usize = 12;
-const MESH_SIZE: usize = 9;
+pub(crate) const MODEL_SIZE: usize = 8;
+pub(crate) const LOD_SIZE: usize = 12;
+pub(crate) const MESH_SIZE: usize = 9;
 pub(crate) const VERTEX_SIZE: usize = 9;
 const REPLACEMENT_LIST_SIZE: usize = 8;
 const REPLACEMENT_SIZE: usize = 6;
@@ -183,17 +183,24 @@ impl<'a> Vtx<'a> {
     }
 
     fn walk_strip_groups(&self, layout: Layout, mut f: impl FnMut(&Self, &StripGroup) -> bool) -> Result<bool> {
+        let r = &self.r;
+        let mut budget = RowBudget::new(r, 16);
         for bp in 0..self.num_body_parts {
             let (models_start, num_models) = self.body_part(bp)?;
+            budget.spend(r, num_models, MODEL_SIZE, "model table (aliased)")?;
             for m in 0..num_models {
                 let (lods_start, num_lods) = self.model_lods(Self::model_at(models_start, m))?;
+                budget.spend(r, num_lods, LOD_SIZE, "LOD table (aliased)")?;
                 for l in 0..num_lods {
                     let (meshes_start, num_meshes) = self.lod_meshes(Self::lod_at(lods_start, l))?;
+                    budget.spend(r, num_meshes, MESH_SIZE, "mesh table (aliased)")?;
                     for e in 0..num_meshes {
                         let (groups_start, num_groups) =
                             self.mesh_strip_groups(Self::mesh_at(meshes_start, e), layout)?;
+                        budget.spend(r, num_groups, layout.strip_group_size, "strip group table (aliased)")?;
                         for g in 0..num_groups {
                             let group = self.strip_group(groups_start, g, layout)?;
+                            budget.spend(r, group.num_strips, layout.strip_size, "strip table (aliased)")?;
                             if !f(self, &group) {
                                 return Ok(false);
                             }
@@ -255,5 +262,26 @@ mod tests {
         assert_eq!(vtx.num_body_parts, 0);
         assert!(vtx.body_part(0).is_err());
         assert!(vtx.material_replacements(0).expect("none").is_empty());
+    }
+
+    #[test]
+    fn shared_rows_end_the_walk() {
+        const N: i32 = 1000;
+        let (parts, models, lods, meshes) = (100usize, 10_000usize, 20_000usize, 40_000usize);
+        let mut d = vec![0u8; 60_000];
+        let mut put = |at: usize, v: i32| d[at..at + 4].copy_from_slice(&v.to_le_bytes());
+        put(0, VERSION);
+        put(28, N);
+        put(32, parts as i32);
+        for i in 0..N as usize {
+            for (at, target) in
+                [(parts + i * BODYPART_SIZE, models), (models + i * MODEL_SIZE, lods), (lods + i * LOD_SIZE, meshes)]
+            {
+                put(at, N);
+                put(at + 4, target as i32 - at as i32);
+            }
+        }
+        let vtx = Vtx::parse(&d).expect("header");
+        assert!(vtx.walk_strip_groups(Layout::STANDARD, |_, _| true).is_err(), "10^12 meshes in 60 KB");
     }
 }

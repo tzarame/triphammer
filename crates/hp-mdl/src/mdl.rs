@@ -1,5 +1,5 @@
 use crate::error::{FileKind, MdlError};
-use crate::reader::{Reader, Result};
+use crate::reader::{Reader, Result, RowBudget};
 
 pub const FLAG_STATIC_PROP: u32 = 1 << 4;
 pub const FLAG_HAS_SHADOW_LOD: u32 = 1 << 6;
@@ -390,12 +390,14 @@ const HITBOX_SIZE: usize = 68;
 fn parse_hitbox_sets(r: &Reader<'_>) -> Result<Vec<HitboxSet>> {
     let (first, sets) =
         r.rel_table(0, r.i32(H_NUM_HITBOX_SETS + 4)?, r.i32(H_NUM_HITBOX_SETS)?, HITBOX_SET_SIZE, "hitbox set table")?;
+    let mut budget = RowBudget::new(r, 4);
     let mut out = Vec::with_capacity(sets);
     for index in 0..sets {
         let set = first + index * HITBOX_SET_SIZE;
         let name_rel = r.i32(set)?;
         let name = if name_rel == 0 { String::new() } else { rel_str(r, set, name_rel, "hitbox set name")? };
         let (start, n) = r.rel_table(set, r.i32(set + 8)?, r.i32(set + 4)?, HITBOX_SIZE, "hitbox table")?;
+        budget.spend(r, n, HITBOX_SIZE, "hitbox table (aliased)")?;
         let mut hitboxes = Vec::with_capacity(n);
         for i in 0..n {
             let b = start + i * HITBOX_SIZE;
@@ -485,21 +487,24 @@ pub(crate) fn parse_skins(r: &Reader<'_>) -> Result<Vec<Vec<u16>>> {
 fn parse_body_parts(r: &Reader<'_>) -> Result<Vec<RawBodyPart>> {
     let (start, n) =
         r.rel_table(0, r.i32(H_NUM_BODYPARTS + 4)?, r.i32(H_NUM_BODYPARTS)?, BODYPART_SIZE, "body part table")?;
+    let mut budget = RowBudget::new(r, 16);
     let mut parts = Vec::with_capacity(n);
     for i in 0..n {
         let bp = start + i * BODYPART_SIZE;
         let (models_start, num_models) = r.rel_table(bp, r.i32(bp + 12)?, r.i32(bp + 4)?, MODEL_SIZE, "model table")?;
+        budget.spend(r, num_models, MODEL_SIZE, "model table (aliased)")?;
         let mut models = Vec::with_capacity(num_models);
         for m in 0..num_models {
-            models.push(parse_model(r, models_start + m * MODEL_SIZE)?);
+            models.push(parse_model(r, models_start + m * MODEL_SIZE, &mut budget)?);
         }
         parts.push(RawBodyPart { name: rel_str(r, bp, r.i32(bp)?, "body part name")?, base: r.i32(bp + 8)?, models });
     }
     Ok(parts)
 }
 
-fn parse_model(r: &Reader<'_>, m: usize) -> Result<RawModel> {
+fn parse_model(r: &Reader<'_>, m: usize, budget: &mut RowBudget) -> Result<RawModel> {
     let (mesh_start, num_meshes) = r.rel_table(m, r.i32(m + 76)?, r.i32(m + 72)?, MESH_SIZE, "mesh table")?;
+    budget.spend(r, num_meshes, MESH_SIZE, "mesh table (aliased)")?;
     let mut meshes = Vec::with_capacity(num_meshes);
     for i in 0..num_meshes {
         let me = mesh_start + i * MESH_SIZE;
@@ -643,5 +648,34 @@ pub(crate) mod tests {
 
         b.i32(H_NUM_TEXTURES, 1000);
         assert!(matches!(parse(&b.0), Err(MdlError::OutOfBounds { .. })));
+    }
+
+    #[test]
+    fn tables_that_share_their_rows_do_not_multiply_the_memory() {
+        const N: usize = 1000;
+        let (parts, models, meshes) = (1_000, 100_000, 300_000);
+        let mut b = minimal_header();
+        b.at(meshes + N * MESH_SIZE, &[0]);
+        b.i32(H_NUM_BODYPARTS, N as i32);
+        b.i32(H_NUM_BODYPARTS + 4, parts as i32);
+        for i in 0..N {
+            let (bp, m) = (parts + i * BODYPART_SIZE, models + i * MODEL_SIZE);
+            b.i32(bp + 4, N as i32);
+            b.i32(bp + 12, (models - bp) as i32);
+            b.i32(m + 72, N as i32);
+            b.i32(m + 76, (meshes - m) as i32);
+        }
+        assert!(matches!(parse(&b.0), Err(MdlError::InvalidValue { .. })), "a billion meshes in 400 KB");
+
+        let mut b = minimal_header();
+        b.at(models + N * HITBOX_SIZE, &[0]);
+        b.i32(H_NUM_HITBOX_SETS, N as i32);
+        b.i32(H_NUM_HITBOX_SETS + 4, parts as i32);
+        for i in 0..N {
+            let set = parts + i * HITBOX_SET_SIZE;
+            b.i32(set + 4, N as i32);
+            b.i32(set + 8, (models - set) as i32);
+        }
+        assert!(parse(&b.0).expect("the rest of the model").hitbox_sets.is_empty());
     }
 }

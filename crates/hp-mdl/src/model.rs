@@ -4,7 +4,7 @@ use crate::mdl::{
 };
 use crate::paths::compose_material;
 use crate::pose::{Mat34, Pose, posing, skin_vertex};
-use crate::reader::Result;
+use crate::reader::{Result, RowBudget};
 use crate::vtx::{self, Layout, StripGroup, Vtx};
 use crate::vvd::{BoneWeight, VertexMap, Vvd};
 
@@ -228,21 +228,27 @@ impl Builder<'_, '_> {
 
     fn color_bases(&self, vtx_layout: Layout) -> Result<Vec<Vec<Vec<Vec<usize>>>>> {
         let vtx = self.vtx;
+        let r = vtx.reader();
+        let mut budget = RowBudget::new(r, 16);
         let mut at = 0usize;
         let mut out = Vec::with_capacity(vtx.num_body_parts);
         for bp in 0..vtx.num_body_parts {
             let (models_start, num_models) = vtx.body_part(bp)?;
+            budget.spend(r, num_models, vtx::MODEL_SIZE, "model table (aliased)")?;
             let mut models = Vec::with_capacity(num_models);
             for m in 0..num_models {
                 let (lods_start, num_lods) = vtx.model_lods(Vtx::model_at(models_start, m))?;
+                budget.spend(r, num_lods, vtx::LOD_SIZE, "LOD table (aliased)")?;
                 let mut lods = Vec::with_capacity(num_lods);
                 for l in 0..num_lods {
                     let (meshes_start, num_meshes) = vtx.lod_meshes(Vtx::lod_at(lods_start, l))?;
+                    budget.spend(r, num_meshes, vtx::MESH_SIZE, "mesh table (aliased)")?;
                     let mut meshes = Vec::with_capacity(num_meshes);
                     for k in 0..num_meshes {
                         meshes.push(at);
                         let (groups_start, num_groups) =
                             vtx.mesh_strip_groups(Vtx::mesh_at(meshes_start, k), vtx_layout)?;
+                        budget.spend(r, num_groups, vtx_layout.strip_group_size, "strip group table (aliased)")?;
                         for g in 0..num_groups {
                             at = at.saturating_add(vtx.strip_group(groups_start, g, vtx_layout)?.num_verts);
                         }

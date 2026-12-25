@@ -132,6 +132,24 @@ impl<'a> Reader<'a> {
     }
 }
 
+/// Nested tables of a broken file can point at the same bytes again and again: a small file would then ask for
+/// gigabytes. Real files store each row once, so all rows together stay near the file size.
+pub(crate) struct RowBudget(usize);
+
+impl RowBudget {
+    pub(crate) fn new(r: &Reader<'_>, times_file_size: usize) -> Self {
+        Self(r.data.len().saturating_mul(times_file_size))
+    }
+
+    pub(crate) fn spend(&mut self, r: &Reader<'_>, rows: usize, stride: usize, what: &'static str) -> Result<()> {
+        self.0 = self
+            .0
+            .checked_sub(rows.saturating_mul(stride))
+            .ok_or_else(|| r.invalid(what, i64::try_from(rows).unwrap_or(i64::MAX)))?;
+        Ok(())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
