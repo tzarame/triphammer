@@ -53,16 +53,22 @@ pub fn icon_toggle(ui: &mut Ui, icon: &str, selected: bool, tooltip: &str) -> Re
 }
 
 pub fn accent_button(ui: &mut Ui, text: &str) -> Response {
+    accent_button_sized(ui, text, egui::vec2(0.0, 24.0))
+}
+
+/// A `size.x` of 0 fits the text; any other width is kept, with the text cut to it.
+pub fn accent_button_sized(ui: &mut Ui, text: &str, size: egui::Vec2) -> Response {
     use egui::emath::GuiRounding as _;
+    let pad = ui.spacing().button_padding;
     let ppp = ui.ctx().pixels_per_point();
     let galley = egui::WidgetText::from(RichText::new(text).strong().color(crate::theme::on_accent())).into_galley(
         ui,
-        Some(egui::TextWrapMode::Extend),
-        f32::INFINITY,
+        Some(egui::TextWrapMode::Truncate),
+        if size.x > 0.0 { (size.x - 2.0 * pad.x).max(1.0) } else { f32::INFINITY },
         egui::TextStyle::Button,
     );
-    let pad = ui.spacing().button_padding;
-    let size = egui::vec2(galley.size().x + 2.0 * pad.x + 6.0, (galley.size().y + 2.0 * pad.y).max(24.0));
+    let width = if size.x > 0.0 { size.x } else { galley.size().x + 2.0 * pad.x + 6.0 };
+    let size = egui::vec2(width, (galley.size().y + 2.0 * pad.y).max(size.y));
     let (rect, r) = ui.allocate_exact_size(size, egui::Sense::click());
     r.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), text));
     if ui.is_rect_visible(rect) {

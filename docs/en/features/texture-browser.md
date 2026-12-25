@@ -22,9 +22,9 @@ The top of the tab shows the current material: a large thumbnail, its name, a st
 | Thumbnail | Drag it onto a face to apply the material. Double click: apply it to the selection. |
 | Star (**Add to favorites** / **Remove from favorites**) | Adds or removes the material from the favorites. |
 | **Apply to selection** | Applies the material to the selected faces, or to every face of the selected objects. Disabled when nothing is selected. |
-| **Replace...** | Opens [Find and replace textures](find-replace-textures.md) with this material in the **Find** field. |
-| **Edit material** | Opens the [material editor](material-editor.md) on this material, or on the multiple selection when you made one (`Ctrl+click`). |
-| **Mark** | Selects every face that uses this material and switches to the texture tool. |
+| **…** > **Replace...** | Opens [Find and replace textures](find-replace-textures.md) with this material in the **Find** field. |
+| **Edit** | Opens the [material editor](material-editor.md) on this material, or on the multiple selection when you made one (`Ctrl+click`). |
+| **…** > **Select its faces** | Selects every face that uses this material and switches to the texture tool. |
 
 The current material changes when you click a thumbnail, pick a face material with `Alt+click` in the texture tool, or apply a material by drag and drop. Each material you use goes first in the **Recent** list (64 materials at most).
 
@@ -50,16 +50,16 @@ Type in **Search materials...**: the list is filtered on every key stroke, even 
 
 A word pasted as a file path is reduced to the material name: `c:/game/materials/brick/brickwall001a.vmt` searches `brick/brickwall001a`. The `kw:`, `is:` and `shader:` words need the keywords and properties of every material: they are read in the background the first time such a word is used (**Indexing keywords...**, **Reading material properties...** next to the count), then the search is instant.
 
-The `X` button at the end of the search box clears it.
+The `X` button, shown while the search box has text, clears it.
 
 ## Filters
 
-Below the search box, one row holds the categories and the source; everything else is in the **Filters and display** section, closed by default. Its title turns into **Filters and display (n active)** when property chips, a shader, **Hide VertexLitGeneric** or **Hide tool textures** filter the list, so a hidden filter is never forgotten. Every chip and option has a tooltip.
+The funnel button at the end of the search box opens **Filters and display**. Below the search box come the categories, then the source, the folder button of the custom folders and the number of materials. The funnel gets a dot, and its tooltip says how many filters are active, when property chips, a shader, **Hide VertexLitGeneric** or **Hide tool textures** filter the list, so a hidden filter is never forgotten. Every chip and option has a tooltip.
 
 | Filter | What it does | Default |
 |---|---|---|
-| Category chips **All**, **Used in map**, **Favorites**, **Recent**, **Tools** | **Used in map**: the materials of the open map (including missing ones). **Favorites**: your starred materials (hover the chip for their number). **Recent**: the last used, most recent first. **Tools**: tool textures only. | **All** |
-| **Source** dropdown, next to the categories: **Every source**, **Game**, **Addons**, **Workshop** and one entry per custom folder | Shows only the materials of that source. An entry appears only when the content has that kind of source. Hover a folder entry for its path and material count. | **Every source** |
+| Category chips **All**, **In map**, **Favorites**, **Recent**, **Tools** | **In map**: the materials of the open map (including missing ones). **Favorites**: your starred materials (hover the chip for their number). **Recent**: the last used, most recent first. **Tools**: tool textures only. | **All** |
+| **Source** dropdown, below the categories: **Every source**, **Game**, **Addons**, **Workshop** and one entry per custom folder | Shows only the materials of that source. An entry appears only when the content has that kind of source. Hover a folder entry for its path and material count. | **Every source** |
 | In **Filters and display**: property chips **Translucent**, **Alpha**, **Self-illum**, **Reflective**, **Blend**, **Missing** | Each chip adds or removes the matching `is:` word in the search box. | none |
 | In **Filters and display**: **Shader:** dropdown | **All**, or one shader with its material count (most used first). Writes `shader:name` in the search. | **All** |
 | In **Filters and display**: **Hide VertexLitGeneric** | Hides the model materials (VertexLitGeneric shader): they do not go on brushes. Tool textures stay. Saved in `hidden_shaders` of `[browser]`. | off |
@@ -67,7 +67,7 @@ Below the search box, one row holds the categories and the source; everything el
 | In **Filters and display**: thumbnail size slider | Thumbnail size, 48 to 256 points by steps of 8. Saved as `thumbnail_size` in `[ui]`. | 96 |
 | In **Filters and display**: **Show alpha** | Draws the materials whose alpha is see-through in game over a checkerboard. Saved as `show_alpha`. | off |
 
-The line below the filters shows **N of M materials**, and **N selected** with an `X` to clear the multiple selection.
+Next to the source you see **N of M materials**, or **N selected** with an `X` to clear the multiple selection.
 
 ### Hidden folders
 
@@ -81,7 +81,7 @@ Some material folders are hidden from the browser (tool textures and the materia
 | Action | Result |
 |---|---|
 | Click | Makes the material current. |
-| `Ctrl+click` | Adds or removes the material from the multiple selection (used by **Edit material**). |
+| `Ctrl+click` | Adds or removes the material from the multiple selection (used by **Edit**). |
 | `Shift+click` | Selects the range from the last clicked material. |
 | Double click | Applies the material to the selection (or gives it to the entity key waiting for a material). |
 | Drag onto a face of the 3D view | Applies it to that face (the face is outlined while you hover it). |
@@ -110,14 +110,14 @@ Thumbnails with a red name are missing materials (purple and black checkerboard)
 
 ## Custom folders
 
-The collapsible **Custom folders (n)** section lists your custom texture folders with their switch, material count, prefix and warnings, and has the **Add folder...**, **Rescan** and **Import images...** buttons. See [Custom texture folders](custom-texture-folders.md). It is closed by default, and opens again only when you click it.
+The folder button next to the source opens **Custom folders (n)**. It lists your custom texture folders with their switch, material count, prefix and warnings, and has the **Add folder...**, **Rescan** and **Import images...** buttons. See [Custom texture folders](custom-texture-folders.md). It is closed by default, and opens again only when you click it.
 
 ## Tips
 
 - Type a few letters of each part of the name: `conc flo` finds `concrete/concretefloor001a`.
 - `is:alpha -is:translucent` finds the cut out materials (fences, foliage).
 - Star the materials you use all the time and keep **Favorites** open while you texture.
-- Use **Mark** on a material to see where the map uses it, then change them all in the **Face edit** panel.
+- Use **Select its faces** on a material to see where the map uses it, then change them all in the **Face edit** panel.
 
 ## FAQ
 

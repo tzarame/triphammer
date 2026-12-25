@@ -25,6 +25,7 @@ use hp_app::runtime::AssetKind;
 
 const LABEL_HEIGHT: f32 = 15.0;
 const GRID_SPACING: f32 = 4.0;
+const ACTION_HEIGHT: f32 = 28.0;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GridKey {
@@ -267,6 +268,8 @@ pub struct TextureBrowser {
     pending_folder: Option<PendingPick<PathBuf>>,
     pending_images: Option<PendingPick<Vec<PathBuf>>>,
     select_new_folder: Option<PathBuf>,
+    filters_open: bool,
+    pub(crate) folders_open: bool,
     grid_hovered: bool,
     grid_rect: Option<Rect>,
     count_text: ((usize, usize), hp_app::i18n::Lang, String),
@@ -304,6 +307,8 @@ impl Default for TextureBrowser {
             pending_folder: None,
             pending_images: None,
             select_new_folder: None,
+            filters_open: false,
+            folders_open: false,
             grid_hovered: false,
             grid_rect: None,
             count_text: ((usize::MAX, 0), hp_app::i18n::Lang::En, String::new()),
@@ -691,12 +696,17 @@ impl TextureBrowser {
         self.header_ui(ui, state);
         ui.separator();
         self.search_ui(ui, state);
+        if self.filters_open {
+            self.filters_ui(ui, state);
+        }
         self.category_row(ui, state);
-        self.filters_ui(ui, state);
-        self.count_row(ui);
-        self.folders_ui(ui, state);
+        self.source_row(ui, state);
+        if self.folders_open {
+            self.folders_ui(ui, state);
+        }
+        self.progress_row(ui);
         self.status_ui(ui, state);
-        ui.separator();
+        ui.add_space(2.0);
         self.grid_ui(ui, state);
     }
 
@@ -795,7 +805,10 @@ impl TextureBrowser {
                         |ui| {
                             ui.set_max_width(name_w);
                             ui.add(egui::Label::new(RichText::new(leaf_name(&name)).strong().size(14.0)).truncate())
-                                .on_hover_text(&name);
+                                .on_hover_text(match in_list.and_then(|i| self.list.list.get(i)) {
+                                    Some(e) => format!("{name}\n{}", state.assets.source_label(e.source)),
+                                    None => name.clone(),
+                                });
                         },
                     );
                     let star = if is_fav { Icon::Star } else { Icon::StarOutline };
@@ -832,65 +845,61 @@ impl TextureBrowser {
                         }
                     });
                 }
-                if let Some(idx) = in_list
-                    && let Some(e) = self.list.list.get(idx)
-                {
-                    let label = state.assets.source_label(e.source);
-                    ui.add(egui::Label::new(RichText::new(label).small().weak()).truncate());
-                }
             });
         });
-        ui.horizontal_wrapped(|ui| {
-            let has_sel = !state.doc.selection().is_empty();
+        ui.add_space(4.0);
+        ui.horizontal(|ui| {
             let enabled = !name.is_empty();
             let apply_sc = state
                 .keys
                 .shortcut(Action::ApplyCurrentTexture)
                 .map(|s| hp_app::actions::shortcut_label(&s))
                 .unwrap_or_default();
-            if ui
-                .add_enabled(enabled && has_sel, egui::Button::new(t!("tex.browser.apply")))
-                .on_hover_text(format!("{} {}", t!("tex.browser.apply_tip"), apply_sc))
-                .on_disabled_hover_text(t!("tex.browser.nothing_selected"))
-                .clicked()
-            {
-                apply_to_selection(state, &name);
-            }
-            if ui
-                .add_enabled(enabled, egui::Button::new(t!("tex.browser.replace")))
-                .on_hover_text(t!("tex.browser.replace_tip"))
-                .clicked()
-            {
-                crate::shared::post_replace(
-                    ui.ctx(),
-                    crate::shared::ReplacePrefill { find: name.clone(), replace: String::new() },
-                );
-                state.ui.show_replace_textures = true;
-            }
-            if ui
-                .add_enabled(enabled, egui::Button::new(t!("tex.browser.edit")))
-                .on_hover_text(t!("tex.browser.edit_tip"))
-                .clicked()
-            {
-                let list = if self.marked.is_empty() { vec![name.clone()] } else { self.marked.clone() };
-                crate::shared::post_editor(ui.ctx(), list);
-                state.ui.show_material_editor = true;
-            }
-            if ui
-                .add_enabled(enabled, egui::Button::new(t!("tex.browser.mark")))
-                .on_hover_text(t!("tex.browser.mark_tip"))
-                .clicked()
-            {
-                mark_material(state, &name);
-            }
+            let edit = egui::Button::new(t!("tex.browser.edit")).min_size(vec2(0.0, ACTION_HEIGHT));
+            let more = egui::Button::new("…").min_size(Vec2::splat(ACTION_HEIGHT));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                let r = ui.add_enabled(enabled, more).on_hover_text(t!("tex.browser.more"));
+                egui::Popup::menu(&r).show(|ui| {
+                    if ui.button(t!("tex.browser.replace")).on_hover_text(t!("tex.browser.replace_tip")).clicked() {
+                        crate::shared::post_replace(
+                            ui.ctx(),
+                            crate::shared::ReplacePrefill { find: name.clone(), replace: String::new() },
+                        );
+                        state.ui.show_replace_textures = true;
+                    }
+                    if ui.button(t!("tex.browser.mark")).on_hover_text(t!("tex.browser.mark_tip")).clicked() {
+                        mark_material(state, &name);
+                    }
+                });
+                if ui.add_enabled(enabled, edit).on_hover_text(t!("tex.browser.edit_tip")).clicked() {
+                    let list = if self.marked.is_empty() { vec![name.clone()] } else { self.marked.clone() };
+                    crate::shared::post_editor(ui.ctx(), list);
+                    state.ui.show_material_editor = true;
+                }
+                let has_sel = !state.doc.selection().is_empty();
+                let size = vec2(ui.available_width().max(40.0), ACTION_HEIGHT);
+                let apply = ui
+                    .add_enabled_ui(enabled && has_sel, |ui| {
+                        hp_app::widgets::accent_button_sized(ui, t!("tex.browser.apply"), size)
+                    })
+                    .inner;
+                if apply
+                    .on_hover_text(format!("{} {}", t!("tex.browser.apply_tip"), apply_sc))
+                    .on_disabled_hover_text(t!("tex.browser.nothing_selected"))
+                    .clicked()
+                {
+                    apply_to_selection(state, &name);
+                }
+            });
         });
     }
 
     fn search_ui(&mut self, ui: &mut egui::Ui, state: &mut AppState) {
         let id = egui::Id::unique("hp_texture_search");
         ui.horizontal(|ui| {
-            let clear_w = ui.spacing().interact_size.y + ui.spacing().item_spacing.x;
-            let width = (ui.available_width() - clear_w).max(60.0);
+            let icon_w = ui.spacing().interact_size.y + ui.spacing().item_spacing.x;
+            let icons = if self.search.is_empty() { 1.0 } else { 2.0 };
+            let width = (ui.available_width() - icon_w * icons).max(60.0);
             let r = ui.add(
                 egui::TextEdit::singleline(&mut self.search)
                     .id(id)
@@ -915,9 +924,22 @@ impl TextureBrowser {
                     choose_for_pick(state, &name);
                 }
             }
-            if icon_button(ui, Icon::Close, t!("common.clear")).clicked() && !self.search.is_empty() {
+            if icons > 1.0 && icon_button(ui, Icon::Close, t!("common.clear")).clicked() {
                 self.search.clear();
                 self.scroll_top = true;
+            }
+            let active = self.active_filters(state);
+            let tip = if active == 0 {
+                format!("{}\n{}", t!("tex.browser.filters"), t!("tex.browser.filters_tip"))
+            } else {
+                tf!("tex.browser.filters_active", active)
+            };
+            let r = icon_toggle(ui, Icon::Filter, self.filters_open, &tip);
+            if active > 0 {
+                ui.painter().circle_filled(r.rect.right_top() + vec2(-4.0, 4.0), 3.0, theme::accent());
+            }
+            if r.clicked() {
+                self.filters_open = !self.filters_open;
             }
         });
     }
@@ -938,47 +960,58 @@ impl TextureBrowser {
     }
 
     fn category_row(&mut self, ui: &mut egui::Ui, state: &mut AppState) {
-        let chip = |ui: &mut egui::Ui, selected: bool, text: &str| {
-            ui.add(egui::Button::selectable(selected, RichText::new(text).small()))
-        };
+        let cats = [
+            (Category::All, t!("common.all"), "tex.browser.cat_all_tip"),
+            (Category::Used, t!("tex.browser.cat_used"), "tex.browser.cat_used_tip"),
+            (Category::Favorites, t!("tex.browser.cat_favorites_short"), "tex.browser.cat_favorites_tip"),
+            (Category::Recent, t!("tex.browser.cat_recent"), "tex.browser.cat_recent_tip"),
+            (Category::Tools, t!("tex.browser.cat_tools"), "tex.browser.cat_tools_tip"),
+        ];
         let mut new_cat = None;
-        let mut new_source = None;
-        ui.horizontal_wrapped(|ui| {
-            ui.spacing_mut().item_spacing.x = 3.0;
-            let favorites = state.settings.browser.favorites.len();
-            let cats = [
-                (Category::All, t!("common.all"), "tex.browser.cat_all_tip"),
-                (Category::Used, t!("tex.browser.cat_used"), "tex.browser.cat_used_tip"),
-                (Category::Favorites, t!("tex.browser.cat_favorites_short"), "tex.browser.cat_favorites_tip"),
-                (Category::Recent, t!("tex.browser.cat_recent"), "tex.browser.cat_recent_tip"),
-                (Category::Tools, t!("tex.browser.cat_tools"), "tex.browser.cat_tools_tip"),
-            ];
-            for (cat, label, tip) in cats {
-                let r = lazy_hover_text(chip(ui, self.category == cat, label), || {
-                    if cat == Category::Favorites {
-                        format!("{}\n{}", t!(tip), tf!("tex.browser.cat_favorites", favorites))
-                    } else {
-                        t!(tip).to_owned()
+        egui::Frame::new().fill(theme::palette().bg0).corner_radius(5.0).inner_margin(2.0).show(ui, |ui| {
+            ui.spacing_mut().item_spacing = Vec2::ZERO;
+            ui.spacing_mut().button_padding.x = 4.0;
+            let font = egui::TextStyle::Small.resolve(ui.style());
+            let widths = cats.map(|(_, label, _)| {
+                ui.painter().layout_no_wrap(label.to_owned(), font.clone(), Color32::WHITE).size().x
+            });
+            // The room left is shared out, so the row is as wide as the panel; a narrow panel wraps it.
+            let spare = ((ui.available_width() - widths.iter().sum::<f32>()) / cats.len() as f32 - 0.5).max(10.0);
+            ui.horizontal_wrapped(|ui| {
+                for ((cat, label, tip), width) in cats.into_iter().zip(widths) {
+                    let button = egui::Button::selectable(self.category == cat, RichText::new(label).small())
+                        .min_size(vec2(width + spare, 0.0));
+                    let r = lazy_hover_text(ui.add(button), || {
+                        if cat == Category::Favorites {
+                            let n = state.settings.browser.favorites.len();
+                            format!("{}\n{}", t!(tip), tf!("tex.browser.cat_favorites", n))
+                        } else {
+                            t!(tip).to_owned()
+                        }
+                    });
+                    if r.clicked() {
+                        new_cat = Some(cat);
                     }
-                });
-                if r.clicked() {
-                    new_cat = Some(cat);
                 }
-            }
+            });
+        });
+        if let Some(c) = new_cat {
+            self.set_category(c);
+        }
+    }
+
+    fn source_row(&mut self, ui: &mut egui::Ui, state: &AppState) {
+        let mut new_source = None;
+        ui.horizontal(|ui| {
             let sources = [
                 (SourceFilter::Game, self.sources.has_game),
                 (SourceFilter::Addons, self.sources.has_addons),
                 (SourceFilter::Workshop, self.sources.has_workshop),
             ];
-            let any_source = sources.iter().any(|(_, has)| *has) || !self.sources.customs.is_empty();
-            if !any_source && self.source == SourceFilter::All {
-                return;
-            }
-            ui.separator();
             let current = self.source_text(self.source);
             egui::ComboBox::from_id_salt("hp_tex_source_filter")
                 .selected_text(RichText::new(current).small())
-                .width(110.0)
+                .width((ui.available_width() * 0.42).min(130.0))
                 .truncate()
                 .height(360.0)
                 .show_ui(ui, |ui| {
@@ -1005,10 +1038,28 @@ impl TextureBrowser {
                 })
                 .response
                 .on_hover_text(t!("tex.browser.source_tip"));
+            let title = tf!("tex.folders.title", state.settings.game.custom_texture_dirs.len());
+            if icon_toggle(ui, Icon::Folder, self.folders_open, &title).clicked() {
+                self.folders_open = !self.folders_open;
+            }
+            let counts = (self.filtered.len(), self.list.list.len());
+            if self.count_text.0 != counts || self.count_text.1 != hp_app::i18n::lang() {
+                self.count_text = (counts, hp_app::i18n::lang(), tf!("tex.browser.count", counts.0, counts.1));
+            }
+            // One line for both texts: the grid must not move under the pointer when materials get marked.
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if self.marked.is_empty() {
+                    ui.add(egui::Label::new(RichText::new(self.count_text.2.as_str()).small().weak()).truncate());
+                    return;
+                }
+                if icon_button(ui, Icon::Close, t!("tex.browser.clear_marks")).clicked() {
+                    let ctx = ui.ctx().clone();
+                    self.set_marked(&ctx, Vec::new());
+                }
+                let text = tf!("tex.browser.marked_count", self.marked.len());
+                ui.add(egui::Label::new(RichText::new(text).small().color(theme::accent())).truncate());
+            });
         });
-        if let Some(c) = new_cat {
-            self.set_category(c);
-        }
         if let Some(s) = new_source {
             self.set_source_filter(s);
         }
@@ -1022,37 +1073,24 @@ impl TextureBrowser {
     }
 
     fn filters_ui(&mut self, ui: &mut egui::Ui, state: &mut AppState) {
-        let active = self.active_filters(state);
-        let title = if active == 0 {
-            RichText::new(t!("tex.browser.filters")).strong()
-        } else {
-            RichText::new(tf!("tex.browser.filters_active", active)).strong().color(theme::accent())
-        };
-        egui::CollapsingHeader::new(hp_app::widgets::header_text(ui, title))
-            .id_salt("hp_tex_filters")
-            .default_open(false)
-            .show(ui, |ui| {
-                let mut toggled = None;
-                ui.horizontal_wrapped(|ui| {
-                    ui.spacing_mut().item_spacing.x = 3.0;
-                    for flag in MatFlag::ALL {
-                        let on = self.query.flags.contains(&flag);
-                        let r = ui.add(egui::Button::selectable(on, RichText::new(flag_label(flag)).small()));
-                        let r = lazy_hover_text(r, || tf!("tex.browser.flag_tip", flag.word()));
-                        if r.clicked() {
-                            toggled = Some(flag);
-                        }
-                    }
-                });
-                if let Some(flag) = toggled {
-                    self.search = toggle_flag_word(&self.search, flag);
-                    self.scroll_top = true;
+        let mut toggled = None;
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing.x = 3.0;
+            for flag in MatFlag::ALL {
+                let on = self.query.flags.contains(&flag);
+                let r = ui.add(egui::Button::selectable(on, RichText::new(flag_label(flag)).small()));
+                let r = lazy_hover_text(r, || tf!("tex.browser.flag_tip", flag.word()));
+                if r.clicked() {
+                    toggled = Some(flag);
                 }
-                self.shader_ui(ui, state);
-                self.display_ui(ui, state);
-            })
-            .header_response
-            .on_hover_text(t!("tex.browser.filters_tip"));
+            }
+        });
+        if let Some(flag) = toggled {
+            self.search = toggle_flag_word(&self.search, flag);
+            self.scroll_top = true;
+        }
+        self.shader_ui(ui, state);
+        self.display_ui(ui, state);
     }
 
     fn display_ui(&mut self, ui: &mut egui::Ui, state: &mut AppState) {
@@ -1093,13 +1131,11 @@ impl TextureBrowser {
         });
     }
 
-    fn count_row(&mut self, ui: &mut egui::Ui) {
-        let counts = (self.filtered.len(), self.list.list.len());
-        if self.count_text.0 != counts || self.count_text.1 != hp_app::i18n::lang() {
-            self.count_text = (counts, hp_app::i18n::lang(), tf!("tex.browser.count", counts.0, counts.1));
+    fn progress_row(&mut self, ui: &mut egui::Ui) {
+        if !self.indexing_keywords() && !self.indexing_flags() {
+            return;
         }
         ui.horizontal_wrapped(|ui| {
-            ui.label(RichText::new(self.count_text.2.as_str()).small().weak());
             if self.indexing_keywords() {
                 hp_app::widgets::spinner(ui);
                 ui.label(RichText::new(t!("tex.browser.kw_index")).small().weak());
@@ -1108,28 +1144,14 @@ impl TextureBrowser {
                 hp_app::widgets::spinner(ui);
                 ui.label(RichText::new(t!("tex.browser.flags_index")).small().weak());
             }
-            if !self.marked.is_empty() {
-                ui.label(
-                    RichText::new(tf!("tex.browser.marked_count", self.marked.len())).small().color(theme::accent()),
-                );
-                if icon_button(ui, Icon::Close, t!("tex.browser.clear_marks")).clicked() {
-                    let ctx = ui.ctx().clone();
-                    self.set_marked(&ctx, Vec::new());
-                }
-            }
         });
     }
 
     fn folders_ui(&mut self, ui: &mut egui::Ui, state: &mut AppState) {
         let n = state.settings.game.custom_texture_dirs.len();
         let mut action: Option<FolderAction> = None;
-        egui::CollapsingHeader::new(hp_app::widgets::header_text(
-            ui,
-            RichText::new(tf!("tex.folders.title", n)).strong(),
-        ))
-        .id_salt("hp_tex_custom_folders_closed")
-        .default_open(false)
-        .show(ui, |ui| {
+        ui.scope(|ui| {
+            ui.label(RichText::new(tf!("tex.folders.title", n)).strong());
             if n == 0 {
                 ui.label(RichText::new(t!("tex.folders.empty")).small().weak());
             }

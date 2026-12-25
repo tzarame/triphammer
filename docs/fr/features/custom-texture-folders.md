@@ -6,7 +6,7 @@ Un dossier de textures personnalisé est n'importe quel dossier de votre disque 
 
 ## Ajouter un dossier
 
-- Dans l'onglet **Textures**, ouvrez **Dossiers personnalisés (n)** et cliquez sur **Ajouter un dossier...**.
+- Dans l'onglet **Textures**, cliquez sur le bouton dossier à côté de la source, puis sur **Ajouter un dossier...**.
 - Ou **Paramètres > Jeu > Dossiers de ressources personnalisés > Ajouter un dossier...** (plusieurs dossiers d'un coup).
 - Ou **Nouveau dossier...** dans la fenêtre **Importer des images**.
 

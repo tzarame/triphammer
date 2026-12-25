@@ -6,7 +6,7 @@ A custom texture folder is any folder on your disk whose textures Hammer Pro sho
 
 ## Adding a folder
 
-- In the **Textures** tab, open **Custom folders (n)** and click **Add folder...**.
+- In the **Textures** tab, click the folder button next to the source and then **Add folder...**.
 - Or **Settings > Game > Custom asset folders > Add folder...** (several folders can be picked at once).
 - Or **New folder...** in the **Import images** window.
 

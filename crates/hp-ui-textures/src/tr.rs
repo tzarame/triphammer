@@ -2,6 +2,7 @@ use hp_app::i18n::TrTable;
 
 pub const TR: TrTable = &[
     ("tex.browser.apply", "Apply to selection", "Appliquer à la sélection"),
+    ("tex.browser.more", "More actions", "Autres actions"),
     (
         "tex.browser.apply_tip",
         "Apply to the selected faces, or to every face of the selected objects.",
@@ -16,7 +17,7 @@ pub const TR: TrTable = &[
         "Find and replace this material in the map",
         "Rechercher et remplacer ce matériau dans la map",
     ),
-    ("tex.browser.edit", "Edit material", "Modifier le matériau"),
+    ("tex.browser.edit", "Edit", "Modifier"),
     ("tex.face.edit_material", "Edit material", "Modifier le matériau"),
     (
         "tex.face.edit_material_tip",
@@ -28,7 +29,7 @@ pub const TR: TrTable = &[
         "Edit the VMT parameters (several materials with Ctrl+click)",
         "Modifier les paramètres VMT (plusieurs matériaux avec Ctrl+clic)",
     ),
-    ("tex.browser.mark", "Mark", "Marquer"),
+    ("tex.browser.mark", "Select its faces", "Sélectionner ses faces"),
     (
         "tex.browser.mark_tip",
         "Select every face using this material",
@@ -53,7 +54,7 @@ pub const TR: TrTable = &[
     ("tex.browser.src_addons", "Addons", "Addons"),
     ("tex.browser.src_workshop", "Workshop", "Workshop"),
     ("tex.browser.src_custom_tip", "{0}\n{1} material(s)", "{0}\n{1} matériau(x)"),
-    ("tex.browser.cat_used", "Used in map", "Utilisés dans la map"),
+    ("tex.browser.cat_used", "In map", "Dans la map"),
     ("tex.browser.cat_favorites", "Favorites ({0})", "Favoris ({0})"),
     ("tex.browser.cat_recent", "Recent", "Récents"),
     ("tex.browser.cat_tools", "Tools", "Outils"),

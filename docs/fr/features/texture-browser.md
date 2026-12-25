@@ -22,9 +22,9 @@ Le haut de l'onglet montre le matériau actuel : une grande vignette, son nom, u
 | Vignette | Glissez-la sur une face pour appliquer le matériau. Double clic : l'appliquer à la sélection. |
 | Étoile (**Ajouter aux favoris** / **Retirer des favoris**) | Ajoute ou retire le matériau des favoris. |
 | **Appliquer à la sélection** | Applique le matériau aux faces sélectionnées, ou à toutes les faces des objets sélectionnés. Grisé sans sélection. |
-| **Remplacer...** | Ouvre [Rechercher et remplacer des textures](find-replace-textures.md) avec ce matériau dans le champ **Rechercher**. |
-| **Modifier le matériau** | Ouvre l'[éditeur de matériaux](material-editor.md) sur ce matériau, ou sur la sélection multiple si vous en avez fait une (`Ctrl+clic`). |
-| **Marquer** | Sélectionne toutes les faces qui utilisent ce matériau et passe à l'outil de texture. |
+| **…** > **Remplacer...** | Ouvre [Rechercher et remplacer des textures](find-replace-textures.md) avec ce matériau dans le champ **Rechercher**. |
+| **Modifier** | Ouvre l'[éditeur de matériaux](material-editor.md) sur ce matériau, ou sur la sélection multiple si vous en avez fait une (`Ctrl+clic`). |
+| **…** > **Sélectionner ses faces** | Sélectionne toutes les faces qui utilisent ce matériau et passe à l'outil de texture. |
 
 Le matériau actuel change quand vous cliquez une vignette, quand vous prenez le matériau d'une face avec `Alt+clic` dans l'outil de texture, ou quand vous appliquez un matériau par glisser-déposer. Chaque matériau utilisé passe en tête de la liste **Récents** (64 matériaux au plus).
 
@@ -54,11 +54,11 @@ Le bouton `X` au bout du champ efface la recherche.
 
 ## Filtres
 
-Sous la recherche, une ligne porte les catégories et la source ; le reste est dans la section **Filtres et affichage**, fermée par défaut. Son titre devient **Filtres et affichage (n actifs)** quand des puces de propriétés, un shader, **Masquer VertexLitGeneric** ou **Masquer les textures outils** filtrent la liste : un filtre caché ne passe jamais inaperçu. Chaque puce et chaque option a une infobulle.
+Le bouton entonnoir au bout de la recherche ouvre **Filtres et affichage**. Sous la recherche viennent les catégories, puis la source, le bouton dossier des dossiers personnalisés et le nombre de matériaux. L'entonnoir porte un point, et son infobulle donne le nombre de filtres actifs, quand des puces de propriétés, un shader, **Masquer VertexLitGeneric** ou **Masquer les textures outils** filtrent la liste : un filtre caché ne passe jamais inaperçu. Chaque puce et chaque option a une infobulle.
 
 | Filtre | Effet | Par défaut |
 |---|---|---|
-| Puces de catégorie **Tous**, **Utilisés dans la map**, **Favoris**, **Récents**, **Outils** | **Utilisés dans la map** : les matériaux de la map ouverte (y compris les manquants). **Favoris** : vos matériaux étoilés (survolez la puce pour leur nombre). **Récents** : les derniers utilisés, le plus récent en premier. **Outils** : les textures outils seulement. | **Tous** |
+| Puces de catégorie **Tous**, **Dans la map**, **Favoris**, **Récents**, **Outils** | **Dans la map** : les matériaux de la map ouverte (y compris les manquants). **Favoris** : vos matériaux étoilés (survolez la puce pour leur nombre). **Récents** : les derniers utilisés, le plus récent en premier. **Outils** : les textures outils seulement. | **Tous** |
 | Liste **Source**, à côté des catégories : **Toutes les sources**, **Jeu**, **Addons**, **Workshop** et une entrée par dossier personnalisé | N'affiche que les matériaux de cette source. Une entrée n'apparaît que si le contenu a ce type de source. Survolez l'entrée d'un dossier pour son chemin et son nombre de matériaux. | **Toutes les sources** |
 | Dans **Filtres et affichage** : puces de propriétés **Translucide**, **Alpha**, **Auto-illuminé**, **Réfléchissant**, **Mélange**, **Manquant** | Chaque puce ajoute ou retire le mot `is:` correspondant dans la recherche. | aucune |
 | Dans **Filtres et affichage** : liste **Shader :** | **Tous**, ou un shader avec son nombre de matériaux (les plus utilisés en premier). Écrit `shader:nom` dans la recherche. | **Tous** |
@@ -81,7 +81,7 @@ Certains dossiers de matériaux peuvent être masqués dans le navigateur (les t
 | Action | Résultat |
 |---|---|
 | Clic | Fait du matériau le matériau actuel. |
-| `Ctrl+clic` | Ajoute ou retire le matériau de la sélection multiple (utilisée par **Modifier le matériau**). |
+| `Ctrl+clic` | Ajoute ou retire le matériau de la sélection multiple (utilisée par **Modifier**). |
 | `Maj+clic` | Sélectionne la plage depuis le dernier matériau cliqué. |
 | Double clic | Applique le matériau à la sélection (ou le donne à la clé d'entité qui attend un matériau). |
 | Glisser sur une face de la vue 3D | L'applique à cette face (la face est soulignée pendant le survol). |
@@ -110,14 +110,14 @@ Les vignettes au nom rouge sont des matériaux manquants (damier violet et noir)
 
 ## Dossiers personnalisés
 
-La section repliable **Dossiers personnalisés (n)** liste vos dossiers de textures personnalisés avec leur case d'activation, leur nombre de matériaux, leur préfixe et leurs avertissements, ainsi que les boutons **Ajouter un dossier...**, **Actualiser** et **Importer des images...**. Voir [Dossiers de textures personnalisés](custom-texture-folders.md). Elle est repliée par défaut et ne s'ouvre que si vous cliquez dessus.
+Le bouton dossier à côté de la source ouvre **Dossiers personnalisés (n)**. Cette section liste vos dossiers de textures personnalisés avec leur case d'activation, leur nombre de matériaux, leur préfixe et leurs avertissements, ainsi que les boutons **Ajouter un dossier...**, **Actualiser** et **Importer des images...**. Voir [Dossiers de textures personnalisés](custom-texture-folders.md). Elle est repliée par défaut et ne s'ouvre que si vous cliquez dessus.
 
 ## Astuces
 
 - Tapez quelques lettres de chaque partie du nom : `conc flo` trouve `concrete/concretefloor001a`.
 - `is:alpha -is:translucent` trouve les matériaux découpés (grillages, feuillages).
 - Mettez une étoile sur les matériaux que vous utilisez sans arrêt et gardez **Favoris** ouvert pendant que vous texturez.
-- **Marquer** sur un matériau montre où la map l'utilise ; changez-les ensuite tous d'un coup dans le panneau **Édition des faces**.
+- **Sélectionner ses faces** sur un matériau montre où la map l'utilise ; changez-les ensuite tous d'un coup dans le panneau **Édition des faces**.
 
 ## FAQ
 
