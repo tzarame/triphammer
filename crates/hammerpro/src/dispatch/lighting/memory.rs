@@ -77,7 +77,9 @@ pub(crate) fn lower_thread_priority() {
 }
 
 #[cfg(not(windows))]
-pub(crate) fn lower_thread_priority() {}
+pub(crate) fn lower_thread_priority() {
+    hp_sched::lower_current_thread(hp_sched::Level::BelowNormal);
+}
 
 #[cfg(windows)]
 pub(crate) fn of_self() -> Option<Usage> {

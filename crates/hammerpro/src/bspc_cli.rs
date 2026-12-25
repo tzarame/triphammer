@@ -333,6 +333,8 @@ fn set_low_priority() {
             say("Warning: -low: the priority could not be lowered");
         }
     }
+    #[cfg(not(windows))]
+    hp_sched::lower_current_thread(hp_sched::Level::Idle);
 }
 
 const UNSUPPORTED: &[&str] = &[

@@ -134,10 +134,26 @@ pub fn arg_set(args: &str, spec: ArgSpec, values: Option<&[&str]>) -> String {
     parts.iter().map(|p| quote_arg(p)).collect::<Vec<_>>().join(" ")
 }
 
+pub fn runs_here(exe: &Path) -> bool {
+    cfg!(windows) || !exe.extension().is_some_and(|e| e.eq_ignore_ascii_case("exe"))
+}
+
+fn gmod_steam_url(args: &[String]) -> String {
+    let line = args.iter().map(|a| quote_arg(a)).collect::<Vec<_>>().join(" ");
+    format!("steam://rungameid/4000//{}", url_encode(&line).replace("%2B", "+"))
+}
+
 pub fn spawn_game(exe: &Path, args: &[String]) -> std::io::Result<u32> {
     if crate::sandbox::is_sandboxed() {
         return Err(std::io::Error::other(crate::sandbox::REFUSED));
     }
+    let (exe, args) = if runs_here(exe) {
+        (exe, args.to_vec())
+    } else {
+        let (opener, mut opener_args) = url_opener();
+        opener_args.push(gmod_steam_url(args));
+        (Path::new(opener), opener_args)
+    };
     let mut cmd = std::process::Command::new(exe);
     cmd.args(args)
         .stdin(std::process::Stdio::null())
@@ -154,10 +170,12 @@ pub fn spawn_game(exe: &Path, args: &[String]) -> std::io::Result<u32> {
     Ok(pid)
 }
 
+pub(crate) fn direct_exe<'a>(tools: &'a ToolPaths, opts: &PlanOptions) -> Option<&'a Path> {
+    tools.game_exe.as_deref().filter(|exe| opts.launch_method == LaunchMethod::Exe && runs_here(exe))
+}
+
 pub fn launch_step(tools: &ToolPaths, map_name: &str, opts: &PlanOptions) -> Step {
-    if opts.launch_method == LaunchMethod::Exe
-        && let Some(exe) = &tools.game_exe
-    {
+    if let Some(exe) = direct_exe(tools, opts) {
         let mut args = split_args(&opts.game_args.replace("{map}", map_name));
         if !opts.game_args.contains("{map}") {
             args.push("+map".to_owned());
@@ -267,10 +285,16 @@ mod tests {
     }
 
     #[test]
+    fn steam_urls_carry_the_arguments() {
+        let args = ["-game", "garrysmod", "+map", "gm x"].map(str::to_owned);
+        assert_eq!(gmod_steam_url(&args), "steam://rungameid/4000//-game%20garrysmod%20+map%20%22gm%20x%22");
+    }
+
+    #[test]
     fn launch_step_uses_the_exe_or_the_url() {
         let mut tools = ToolPaths {
             compiler: "hammerpro.exe".into(),
-            game_exe: Some("gmod.exe".into()),
+            game_exe: Some(if cfg!(windows) { "gmod.exe" } else { "hl2.sh" }.into()),
             game_dir: "garrysmod".into(),
             maps_dir: "garrysmod/maps".into(),
         };
@@ -278,7 +302,7 @@ mod tests {
         let step = launch_step(&tools, "gm_x", &opts);
         assert_eq!(step.kind, StepKind::LaunchGame);
         assert_eq!(step.args, vec!["-dev", "+map", "gm_x"]);
-        tools.game_exe = None;
+        tools.game_exe = if cfg!(windows) { None } else { Some("gmod.exe".into()) };
         let step = launch_step(&tools, "gm x", &opts);
         assert_eq!(step.args.last().map(String::as_str), Some("steam://rungameid/4000//+map%20gm%20x"));
     }

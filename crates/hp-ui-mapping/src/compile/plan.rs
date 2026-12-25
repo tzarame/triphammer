@@ -667,7 +667,7 @@ mod tests {
     fn tools() -> ToolPaths {
         ToolPaths {
             compiler: PathBuf::from("C:/HammerPro/hammerpro.exe"),
-            game_exe: Some(PathBuf::from("C:/Games/GarrysMod/gmod.exe")),
+            game_exe: Some(PathBuf::from(if cfg!(windows) { "C:/Games/GarrysMod/gmod.exe" } else { "hl2.sh" })),
             game_dir: PathBuf::from("C:/Games/GarrysMod/garrysmod"),
             maps_dir: PathBuf::from("C:/Games/GarrysMod/garrysmod/maps"),
         }

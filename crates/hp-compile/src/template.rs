@@ -45,8 +45,9 @@ impl Tokens {
 }
 
 pub fn expand(text: &str, tokens: &Tokens) -> String {
+    let text = if cfg!(windows) { text.to_owned() } else { text.replace('\\', "/") };
     let mut out = String::with_capacity(text.len() + 64);
-    let mut rest = text;
+    let mut rest = text.as_str();
     while let Some(at) = rest.find('$') {
         out.push_str(&rest[..at]);
         let tail = &rest[at..];
@@ -80,6 +81,23 @@ mod tests {
     use super::*;
 
     #[test]
+    #[cfg(not(windows))]
+    fn hammer_templates_give_paths_of_this_system() {
+        let t = Tokens {
+            file: "gm_x".into(),
+            path: "/maps/od\\d".into(),
+            bspdir: "/gmod/maps".into(),
+            ..Tokens::default()
+        };
+        assert_eq!(
+            expand_args(r"$path\$file.bsp $bspdir\$file.bsp", &t),
+            ["/maps/od\\d/gm_x.bsp", "/gmod/maps/gm_x.bsp"],
+            "a backslash in a folder name stays"
+        );
+    }
+
+    #[test]
+    #[cfg(windows)]
     fn hammer_tokens() {
         let t = Tokens {
             file: "gm_x".into(),
@@ -108,6 +126,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(windows)]
     fn values_with_spaces_stay_one_argument() {
         let t = Tokens {
             file: "gm_x".into(),

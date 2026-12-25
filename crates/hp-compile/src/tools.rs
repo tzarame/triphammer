@@ -99,15 +99,11 @@ fn resolve_root(path: &Path) -> Option<(PathBuf, PathBuf)> {
 }
 
 fn find_game_exe(root: &Path) -> Option<PathBuf> {
-    [
-        root.join("bin").join("win64").join("gmod.exe"),
-        root.join("gmod.exe"),
-        root.join("hl2.exe"),
-        root.join("hl2_linux"),
-        root.join("hl2.sh"),
-    ]
-    .into_iter()
-    .find(|p| p.is_file())
+    let mut names = ["bin/win64/gmod.exe", "gmod.exe", "hl2.exe", "hl2.sh", "hl2_linux"];
+    if !cfg!(windows) {
+        names.rotate_left(3);
+    }
+    names.iter().map(|n| root.join(n)).find(|p| p.is_file())
 }
 
 pub(crate) fn strip_trailing_separators(path: &Path) -> PathBuf {
@@ -165,6 +161,17 @@ mod tests {
             ToolPaths::with_compiler(exe, &root).unwrap().game_exe,
             Some(root.join("bin").join("win64").join("gmod.exe"))
         );
+    }
+
+    #[test]
+    #[cfg(not(windows))]
+    fn the_native_game_comes_before_the_windows_one() {
+        let root = scratch("native_gmod");
+        std::fs::create_dir_all(&root).unwrap();
+        for (name, found) in [("gmod.exe", "gmod.exe"), ("hl2_linux", "hl2_linux"), ("hl2.sh", "hl2.sh")] {
+            std::fs::write(root.join(name), "").unwrap();
+            assert_eq!(find_game_exe(&root), Some(root.join(found)));
+        }
     }
 
     #[test]

@@ -6,11 +6,7 @@ use super::engine::Engine;
 use super::{Reply, Request, read_frame, write_frame};
 
 pub(crate) fn idle_priority() {
-    #[cfg(windows)]
-    unsafe {
-        use windows_sys::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_IDLE};
-        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_IDLE);
-    }
+    hp_sched::lower_current_thread(hp_sched::Level::Idle);
     super::super::memory::lower_thread_memory_priority();
 }
 

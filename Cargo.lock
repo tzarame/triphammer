@@ -2693,6 +2693,7 @@ dependencies = [
 name = "hp-sched"
 version = "2.5.2"
 dependencies = [
+ "libc",
  "log",
  "rayon",
  "windows-sys 0.61.2",

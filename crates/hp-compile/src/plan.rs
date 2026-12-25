@@ -562,7 +562,7 @@ impl CompilePlan {
 
         if opts.launch_game {
             let mut step = launch_step(tools, &name, opts);
-            let exe_launch = opts.launch_method == LaunchMethod::Exe && tools.game_exe.is_some();
+            let exe_launch = crate::launch::direct_exe(tools, opts).is_some();
             if modes.bsp.is_partial() && exe_launch && !has_flag(&step.args, crate::launch::STALE_ZIP_FLAG) {
                 let at = step.args.iter().position(|a| a.starts_with('+')).unwrap_or(step.args.len());
                 step.args.insert(at, crate::launch::STALE_ZIP_FLAG.to_owned());

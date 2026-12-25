@@ -353,8 +353,9 @@ mod tests {
         assert_eq!(next(&rx), Event::NoExe);
         tx.send(Cmd::Boot { root: dir.clone(), args: Vec::new(), exe: None }).expect("send");
         assert_eq!(next(&rx), Event::NoExe);
-        std::fs::write(dir.join("gmod.exe"), b"not a program").expect("exe");
-        tx.send(Cmd::Load(request)).expect("send");
+        let broken = dir.join("broken_game");
+        std::fs::write(&broken, b"not a program").expect("exe");
+        tx.send(Cmd::Load(LoadRequest { exe: Some(broken), ..request })).expect("send");
         assert!(matches!(next(&rx), Event::Failed(_)), "not a program");
         std::fs::create_dir_all(dir.join("garrysmod")).expect("garrysmod");
         tx.send(Cmd::Bridge { root: dir.clone(), install: true }).expect("send");

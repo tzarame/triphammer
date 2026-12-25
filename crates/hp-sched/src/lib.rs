@@ -38,7 +38,15 @@ pub fn lower_current_thread(level: Level) {
         };
         SetThreadPriority(GetCurrentThread(), p);
     }
-    #[cfg(not(windows))]
+    #[cfg(target_os = "linux")]
+    {
+        let nice = match level {
+            Level::BelowNormal => 5,
+            Level::Idle => 19,
+        };
+        unsafe { libc::setpriority(libc::PRIO_PROCESS, 0, nice) };
+    }
+    #[cfg(not(any(windows, target_os = "linux")))]
     let _ = level;
 }
 
@@ -67,6 +75,19 @@ pub fn configure_global() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_lowered_thread_leaves_the_others_alone() {
+        let nice = || unsafe { libc::getpriority(libc::PRIO_PROCESS, 0) };
+        let before = nice();
+        let lowered = std::thread::spawn(move || {
+            lower_current_thread(Level::Idle);
+            nice()
+        });
+        assert_eq!(lowered.join().unwrap(), 19);
+        assert_eq!(nice(), before);
+    }
 
     #[test]
     fn background_work_leaves_cores_free() {

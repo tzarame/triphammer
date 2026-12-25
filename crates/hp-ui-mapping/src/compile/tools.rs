@@ -19,7 +19,7 @@ pub(crate) fn resolve(root: &Path, s: &CompileSettings) -> Result<Resolved, Stri
         .as_deref()
         .and_then(|t| hp_fs::resolve_game(t, s.target_dir.as_deref()))
         .filter(|p| p.installed && !p.is_gmod())
-        && p.exe.is_some()
+        && (p.exe.is_some() || p.app_id != 0)
     {
         tools.game_exe = p.exe;
     }

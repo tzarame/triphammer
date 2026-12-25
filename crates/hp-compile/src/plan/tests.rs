@@ -6,7 +6,7 @@ const EXE: &str = r"C:\Program Files\HammerPro\hammerpro.exe";
 fn tools() -> ToolPaths {
     ToolPaths {
         compiler: PathBuf::from(EXE),
-        game_exe: Some(PathBuf::from(r"D:\Steam\GarrysMod\gmod.exe")),
+        game_exe: Some(PathBuf::from(if cfg!(windows) { r"D:\Steam\GarrysMod\gmod.exe" } else { "hl2.sh" })),
         game_dir: PathBuf::from(r"D:\Steam\GarrysMod\garrysmod\"),
         maps_dir: PathBuf::from(r"D:\Steam\GarrysMod\garrysmod\maps"),
     }
@@ -493,6 +493,7 @@ fn the_cache_keeps_the_visibility_of_the_builtin_compiler() {
 }
 
 #[test]
+#[cfg(windows)]
 fn the_chosen_rad_file_replaces_any_lights_flag() {
     let fin = |opts: &PlanOptions| rad_flags_of(&CompilePlan::preset(Preset::Final, &tools(), &vmf(), opts).unwrap());
     let menu = PlanOptions {

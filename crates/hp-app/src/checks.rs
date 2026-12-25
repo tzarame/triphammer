@@ -13,11 +13,7 @@ pub fn threads_for(cores: usize) -> usize {
 }
 
 pub fn lowest_priority() {
-    #[cfg(windows)]
-    unsafe {
-        use windows_sys::Win32::System::Threading::{GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_IDLE};
-        SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_IDLE);
-    }
+    hp_sched::lower_current_thread(hp_sched::Level::Idle);
 }
 
 fn pool() -> Option<&'static rayon::ThreadPool> {

@@ -518,6 +518,20 @@ pub struct GameProfile {
     pub skybox: String,
 }
 
+fn find_exe(root: &Path, exes: &[&str]) -> Option<PathBuf> {
+    if root.as_os_str().is_empty() {
+        return None;
+    }
+    let mut names: Vec<String> = Vec::new();
+    if !cfg!(windows) {
+        let own = exes.iter().filter(|e| !e.contains('/')).filter_map(|e| e.strip_suffix(".exe"));
+        names.extend(own.map(|e| format!("{}.sh", e.trim_end_matches("_win64"))));
+        names.push("hl2.sh".to_owned());
+    }
+    names.extend(exes.iter().map(|e| (*e).to_owned()));
+    names.iter().map(|n| root.join(n)).find(|p| p.is_file())
+}
+
 impl GameProfile {
     pub fn is_gmod(&self) -> bool {
         self.id == GMOD_ID
@@ -577,7 +591,7 @@ impl GameProfile {
         let gameinfo = read_gameinfo(&game_dir)?;
         let mut p =
             GameProfile { root: root.to_path_buf(), game_dir, installed: true, ..GameProfile::not_installed(g) };
-        p.exe = g.exes.iter().map(|e| root.join(e)).find(|e| e.is_file());
+        p.exe = find_exe(root, g.exes);
         p.mapbase = gameinfo.mapbase;
         let names: Vec<String> = match gameinfo.game_data {
             Some(d) => vec![d],
@@ -633,7 +647,7 @@ impl GameProfile {
             skybox: base.map_or("sky_day01_01", |b| b.skybox).to_owned(),
         };
         let exes: &[&str] = base.map_or(&["hl2_win64.exe", "hl2.exe"], |b| b.exes);
-        p.exe = exes.iter().map(|e| base_root.join(e)).find(|e| !base_root.as_os_str().is_empty() && e.is_file());
+        p.exe = find_exe(&base_root, exes);
         let names: Vec<String> = match gameinfo.game_data {
             Some(d) => vec![d],
             None => base.map(|b| b.fgds.iter().map(|s| (*s).to_owned()).collect()).unwrap_or_default(),
@@ -1098,6 +1112,20 @@ mod tests {
         t.write(&format!("{lib1}/sourcemods/notamod/readme.txt"), b"");
         t.write(&format!("{lib1}/sourcemods/oldmod/gameinfo.txt"), gameinfo("Old Mod", SDK2006_APP_ID, "").as_bytes());
         t
+    }
+
+    #[test]
+    #[cfg(not(windows))]
+    fn native_launch_scripts_come_before_windows_programs() {
+        let dir = std::env::temp_dir().join(format!("hp_fs_find_exe_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let exes = known_game("tf").unwrap().exes;
+        assert_eq!(find_exe(&dir, exes), None);
+        for name in ["hl2.exe", "hl2.sh", "tf.sh"] {
+            std::fs::write(dir.join(name), "").unwrap();
+            assert_eq!(find_exe(&dir, exes), Some(dir.join(name)));
+        }
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
