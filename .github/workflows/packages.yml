@@ -30,6 +30,9 @@ jobs:
 
   windows:
     runs-on: windows-latest
+    env:
+      # Without this the program needs the Visual C++ runtime, which a clean Windows does not have.
+      RUSTFLAGS: -C target-feature=+crt-static
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
