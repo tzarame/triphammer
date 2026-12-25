@@ -14,6 +14,7 @@ pub enum Icon {
     Plus,
     Image,
     Cursor,
+    Generate,
 }
 
 fn line(painter: &egui::Painter, a: Pos2, b: Pos2, stroke: Stroke) {
@@ -64,6 +65,17 @@ pub fn paint_icon(painter: &egui::Painter, rect: Rect, icon: Icon, color: Color3
             line(painter, c + vec2(0.0, -k), c + vec2(0.0, k), stroke);
         }
         Icon::Star => paint_star(painter, r, color),
+        Icon::Generate => {
+            for (at, size) in [(vec2(-0.1, 0.1), 0.42), (vec2(0.34, -0.34), 0.18)] {
+                let at = c + at * w;
+                let pts = (0..8).map(|i| {
+                    let r = w * if i % 2 == 0 { size } else { size * 0.36 };
+                    let a = i as f32 * std::f32::consts::FRAC_PI_4;
+                    at + vec2(r * a.cos(), r * a.sin())
+                });
+                painter.add(Shape::Path(PathShape::closed_line(pts.collect(), PathStroke::new(stroke.width, color))));
+            }
+        }
         Icon::StarOutline => {
             let pts = star_points(c, w * 0.5, w * 0.22);
             painter.add(Shape::Path(PathShape::closed_line(pts, PathStroke::new(stroke.width, color))));
@@ -233,6 +245,7 @@ mod tests {
             Icon::Plus,
             Icon::Image,
             Icon::Cursor,
+            Icon::Generate,
         ];
         hp_app::testing::run_ui(&mut state, |ui, _| {
             for (i, icon) in icons.iter().enumerate() {

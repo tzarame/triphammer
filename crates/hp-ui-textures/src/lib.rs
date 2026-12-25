@@ -1,6 +1,7 @@
 pub mod browser;
 pub mod faces;
 pub mod folders;
+pub mod generate;
 pub mod grid;
 pub mod icons;
 pub mod import;
@@ -33,6 +34,7 @@ pub use tr::TR;
 
 pub fn register_translations() {
     hp_app::i18n::register(TR);
+    hp_app::i18n::register(generate::TR);
     hp_app::i18n::register(shader::tr::TR);
     hp_app::i18n::register(vtfedit::TR);
 }
@@ -42,6 +44,7 @@ pub struct TextureDialogs {
     replace: replace::ReplaceDialog,
     editor: matedit::MaterialEditor,
     import: import::ImportDialog,
+    generate: generate::GenerateDialog,
     shader: shader::ShaderEditor,
     vtf: vtfedit::VtfEditor,
 }
@@ -54,6 +57,7 @@ impl TextureDialogs {
     pub fn show(&mut self, ctx: &egui::Context, state: &mut AppState) {
         self.replace.show(ctx, state);
         self.editor.show(ctx, state);
+        self.generate.show(ctx, state);
         self.import.show(ctx, state);
         self.shader.show(ctx, state);
         self.vtf.show(ctx, state);

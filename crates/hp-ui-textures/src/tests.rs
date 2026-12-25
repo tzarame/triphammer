@@ -234,7 +234,7 @@ fn click(pos: egui::Pos2) -> Vec<egui::Event> {
 
 #[test]
 fn translation_table_is_clean() {
-    let problems = hp_app::i18n::lint_table(TR);
+    let problems = [hp_app::i18n::lint_table(TR), hp_app::i18n::lint_table(crate::generate::TR)].concat();
     assert!(problems.is_empty(), "{problems:#?}");
 }
 
@@ -249,7 +249,7 @@ fn no_collision_with_core_keys() {
 
 #[test]
 fn every_used_key_is_translated() {
-    let keys: HashSet<&str> = TR.iter().map(|(k, _, _)| *k).collect();
+    let keys: HashSet<&str> = TR.iter().chain(crate::generate::TR).map(|(k, _, _)| *k).collect();
     let core: HashSet<&str> = hp_app::strings::TR.iter().map(|(k, _, _)| *k).collect();
     let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
     let mut missing = Vec::new();

@@ -58,6 +58,7 @@ pub const TR: TrTable = &[
     ("menu.select_element", "Selection element", "Élément de sélection"),
     ("action.find_entities", "Find entities...", "Rechercher des entités..."),
     ("action.replace_textures", "Find and replace textures...", "Rechercher et remplacer des textures..."),
+    ("action.generate_texture", "Generate a texture...", "Générer une texture..."),
     ("action.properties", "Properties", "Propriétés"),
     ("action.command_palette", "Command palette...", "Palette de commandes..."),
     ("action.settings", "Options...", "Options..."),

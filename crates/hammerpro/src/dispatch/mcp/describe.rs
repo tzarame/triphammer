@@ -337,6 +337,7 @@ pub(super) fn describe(host: &mut dyn UiHost, ctx: &egui::Context, tree: Option<
         ("problems", ui.show_problems),
         ("find_entities", ui.show_find_entities),
         ("replace_textures", ui.show_replace_textures),
+        ("generate_texture", ui.show_generate_texture),
         ("map_properties", ui.show_map_properties),
         ("entity_report", ui.show_entity_report),
         ("map_info", ui.show_map_info),

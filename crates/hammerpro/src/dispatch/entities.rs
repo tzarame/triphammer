@@ -46,6 +46,7 @@ fn watch_fgd(app: &mut HammerProApp) {
 const HANDLED: &[Action] = &[
     Action::FindEntities,
     Action::ReplaceTextures,
+    Action::GenerateTexture,
     Action::EntityReport,
     Action::CopyKeyvalues,
     Action::PasteKeyvalues,
@@ -81,6 +82,7 @@ impl Package for Entities {
         match action {
             Action::FindEntities => app.state.ui.show_find_entities = true,
             Action::ReplaceTextures => app.state.ui.show_replace_textures = true,
+            Action::GenerateTexture => app.state.ui.show_generate_texture = true,
             Action::EntityReport => app.state.ui.show_entity_report = true,
             Action::CopyKeyvalues => {
                 hp_ui_entities::copy_keyvalues(ctx, &mut app.state);

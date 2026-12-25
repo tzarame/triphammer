@@ -1000,7 +1000,7 @@ impl TextureBrowser {
         }
     }
 
-    fn source_row(&mut self, ui: &mut egui::Ui, state: &AppState) {
+    fn source_row(&mut self, ui: &mut egui::Ui, state: &mut AppState) {
         let mut new_source = None;
         ui.horizontal(|ui| {
             let sources = [
@@ -1041,6 +1041,9 @@ impl TextureBrowser {
             let title = tf!("tex.folders.title", state.settings.game.custom_texture_dirs.len());
             if icon_toggle(ui, Icon::Folder, self.folders_open, &title).clicked() {
                 self.folders_open = !self.folders_open;
+            }
+            if icon_button(ui, Icon::Generate, t!("tex.generate.open")).clicked() {
+                state.ui.show_generate_texture = true;
             }
             let counts = (self.filtered.len(), self.list.list.len());
             if self.count_text.0 != counts || self.count_text.1 != hp_app::i18n::lang() {

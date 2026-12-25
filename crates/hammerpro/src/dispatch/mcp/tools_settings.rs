@@ -95,6 +95,7 @@ const READ_ONLY: &[&str] = &[
     "keybindings",
     "game",
     "mcp",
+    "generate",
     "compile.profiles",
     "compile.launch_game",
     "compile.launch_via_steam",

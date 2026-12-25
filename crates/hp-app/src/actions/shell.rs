@@ -34,6 +34,7 @@ action_list! { shell_actions {
     SelectElementFace => "select_element_face", Edit, EditSelectElement, sc(SHIFT, Key::Num3), Ready;
     FindEntities => "find_entities", Edit, EditFind, sc(CTRL_SHIFT, Key::F), Ready;
     ReplaceTextures => "replace_textures", Tools, ToolsTextures, sc(CTRL_SHIFT, Key::R), Ready;
+    GenerateTexture => "generate_texture", Tools, ToolsTextures, None, Ready;
     Properties => "properties", Edit, EditProperties, sc(ALT, Key::Enter), Ready;
     CommandPalette => "command_palette", Tools, ToolsApp, sc(CTRL, Key::P), Ready;
     Settings => "settings", Tools, ToolsApp, sc(CTRL, Key::Comma), Ready;

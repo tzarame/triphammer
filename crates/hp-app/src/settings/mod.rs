@@ -12,6 +12,7 @@ pub mod compilers;
 mod content;
 mod discord;
 mod entities;
+mod generate;
 mod grid;
 mod health;
 mod helpers;
@@ -51,6 +52,7 @@ pub use compilers::{CompilerProfile, CompilerStep, CompilerStepKind};
 pub use content::{ContentSettings, ReleaseMode};
 pub use discord::DiscordSettings;
 pub use entities::{BrowserSettings, EntitiesSettings, PathToolSettings};
+pub use generate::{GenerateSettings, ImageService};
 pub use grid::{
     GRID_COORD_LIMIT, GridMode, GridSettings, GridSpec, MAX_CUSTOM_GRIDS, MAX_MAJOR_EVERY, PerViewGrids, ViewGrid,
 };
@@ -166,6 +168,8 @@ pub struct Settings {
     #[serde(skip_serializing_if = "is_default")]
     pub mcp: McpSettings,
     #[serde(skip_serializing_if = "is_default")]
+    pub generate: GenerateSettings,
+    #[serde(skip_serializing_if = "is_default")]
     pub grid: GridSettings,
     #[serde(skip_serializing_if = "is_default")]
     pub discord: DiscordSettings,
@@ -219,6 +223,7 @@ impl Default for Settings {
             health: HealthSettings::default(),
             lab: LabSettings::default(),
             mcp: McpSettings::default(),
+            generate: GenerateSettings::default(),
             grid: GridSettings::default(),
             discord: DiscordSettings::default(),
             scan: ScanSettings::default(),
