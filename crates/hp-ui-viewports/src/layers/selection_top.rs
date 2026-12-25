@@ -13,7 +13,8 @@ pub(crate) fn layers() -> Vec<Box<dyn OverlayLayer>> {
     vec![Box::new(SelectionTopLayer::default())]
 }
 
-pub const MAX_SEGMENTS: usize = 40_000;
+// These lines are painted again every frame; past this the GPU selection colour alone marks the selection.
+pub const MAX_SEGMENTS: usize = 8_000;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 struct OutlineKey {
@@ -57,10 +58,12 @@ struct Segments {
 }
 
 impl Segments {
+    fn full(&self) -> bool {
+        self.list.len() > MAX_SEGMENTS
+    }
+
     fn push(&mut self, a: Pos2, b: Pos2) {
-        if self.list.len() >= MAX_SEGMENTS
-            || !(a.x.is_finite() && a.y.is_finite() && b.x.is_finite() && b.y.is_finite())
-        {
+        if self.full() || !(a.x.is_finite() && a.y.is_finite() && b.x.is_finite() && b.y.is_finite()) {
             return;
         }
         let seg = egui::Rect::from_two_pos(a, b);
@@ -98,6 +101,9 @@ pub fn outline_segments(state: &AppState, view: &ViewInfo) -> Vec<[Pos2; 2]> {
         for face in &node.geom.faces {
             segs.polygon(view, &face.vertices);
         }
+        if segs.full() {
+            return Vec::new();
+        }
     }
     for obj in objects {
         let ObjRef::Entity(id) = obj else { continue };
@@ -109,6 +115,9 @@ pub fn outline_segments(state: &AppState, view: &ViewInfo) -> Vec<[Pos2; 2]> {
         let c = b.corners();
         for (i, j) in [(0, 1), (2, 3), (4, 5), (6, 7), (0, 2), (1, 3), (4, 6), (5, 7), (0, 4), (1, 5), (2, 6), (3, 7)] {
             segs.polygon(view, &[c[i], c[j]]);
+        }
+        if segs.full() {
+            return Vec::new();
         }
     }
     segs.list
@@ -199,5 +208,24 @@ mod tests {
         assert_eq!(painted(&state, &layer, &view(ViewKind::Perspective)), 0);
         state.doc.set_selection(&[]);
         assert_eq!(painted(&state, &layer, &top), 0);
+    }
+
+    #[test]
+    fn a_huge_selection_keeps_only_the_gpu_highlight() {
+        let mut state = hp_app::testing::test_state();
+        let sides = hp_vmf::parse(hp_app::testing::TEST_VMF).unwrap().world.solids.remove(0).sides;
+        state.doc = hp_editor::Document::new_empty();
+        let ids: Vec<ObjRef> = (0..2_100)
+            .map(|i| {
+                let id = ObjRef::Solid(state.doc.create_solid(sides.clone(), hp_editor::Owner::World).unwrap());
+                state.doc.translate(&[id], DVec3::new(f64::from(i % 50) * 7.0, f64::from(i / 50) * 7.0, 0.0)).unwrap();
+                id
+            })
+            .collect();
+        let top = view(ViewKind::Top);
+        state.doc.set_selection(&ids[..100]);
+        assert!(!outline_segments(&state, &top).is_empty());
+        state.doc.set_selection(&ids);
+        assert!(outline_segments(&state, &top).is_empty());
     }
 }
