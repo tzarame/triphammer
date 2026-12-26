@@ -9,7 +9,6 @@ version = "2.5.2"
 edition = "2024"
 license = "MIT"
 authors = ["HammerPro contributors"]
-description = "HammerPro: a modern, fast level editor for Source engine maps (Garry's Mod first)."
 
 [workspace.dependencies]
 hp-kv = { path = "crates/hp-kv" }
@@ -30,7 +29,6 @@ hp-ragdoll = { path = "crates/hp-ragdoll" }
 hp-bsp = { path = "crates/hp-bsp" }
 hp-meshio = { path = "crates/hp-meshio" }
 hp-bspc = { path = "crates/hp-bspc" }
-hp-raytrace = { path = "crates/hp-raytrace" }
 hp-sched = { path = "crates/hp-sched" }
 
 glam = { version = "0.34", features = ["bytemuck"] }
@@ -58,7 +56,6 @@ wgpu = "30"
 eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "links", "wgpu", "wayland", "x11"] }
 egui = { version = "0.37", features = ["default_fonts", "monochrome_emoji_fonts"] }
 egui-wgpu = "0.37"
-egui_extras = { version = "0.37", features = ["image"] }
 rfd = "0.17"
 
 [profile.dev]

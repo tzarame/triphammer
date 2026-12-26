@@ -10,7 +10,6 @@ use crate::winding::Winding;
 
 pub const MAX_LIGHTMAP_DIM: f64 = 32.0;
 pub const MAX_LIGHTMAP_EXTENT: i32 = hp_bsp::limits::LIGHTMAP_EXTENT.max() as i32;
-pub const LUXEL_SLACK: f64 = 0.02;
 
 #[derive(Clone, Debug)]
 pub struct Face {

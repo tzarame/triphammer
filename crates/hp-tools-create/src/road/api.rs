@@ -50,20 +50,6 @@ pub fn load_road(doc: &Document, solid_or_entity: Id) -> Option<Result<LoadedRoa
     }))
 }
 
-pub fn load_roads(doc: &Document) -> Vec<LoadedRoad> {
-    list_roads(doc)
-        .into_iter()
-        .filter_map(|e| {
-            build_in_doc(doc, &e.meta, &e.record.ids).ok().map(|road| LoadedRoad {
-                uid: e.meta.uid,
-                solid_ids: e.record.ids,
-                owner: e.record.owner,
-                road,
-            })
-        })
-        .collect()
-}
-
 impl Road {
     pub fn meta(&self) -> &RoadMeta {
         &self.meta
@@ -75,10 +61,6 @@ impl Road {
 
     pub fn total_width(&self) -> f64 {
         self.half_width * 2.0
-    }
-
-    pub fn lane_area_width(&self) -> f64 {
-        self.lane_half_width * 2.0
     }
 
     pub fn shoulder_width(&self) -> f64 {
@@ -99,9 +81,5 @@ impl Road {
 
     pub fn flare_pieces(&self) -> Vec<&RoadPiece> {
         self.pieces_with(|r| matches!(r, PieceRole::Flare(_)))
-    }
-
-    pub fn surface_pieces(&self) -> Vec<&RoadPiece> {
-        self.pieces.iter().collect()
     }
 }

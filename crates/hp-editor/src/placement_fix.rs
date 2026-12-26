@@ -11,9 +11,6 @@ use crate::selection::ObjRef;
 
 pub const PLACEMENT_CODES: &[&str] = &["floating_object", "sunk_object", "overlapping_objects"];
 
-pub const ARG_WHAT: usize = 0;
-pub const ARG_DISTANCE: usize = 1;
-pub const ARG_OTHER: usize = 2;
 pub const ARG_MOVE: usize = 3;
 pub const ARG_CHAIN: usize = 4;
 pub const ARG_FINGERPRINT: usize = 5;

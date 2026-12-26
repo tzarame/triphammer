@@ -843,10 +843,6 @@ impl AssetManager {
         self.scene.upload_pending.len()
     }
 
-    pub fn upload_preparing(&self) -> bool {
-        self.scene.prep.is_some()
-    }
-
     pub fn set_progressive_upload(&mut self, on: bool) {
         self.scene.no_progressive = !on;
     }

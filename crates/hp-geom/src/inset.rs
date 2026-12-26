@@ -182,13 +182,6 @@ pub fn inset_corners(poly: &[DVec2], distance: f64) -> Option<(Vec<DVec2>, Vec<D
     Some((outer, inner))
 }
 
-pub fn inset_ring(vertices: &[DVec3], plane: &Plane, distance: f64) -> Option<Vec<[DVec3; 2]>> {
-    let frame = FaceFrame::new(plane);
-    let flat: Vec<DVec2> = vertices.iter().map(|v| frame.to_2d(*v)).collect();
-    let (outer, inner) = inset_corners(&flat, distance)?;
-    Some(outer.iter().zip(&inner).map(|(o, i)| [frame.to_3d(*o, 0.0), frame.to_3d(*i, 0.0)]).collect())
-}
-
 const MIN_VOLUME: f64 = 1e-3;
 
 struct Cut<'a> {

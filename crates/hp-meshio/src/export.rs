@@ -39,10 +39,6 @@ impl ExportFormat {
             _ => None,
         }
     }
-
-    pub fn from_path(path: &std::path::Path) -> Option<Self> {
-        Self::from_id(&path.extension()?.to_string_lossy())
-    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

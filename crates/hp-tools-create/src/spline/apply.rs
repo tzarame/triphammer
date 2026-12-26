@@ -30,10 +30,6 @@ pub fn set_finisher(f: Finisher) {
     let _ = FINISHER.set(f);
 }
 
-pub fn has_finisher() -> bool {
-    FINISHER.get().is_some()
-}
-
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Generated {
     pub applied: Applied,
@@ -182,8 +178,4 @@ pub fn generate_with(
     out.applied = applied;
     out.plan = plan;
     Ok(out)
-}
-
-pub fn save_only(state: &mut AppState, anchor: Id, meta: &SplineMeta) -> Result<(), SplineError> {
-    state.doc.transaction(UNDO_EDIT, |doc| store::save_meta(doc, anchor, meta)).map_err(SplineError::Store)
 }

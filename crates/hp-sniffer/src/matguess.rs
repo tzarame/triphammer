@@ -6,7 +6,6 @@ use crate::memmap::MemoryWorld;
 use crate::procmem::MemSource;
 use crate::unprotect::is_garbage_name;
 
-pub const MATERIAL_STRIDE: u64 = 0xe0;
 pub const MAX_SAME_REFLECTIVITY: usize = 4;
 pub const REFLECTIVITY_AT: u64 = 0xa8;
 

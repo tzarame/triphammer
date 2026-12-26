@@ -9,8 +9,8 @@ use memmap2::Mmap;
 
 use crate::error::GmaError;
 use crate::format::{self, Header, MAGIC, ParseError};
-use crate::index::{PathFilter, PathIndex, Paths, normalize_path};
 use crate::legacy;
+use hp_vpk::index::{PathFilter, PathIndex, Paths, normalize_path};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct GmaEntry {

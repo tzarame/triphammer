@@ -402,10 +402,6 @@ impl Scene {
         &self.extra_blocks
     }
 
-    pub fn text_format(&self) -> &TextFormat {
-        &self.format
-    }
-
     pub fn entity_solid_ids(&self, entity: Id) -> Vec<Id> {
         let Some(set) = self.entity_solids.get(&entity) else {
             return Vec::new();

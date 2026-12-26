@@ -82,10 +82,6 @@ impl BspEdit {
         self.replace_lump(lump::PAKFILE, zip)
     }
 
-    pub fn set_map_revision(&mut self, revision: i32) {
-        self.map_revision = revision;
-    }
-
     pub fn to_vec(&self) -> Result<Vec<u8>> {
         let mut out = Vec::with_capacity(self.src.len());
         self.write_into(&mut out)?;

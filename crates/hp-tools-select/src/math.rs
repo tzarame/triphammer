@@ -5,8 +5,6 @@ use hp_geom::ViewAxis;
 
 pub use hp_app::grid::AxisSnap;
 
-pub const ROTATE_SNAP_DEG: f64 = 15.0;
-
 pub fn view_axis(kind: ViewKind) -> Option<ViewAxis> {
     match kind {
         ViewKind::Top => Some(ViewAxis::Top),

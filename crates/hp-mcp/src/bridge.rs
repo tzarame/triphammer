@@ -32,10 +32,6 @@ impl BridgeOptions {
     }
 }
 
-pub fn run_stdio() -> i32 {
-    run_stdio_with(BridgeOptions::from_env())
-}
-
 pub fn run_stdio_with(options: BridgeOptions) -> i32 {
     let stdin = io::stdin();
     let stdout = io::stdout();

@@ -268,11 +268,6 @@ impl Progressive {
         self.baker.set_pacing(submit, share);
     }
 
-    pub fn set_gpu_share(&mut self, share: Option<f32>) {
-        self.rt.gpu_share = share;
-        self.baker.set_pacing(preview_submit_seconds(), share.unwrap_or(super::PREVIEW_AUTO_SHARE));
-    }
-
     pub fn finished(&self) -> bool {
         self.baker.finished()
     }

@@ -147,15 +147,6 @@ pub fn light_bsp_with(
     light_bsp_with_report(std::borrow::Cow::Borrowed(bsp), opts, models, log, &mut crate::stats::RadReport::default())
 }
 
-pub fn light_bsp_owned(
-    bsp: Vec<u8>,
-    opts: &RadOptions,
-    models: &dyn crate::props::ModelSource,
-    log: &mut dyn FnMut(&str),
-) -> Result<Vec<u8>, String> {
-    light_bsp_with_report(std::borrow::Cow::Owned(bsp), opts, models, log, &mut crate::stats::RadReport::default())
-}
-
 pub fn light_bsp_report(
     bsp: &[u8],
     opts: &RadOptions,

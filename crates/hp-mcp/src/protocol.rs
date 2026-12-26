@@ -10,7 +10,6 @@ pub mod codes {
     pub const INVALID_REQUEST: i64 = -32600;
     pub const METHOD_NOT_FOUND: i64 = -32601;
     pub const INVALID_PARAMS: i64 = -32602;
-    pub const INTERNAL_ERROR: i64 = -32603;
 }
 
 pub fn negotiate_version(requested: Option<&str>) -> &'static str {
@@ -275,10 +274,6 @@ impl Session {
 
     pub fn version(&self) -> &'static str {
         self.version.unwrap_or(LATEST_VERSION)
-    }
-
-    pub fn is_initialized(&self) -> bool {
-        self.version.is_some()
     }
 
     pub fn client_ready(&self) -> bool {

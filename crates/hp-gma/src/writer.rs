@@ -58,10 +58,6 @@ impl GmaWriter {
         GmaWriter { meta, author: "Author Name".to_owned(), entries: Vec::new() }
     }
 
-    pub fn set_author(&mut self, author: &str) {
-        self.author = author.chars().filter(|&c| c != '\0').collect();
-    }
-
     pub fn add(&mut self, name: &str, source: GmaSource) -> Result<(), RejectReason> {
         let key = check_name(name)?;
         if self.meta.is_ignored(&key) {

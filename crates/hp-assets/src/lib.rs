@@ -57,10 +57,6 @@ mod util;
 mod watcher;
 mod water;
 
-pub fn entity_render_object(id: hp_vmf::Id) -> u32 {
-    entities::entity_object(id)
-}
-
 mod helpers;
 mod instance_decor;
 mod instances;

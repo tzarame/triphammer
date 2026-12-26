@@ -95,10 +95,6 @@ impl Winding {
         true
     }
 
-    pub fn is_huge(&self) -> bool {
-        self.points.iter().any(|p| p.abs().max_element() > MAX_WORLD - 1.0)
-    }
-
     pub fn side_of(&self, plane: &MapPlane, eps: f64) -> Side {
         let (mut front, mut back) = (false, false);
         for p in &self.points {

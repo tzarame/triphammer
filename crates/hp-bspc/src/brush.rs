@@ -2,7 +2,7 @@ use glam::{DVec3, Vec3};
 
 use crate::materials::contents;
 use crate::planes::PlaneSet;
-use crate::winding::{ON_EPSILON, Winding};
+use crate::winding::Winding;
 
 #[derive(Clone, Debug)]
 pub struct BrushSide {
@@ -354,8 +354,6 @@ pub fn add_point_to_bounds(p: Vec3, lo: &mut Vec3, hi: &mut Vec3) {
 pub fn tiny(b: &MapBrush) -> bool {
     b.volume() < 1.0 || b.sides.iter().filter(|s| s.winding.as_ref().is_some_and(|w| !w.is_tiny())).count() < 3
 }
-
-pub const BRUSH_EPSILON: f64 = ON_EPSILON;
 
 fn snap_vector(v: Vec3) -> Vec3 {
     for i in 0..3 {

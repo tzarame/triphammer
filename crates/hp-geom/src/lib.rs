@@ -80,7 +80,7 @@ pub use hull::{
 };
 pub use inset::{
     InsetIssue, InsetParams, MAX_INSET, MIN_INSET, RegionRing, clean_polygon, face_inset, faces_inset, inset_corners,
-    inset_polygon, inset_ring, offset_region, region_rings, solids_inset,
+    inset_polygon, offset_region, region_rings, solids_inset,
 };
 pub use normal_extrude::{
     ExtrudeAxis, ExtrudeDirection, MIN_DIRECTION_DOT, NormalExtrudeFace, NormalExtrudeParams, NormalExtrudeResult,
@@ -98,7 +98,7 @@ pub use slope::{
     SlopeStats, incline_degrees, slope_band, slope_band_range, triangle_gradient, triangle_inclines,
     triangle_up_angles, up_angle_degrees,
 };
-pub use sweep::{SweepHit, SweepHull, sweep_box_solid, sweep_box_triangle};
+pub use sweep::{SweepHit, SweepHull, sweep_box_triangle};
 pub use terrain::{
     HeightGraph, HydraulicParams, MAX_ITERATIONS, MAX_OCTAVES, NoiseParams, ThermalParams, fractal_noise, perlin,
 };
@@ -112,9 +112,7 @@ pub use texture::{
     shift_texture, texel_bounds, texel_uv, texture_axes_valid, uv_lock, world_axes, wrap_texture,
 };
 pub use transform::{transform_sides, transform_solid, transform_solid_anchored, translate_sides, translate_solid};
-pub use util::{
-    plane_points_from_polygon, polygon_area_vector, polygon_center, polygon_normal, snap, snap_vec3, to_hammer_winding,
-};
+pub use util::{plane_points_from_polygon, polygon_area_vector, polygon_center, polygon_normal, snap, snap_vec3};
 
 pub const PLANE_EPS: f64 = 0.01;
 pub const CLIP_EPS: f64 = 0.001;

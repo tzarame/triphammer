@@ -101,10 +101,6 @@ impl HeightField {
         top * (1.0 - fy) + bottom * fy
     }
 
-    pub fn sample_linear_unit(&self, u: f64, v: f64) -> f64 {
-        self.sample_linear(u * (self.width - 1) as f64, v * (self.height - 1) as f64)
-    }
-
     pub fn resampled(&self, width: usize, height: usize) -> Self {
         let (width, height) = (width.max(1), height.max(1));
         let mut data = Vec::with_capacity(width * height);

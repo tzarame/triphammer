@@ -74,65 +74,6 @@ impl PreparedProp {
     }
 }
 
-pub fn prepare_prop(
-    fs: Option<&hp_fs::GameFs>,
-    mut geo: hp_editor::prop_export::PropGeometry,
-    model: &str,
-    lod: hp_app::settings::ModelLodSettings,
-    options: hp_editor::prop_export::PropOptions,
-    src_dir: &std::path::Path,
-    game_dir: &std::path::Path,
-) -> Result<PreparedProp, String> {
-    let options = options.clamped();
-    if options.physics && geo.pieces.is_empty() {
-        return Err(t!("propper.physics_empty").to_owned());
-    }
-    let failed = |e: std::io::Error| tf!("propper.write_failed", e.to_string());
-    let surface_prop =
-        fs.and_then(|fs| bake::dominant_surface_prop(fs, &geo.tris)).unwrap_or_else(|| "default".to_owned());
-    let folder = format!("models/{}", model.trim_matches('/'));
-    let mut baked = None;
-    if let Some(fs) = fs
-        && let Some(b) = bake::bake_blends(fs, &mut geo, &folder, &surface_prop)
-    {
-        for (path, bytes) in &b.files {
-            let p = game_dir.join(path);
-            if let Some(parent) = p.parent() {
-                std::fs::create_dir_all(parent).map_err(failed)?;
-            }
-            std::fs::write(&p, bytes).map_err(failed)?;
-        }
-        baked = Some((b.faces, b.size, b.bump));
-    }
-    let lods = prop_lods(&geo.tris, lod);
-    let export = geo.files_with_options(model, &surface_prop, &lods, options);
-    let stem = model.rsplit('/').next().unwrap_or("prop").to_owned();
-    std::fs::create_dir_all(src_dir).map_err(failed)?;
-    let qc = src_dir.join(format!("{stem}.qc"));
-    std::fs::write(src_dir.join(format!("{stem}_ref.smd")), &export.smd).map_err(failed)?;
-    if !export.phys_smd.is_empty() {
-        std::fs::write(src_dir.join(format!("{stem}_phys.smd")), &export.phys_smd).map_err(failed)?;
-    }
-    for (i, smd) in export.lod_smds.iter().enumerate() {
-        std::fs::write(src_dir.join(format!("{stem}_lod{}.smd", i + 1)), smd).map_err(failed)?;
-    }
-    std::fs::write(&qc, &export.qc).map_err(failed)?;
-    let mut lod_triangles = vec![export.triangles];
-    lod_triangles.extend(lods.iter().filter(|l| !l.tris.is_empty()).map(|l| l.tris.len()));
-    Ok(PreparedProp {
-        qc,
-        model: model.to_owned(),
-        origin: export.origin,
-        lod_triangles,
-        pieces: export.pieces,
-        surface_prop,
-        baked,
-        options,
-        game_dir: game_dir.to_path_buf(),
-        target: None,
-    })
-}
-
 pub fn prop_lod_plan(
     tris: &[hp_editor::prop_export::PropTri],
     lod: hp_app::settings::ModelLodSettings,

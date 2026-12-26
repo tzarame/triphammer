@@ -762,10 +762,6 @@ pub fn detect_games_in(libraries: &[PathBuf]) -> Vec<GameProfile> {
     out
 }
 
-pub fn detect_games() -> Vec<GameProfile> {
-    detect_games_in(&libraries())
-}
-
 pub fn game_catalogue_in(libraries: &[PathBuf]) -> Vec<GameProfile> {
     let mut out = detect_games_in(libraries);
     let missing: Vec<GameProfile> = KNOWN_GAMES

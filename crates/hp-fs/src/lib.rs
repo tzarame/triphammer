@@ -48,13 +48,13 @@ pub use error::FsError;
 pub use export::{ExportFailure, ExportReport, MountedFile, PackPlan, ResizedImage};
 pub use fs::{CustomReport, GameFs};
 pub use games::{
-    GMOD_ID, GameProfile, KNOWN_GAMES, KnownGame, LightingPasses, detect_games, game_catalogue, known_game,
-    refresh_games, resolve_game,
+    GMOD_ID, GameProfile, KNOWN_GAMES, KnownGame, LightingPasses, game_catalogue, known_game, refresh_games,
+    resolve_game,
 };
 pub use keywords::MaterialKeywords;
 pub use mount::{DeferredMount, MountOptions};
 pub use path::normalize_path;
 pub use progress::{MountProgress, MountSnapshot, MountStage};
-pub use scan::{ScanConfig, ScanStats, clear_index, configure as configure_scan, flush_index, scan_config, scan_stats};
+pub use scan::{ScanConfig, ScanStats, clear_index, configure as configure_scan, flush_index, scan_stats};
 pub use source::{SourceInfo, SourceKind, SourceMount, SourceMountKind, SourceOrigin};
 pub use texture::{CustomImageInfo, LoadedTexture};

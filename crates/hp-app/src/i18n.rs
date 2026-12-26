@@ -34,14 +34,6 @@ impl Lang {
             Lang::Ru => "ru",
         }
     }
-
-    pub fn from_system() -> Lang {
-        match sys_locale::get_locale() {
-            Some(l) if l.to_ascii_lowercase().starts_with("fr") => Lang::Fr,
-            Some(l) if l.to_ascii_lowercase().starts_with("ru") => Lang::Ru,
-            _ => Lang::En,
-        }
-    }
 }
 
 static CURRENT: AtomicU8 = AtomicU8::new(0);

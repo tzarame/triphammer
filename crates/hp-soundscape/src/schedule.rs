@@ -138,10 +138,6 @@ impl Client {
         self.now
     }
 
-    pub fn random_count(&self) -> usize {
-        self.randoms.len()
-    }
-
     pub fn clear(&mut self) {
         self.loops.clear();
         self.randoms.clear();

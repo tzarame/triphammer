@@ -928,18 +928,6 @@ impl Renderer {
         self.bump_3d_content();
     }
 
-    pub fn clear_lightmap_faces(&mut self, faces: &[u32]) {
-        for &i in faces {
-            if let Some(f) = self.lightmap.faces.get_mut(i as usize)
-                && f.gpu.flags & BAKED != 0
-            {
-                f.gpu.flags &= !(BAKED | BUMPED);
-                self.lightmap.mark(i);
-            }
-        }
-        self.flush_lightmap_faces();
-    }
-
     pub fn clear_lightmaps(&mut self) {
         self.clear_baked_lights();
         let objects: Vec<ObjectId> = self.lightmap.faces.iter().filter(|f| f.live).map(|f| f.object).collect();

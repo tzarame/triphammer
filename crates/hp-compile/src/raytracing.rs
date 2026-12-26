@@ -2,7 +2,6 @@ use serde::{Deserialize, Serialize};
 
 pub const RAYTRACING_FLAG: &str = "-raytracing";
 pub const LANG_FLAG: &str = "-rtlang";
-pub const QUALITIES: [&str; 4] = ["draft", "normal", "final", "optimal"];
 pub const DEVICES: [&str; 3] = ["auto", "gpu", "cpu"];
 
 pub const RT_FLAGS: &[(&str, bool)] = &[
@@ -55,10 +54,6 @@ pub fn gpu_share_args(share: Option<f32>) -> Vec<String> {
         .map(|v| vec![GPU_SHARE_FLAG.to_owned(), number(v.clamp(0.1, 1.0))])
         .unwrap_or_default()
 }
-
-pub const SHAFT_SOURCES: [&str; 2] = ["sun", "sun_and_spots"];
-
-pub const REFLECTION_MODES: [&str; 3] = ["auto", "on", "off"];
 
 pub const BSP_AUTO_CUBEMAPS: &str = "-rtautocubemaps";
 

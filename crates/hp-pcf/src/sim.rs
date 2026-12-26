@@ -2277,10 +2277,6 @@ impl Effect {
         self.drawable_sims().map(|s| (&**s.plan(), &s.particles[..], s.current_dt))
     }
 
-    pub fn systems_with_clock(&self) -> impl Iterator<Item = (&Plan, &[Particle], f32)> + '_ {
-        self.drawable_sims().map(|s| (&**s.plan(), &s.particles[..], s.time))
-    }
-
     pub fn particle_count(&self) -> usize {
         self.sims.iter().map(|(_, s)| s.particles.len()).sum()
     }

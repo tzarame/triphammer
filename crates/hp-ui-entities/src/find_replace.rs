@@ -66,6 +66,7 @@ pub(crate) fn field_label(field: &TextField) -> String {
 }
 
 impl FindReplace {
+    #[cfg(test)]
     pub fn set_find(&mut self, text: &str, replace: &str) {
         text.clone_into(&mut self.find);
         replace.clone_into(&mut self.replace);

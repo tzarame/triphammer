@@ -617,10 +617,6 @@ impl Session {
         self.state.as_ref().map_or(0, |s| s.touched.iter().filter(|t| **t).count())
     }
 
-    pub fn unsettled(&self) -> bool {
-        self.state.as_ref().is_some_and(|s| s.bounce_dirty || s.touched.iter().any(|t| *t))
-    }
-
     pub fn output_all(&self) -> Vec<FaceOut> {
         let Some(state) = self.state.as_ref() else { return Vec::new() };
         let faces = &self.scene.faces;
@@ -698,11 +694,6 @@ impl Session {
             + self.scene.src.bytes().len()
             + (self.scene.shadow.len() + self.scene.surf.len() + self.scene.blockers.len()) * 64
             + self.scene.faces.iter().map(|f| f.poly.len() * 40 + f.poly2.len() * 16 + 400).sum::<usize>()
-    }
-
-    pub fn release_lighting(&mut self) {
-        self.state = None;
-        self.gather = None;
     }
 
     pub fn forget_lighting(&mut self) {

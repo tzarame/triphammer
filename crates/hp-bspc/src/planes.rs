@@ -42,27 +42,6 @@ pub fn plane_type(n: DVec3) -> i32 {
     }
 }
 
-pub fn snap_normal(n: DVec3) -> DVec3 {
-    for i in 0..3 {
-        if (n[i] - 1.0).abs() < NORMAL_EPSILON {
-            let mut v = DVec3::ZERO;
-            v[i] = 1.0;
-            return v;
-        }
-        if (n[i] + 1.0).abs() < NORMAL_EPSILON {
-            let mut v = DVec3::ZERO;
-            v[i] = -1.0;
-            return v;
-        }
-    }
-    n
-}
-
-pub fn snap_dist(d: f64) -> f64 {
-    let r = d.round();
-    if (d - r).abs() < DIST_EPSILON { r } else { d }
-}
-
 pub fn snap_vector_f32(n: &mut Vec3) -> bool {
     for i in 0..3 {
         if f64::from((n[i] - 1.0).abs()) < NORMAL_EPSILON {

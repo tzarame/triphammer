@@ -10,8 +10,6 @@ pub const PANEL_SIZE: f64 = 12.0;
 
 pub const STOCK_GLASS: &str = "glass/glasswindowbreak070b";
 
-pub const CORNER_KEYS: [&str; 4] = ["upperleft", "upperright", "lowerleft", "lowerright"];
-
 const SIZE_EPS: f64 = 0.01;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

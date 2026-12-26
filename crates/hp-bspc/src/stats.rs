@@ -871,10 +871,6 @@ pub fn lighting_lines(bsp: &hp_bsp::Bsp, report: &RadReport) -> Vec<String> {
     out
 }
 
-pub fn limit_lines(bsp: &hp_bsp::Bsp) -> Vec<String> {
-    limit_lines_in(bsp, hp_bsp::limits::LimitSet::Gmod)
-}
-
 pub fn limit_lines_in(bsp: &hp_bsp::Bsp, limits: hp_bsp::limits::LimitSet) -> Vec<String> {
     let mut out = vec![GEOMETRY_HEADER.to_owned()];
     let mut v = View::read(bsp);

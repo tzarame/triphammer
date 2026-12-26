@@ -162,19 +162,6 @@ vulkan = [
 name = "wgpu_hal"
 path = "src/lib.rs"
 
-[[example]]
-name = "halmark"
-path = "examples/halmark/main.rs"
-
-[[example]]
-name = "raw-gles"
-path = "examples/raw-gles.rs"
-required-features = ["gles"]
-
-[[example]]
-name = "ray-traced-triangle"
-path = "examples/ray-traced-triangle/main.rs"
-
 [dependencies.arrayvec]
 version = "0.7.1"
 optional = true

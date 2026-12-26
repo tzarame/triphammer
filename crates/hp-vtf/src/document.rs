@@ -222,27 +222,6 @@ impl VtfDocument {
         Ok(())
     }
 
-    pub fn map_image(
-        &mut self,
-        frame: usize,
-        face: usize,
-        f: impl Fn(&RgbaImage) -> Result<RgbaImage, VtfError>,
-    ) -> Result<(), VtfError> {
-        self.check_editable()?;
-        let (w, h) = (self.width(), self.height());
-        let src = self
-            .image(frame, face)
-            .ok_or(VtfError::FrameOutOfRange { index: frame as u32, count: self.frames.len() as u32 })?;
-        let out = f(src)?;
-        if (out.width, out.height) != (w, h) {
-            return Err(VtfError::InvalidImage("the result must keep the size of the texture".into()));
-        }
-        self.frames[frame][face] = out;
-        self.pixels_dirty = true;
-        self.rebuild = true;
-        Ok(())
-    }
-
     pub fn replace_image(
         &mut self,
         frame: usize,

@@ -368,10 +368,6 @@ fn particle_uv_for(render: &Render, p: &hp_pcf::Particle, sheet: Option<&Sheet>)
     uv
 }
 
-pub fn particle_uv_blend(plan: &Plan, p: &hp_pcf::Particle, sheet: &Sheet) -> ([f32; 4], [f32; 4], f32) {
-    particle_uv_blend_for(&plan.render, p, sheet)
-}
-
 fn particle_uv_blend_for(render: &Render, p: &hp_pcf::Particle, sheet: &Sheet) -> ([f32; 4], [f32; 4], f32) {
     let total = sheet.sequence(p.sequence).map_or(0.0, |s| s.total);
     let (mut a, mut b, f) = sheet.frame_blend(p.sequence, render.sequence_cycle(p, total, false));

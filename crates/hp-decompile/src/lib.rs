@@ -18,13 +18,6 @@ use rayon::prelude::*;
 use crate::lumps::{Lumps, contents};
 use crate::solids::{BuiltSolid, IdGen};
 
-pub const LIMITS: &[&str] = &[
-    "func_instance contents are merged into the map",
-    "visgroups, groups, hidden objects and comments are not in compiled maps",
-    "hint, skip and origin brushes are removed by the compiler",
-    "brush faces keep their textures, but texture locks and smoothing groups are lost",
-];
-
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum DecompileError {

@@ -502,16 +502,6 @@ pub fn parse_overlay_with<S: MemSource + ?Sized>(
     })
 }
 
-pub fn parse_overlay<S: MemSource + ?Sized>(
-    src: &S,
-    rec: &[u8],
-    faces_addr: u64,
-    faces: usize,
-    texinfos: usize,
-) -> Option<MemOverlay> {
-    parse_overlay_with(src, rec, faces_addr, faces, texinfos, &LAYOUT_X64)
-}
-
 pub fn find_overlays<S: MemSource + ?Sized>(
     src: &S,
     opts: &ScanOptions,

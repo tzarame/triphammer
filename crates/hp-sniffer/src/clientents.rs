@@ -586,15 +586,6 @@ impl ClientCapture {
     }
 }
 
-pub fn classes_seen(observed: &[ClientEntity]) -> BTreeMap<String, usize> {
-    let mut m = BTreeMap::new();
-    for c in observed.iter().filter(|c| c.map_id >= 0) {
-        let key = if c.classname.is_empty() { format!("({})", c.cpp_class) } else { c.classname.clone() };
-        *m.entry(key).or_default() += 1;
-    }
-    m
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

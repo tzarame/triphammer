@@ -257,14 +257,4 @@ impl Scene {
         }
         Ok(())
     }
-
-    pub fn style_list(&self) -> Vec<u8> {
-        let mut out = vec![0u8];
-        for l in &self.lights {
-            if !out.contains(&l.style) {
-                out.push(l.style);
-            }
-        }
-        out
-    }
 }

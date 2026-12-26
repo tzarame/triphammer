@@ -506,12 +506,8 @@ impl DetailDesc {
     pub const MODE_ADDITIVE: u32 = 1;
     pub const MODE_DETAIL_OVER_BASE: u32 = 2;
     pub const MODE_FADE: u32 = 3;
-    pub const MODE_BASE_OVER_DETAIL: u32 = 4;
     pub const MODE_ADDITIVE_SELFILLUM: u32 = 5;
-    pub const MODE_ADDITIVE_SELFILLUM_THRESHOLD_FADE: u32 = 6;
-    pub const MODE_MOD2X_SELECT_TWO_PATTERNS: u32 = 7;
     pub const MODE_MULTIPLY: u32 = 8;
-    pub const MODE_MASK_BASE_BY_DETAIL_ALPHA: u32 = 9;
     pub const MODE_SSBUMP_BUMP: u32 = 10;
     pub const MODE_SSBUMP_NOBUMP: u32 = 11;
     pub const MODE_TWO_TEXTURE_LERP: u32 = 12;

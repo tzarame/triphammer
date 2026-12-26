@@ -335,13 +335,6 @@ pub fn seed_of_side(side_id: u32) -> u32 {
     side_id & 0xffff
 }
 
-pub fn generate_lump(surface: &DetailSurface, dict: &DetailDict, cap: usize) -> DetailLump {
-    match dict.find(&surface.type_name) {
-        Some(t) => detail_props::scatter(&surface.surface, t, surface.seed, cap, &|m| !m.trim().is_empty()),
-        None => DetailLump::default(),
-    }
-}
-
 pub fn material_detail_type(fs: &hp_fs::GameFs, material: &str) -> Option<String> {
     let key = hp_vmt::normalize_material_name(material);
     let m = fs.material(&key)?.resolve_fallbacks(hp_vmt::DEFAULT_DX_LEVEL, false);

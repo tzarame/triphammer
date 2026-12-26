@@ -7,6 +7,7 @@ license.workspace = true
 authors.workspace = true
 
 [dependencies]
+hp-vpk.workspace = true
 thiserror.workspace = true
 memmap2.workspace = true
 memchr.workspace = true

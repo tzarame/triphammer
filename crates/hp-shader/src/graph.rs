@@ -182,11 +182,6 @@ impl Graph {
         self.links.iter().find(|l| l.to == to && l.input == input)
     }
 
-    pub fn links_from(&self, from: u32, out: &str) -> impl Iterator<Item = &Link> {
-        let out = out.to_owned();
-        self.links.iter().filter(move |l| l.from == from && l.out == out)
-    }
-
     pub fn disconnect(&mut self, to: u32, input: &str) -> bool {
         let before = self.links.len();
         self.links.retain(|l| !(l.to == to && l.input == input));

@@ -115,10 +115,6 @@ pub struct CommandPalette {
 }
 
 impl CommandPalette {
-    pub fn result_labels(&self) -> Vec<&str> {
-        self.results.iter().filter_map(|&i| self.entries.get(i)).map(|e| e.label.as_str()).collect()
-    }
-
     pub fn recent_actions(&self) -> &[Action] {
         &self.mru
     }

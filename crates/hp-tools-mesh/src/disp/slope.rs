@@ -18,8 +18,6 @@ pub const UNDO_UNIFORM: &str = "Uniform displacement slope";
 pub const UNDO_PATH: &str = "Displacement slope along a path";
 pub const UNDO_SMOOTH: &str = "Smooth displacement slope";
 
-pub const PIVOT_NAMES: [&str; 3] = ["average", "lowest", "highest"];
-
 pub fn pivot_name(p: RampPivot) -> &'static str {
     match p {
         RampPivot::Average => "average",

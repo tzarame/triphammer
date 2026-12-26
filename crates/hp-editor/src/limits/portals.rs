@@ -530,27 +530,6 @@ impl BspVis {
         None
     }
 
-    pub fn reachable_areas(&self, from: u16, open: impl Fn(u16) -> bool) -> Vec<bool> {
-        let count = self.area_portals.len().max(self.area_count());
-        if self.area_portals.iter().all(Vec::is_empty) {
-            return vec![true; count];
-        }
-        let mut seen = vec![false; count];
-        let mut stack = vec![usize::from(from)];
-        while let Some(a) = stack.pop() {
-            if a >= seen.len() || seen[a] {
-                continue;
-            }
-            seen[a] = true;
-            for &(key, other) in self.area_portals.get(a).map(Vec::as_slice).unwrap_or(&[]) {
-                if open(key) && !seen.get(usize::from(other)).copied().unwrap_or(true) {
-                    stack.push(usize::from(other));
-                }
-            }
-        }
-        seen
-    }
-
     #[cfg(test)]
     pub(crate) fn for_tests(clusters: u32, vis: Vec<u8>) -> BspVis {
         BspVis { clusters, vis, ..BspVis::default() }

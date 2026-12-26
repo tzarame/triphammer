@@ -2,7 +2,8 @@ use std::path::{Path, PathBuf};
 
 use hp_app::AppState;
 
-use crate::matedit::{WriteOutcome, backup_path};
+#[cfg(test)]
+use crate::matedit::backup_path;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -100,29 +101,6 @@ pub fn target_for(state: &AppState, loc: &Located, dest: usize) -> Result<Target
     }
 }
 
-pub fn write_bytes_with_backup(path: &Path, data: &[u8]) -> std::io::Result<WriteOutcome> {
-    let existed = path.is_file();
-    let mut backup = None;
-    if existed {
-        let bak = backup_path(path);
-        if !bak.exists() {
-            std::fs::copy(path, &bak)?;
-            backup = Some(bak);
-        }
-    } else if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir)?;
-    }
-    let mut tmp = path.as_os_str().to_owned();
-    tmp.push(".tmp");
-    let tmp = PathBuf::from(tmp);
-    std::fs::write(&tmp, data)?;
-    if let Err(e) = std::fs::rename(&tmp, path) {
-        let _ = std::fs::remove_file(&tmp);
-        return Err(e);
-    }
-    Ok(WriteOutcome { backup, created: !existed })
-}
-
 pub fn refresh(state: &mut AppState, written: &Path, texture: &str, materials: &[String]) {
     if let Some(fs) = state.assets.fs() {
         let ids: Vec<u32> = fs
@@ -193,11 +171,11 @@ mod tests {
         let dir = std::env::temp_dir().join("hp-vtf-store-test");
         let _ = std::fs::remove_dir_all(&dir);
         let f = dir.join("sub").join("a.vtf");
-        let w = write_bytes_with_backup(&f, b"one").unwrap();
+        let w = crate::matedit::write_with_backup(&f, b"one").unwrap();
         assert!(w.created && w.backup.is_none());
-        let w = write_bytes_with_backup(&f, b"two").unwrap();
+        let w = crate::matedit::write_with_backup(&f, b"two").unwrap();
         assert!(!w.created && w.backup.is_some());
-        let w = write_bytes_with_backup(&f, b"three").unwrap();
+        let w = crate::matedit::write_with_backup(&f, b"three").unwrap();
         assert!(w.backup.is_none());
         assert_eq!(std::fs::read(backup_path(&f)).unwrap(), b"one");
         assert_eq!(std::fs::read(&f).unwrap(), b"three");

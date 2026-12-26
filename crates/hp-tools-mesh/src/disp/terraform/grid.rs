@@ -168,10 +168,6 @@ impl Grid {
         ((d.dot(self.t1) + self.half) / self.cell, (d.dot(self.t2) + self.half) / self.cell)
     }
 
-    pub fn center_xy(&self) -> f64 {
-        self.half / self.cell
-    }
-
     pub fn sample(&self, data: &[f64], x: f64, y: f64) -> Option<f64> {
         let max = (self.n - 1) as f64;
         if !x.is_finite() || !y.is_finite() || x < 0.0 || y < 0.0 || x > max || y > max {

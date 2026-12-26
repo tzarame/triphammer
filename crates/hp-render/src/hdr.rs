@@ -825,13 +825,6 @@ impl Renderer {
         }
     }
 
-    pub fn reset_tone(&mut self, view_id: u32) {
-        if let Some(v) = self.tone.views.get_mut(&view_id) {
-            v.scale = 1.0;
-            v.bins = None;
-        }
-    }
-
     pub(crate) fn forget_tone_view(&mut self, view_id: u32) {
         self.tone.views.remove(&view_id);
     }

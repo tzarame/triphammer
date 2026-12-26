@@ -4,7 +4,7 @@ use std::iter::FusedIterator;
 
 use hashbrown::{DefaultHashBuilder, HashTable};
 
-pub(crate) const MAX_PATH_LEN: usize = 1024;
+pub const MAX_PATH_LEN: usize = 1024;
 
 pub fn normalize_path(path: &str) -> Cow<'_, str> {
     if is_clean(path.as_bytes(), true) {
@@ -38,37 +38,45 @@ fn push_chars_normalized(out: &mut String, start: usize, s: &str) {
 }
 
 #[derive(Debug, Clone)]
-pub(crate) struct PathFilter {
+pub struct PathFilter {
     prefix: String,
     ext: Option<String>,
 }
 
 impl PathFilter {
-    pub(crate) fn new(prefix: &str, ext: Option<&str>) -> Self {
+    pub fn new(prefix: &str, ext: Option<&str>) -> Self {
         let prefix = normalize_path(prefix).trim_end_matches('/').to_owned();
         let ext = ext.map(|e| e.trim_start_matches('.').to_ascii_lowercase());
         Self { prefix, ext }
     }
 
-    pub(crate) fn ext(&self) -> Option<&str> {
+    #[inline]
+    pub fn matches_ext(&self, path: &str) -> bool {
+        match &self.ext {
+            None => true,
+            Some(ext) => extension_of(path) == ext.as_str(),
+        }
+    }
+
+    pub fn ext(&self) -> Option<&str> {
         self.ext.as_deref()
     }
 
     #[inline]
-    pub(crate) fn matches_prefix(&self, path: &str) -> bool {
+    pub fn matches_prefix(&self, path: &str) -> bool {
         self.prefix.is_empty()
             || (path.starts_with(self.prefix.as_str()) && path.as_bytes().get(self.prefix.len()) == Some(&b'/'))
     }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Added {
+pub enum Added {
     New(usize),
     Duplicate(usize),
     Rejected,
 }
 
-pub(crate) struct PathIndex {
+pub struct PathIndex {
     arena: String,
     ends: Vec<u32>,
     table: HashTable<u32>,
@@ -87,27 +95,27 @@ fn path_at<'a>(arena: &'a str, ends: &[u32], i: usize) -> &'a str {
 
 impl PathIndex {
     #[inline]
-    pub(crate) fn len(&self) -> usize {
+    pub fn len(&self) -> usize {
         self.ends.len()
     }
 
     #[inline]
-    pub(crate) fn path(&self, i: usize) -> &str {
+    pub fn path(&self, i: usize) -> &str {
         path_at(&self.arena, &self.ends, i)
     }
 
     #[inline]
-    pub(crate) fn find(&self, normalized: &str) -> Option<usize> {
+    pub fn find(&self, normalized: &str) -> Option<usize> {
         let hash = self.hasher.hash_one(normalized);
         self.table.find(hash, |&i| self.path(i as usize) == normalized).map(|&i| i as usize)
     }
 
-    pub(crate) fn iter(&self) -> Paths<'_> {
+    pub fn iter(&self) -> Paths<'_> {
         Paths { arena: &self.arena, ends: self.ends.iter(), start: 0 }
     }
 }
 
-pub(crate) struct PathIndexBuilder {
+pub struct PathIndexBuilder {
     arena: String,
     ends: Vec<u32>,
     table: HashTable<u32>,
@@ -116,7 +124,7 @@ pub(crate) struct PathIndexBuilder {
 }
 
 impl PathIndexBuilder {
-    pub(crate) fn with_capacity(paths: usize, bytes: usize) -> Self {
+    pub fn with_capacity(paths: usize, bytes: usize) -> Self {
         Self {
             arena: String::with_capacity(bytes),
             ends: Vec::with_capacity(paths),
@@ -127,7 +135,7 @@ impl PathIndexBuilder {
     }
 
     #[inline]
-    pub(crate) fn push(&mut self, component: &str) {
+    pub fn push(&mut self, component: &str) {
         let at_boundary = self.arena.len() == self.start || self.arena.ends_with('/');
         if is_clean(component.as_bytes(), at_boundary) {
             self.arena.push_str(component);
@@ -137,18 +145,18 @@ impl PathIndexBuilder {
     }
 
     #[inline]
-    pub(crate) fn push_slash(&mut self) {
+    pub fn push_slash(&mut self) {
         if self.arena.len() != self.start && !self.arena.ends_with('/') {
             self.arena.push('/');
         }
     }
 
     #[inline]
-    pub(crate) fn push_char(&mut self, c: char) {
+    pub fn push_char(&mut self, c: char) {
         self.arena.push(c);
     }
 
-    pub(crate) fn finish(&mut self) -> Added {
+    pub fn finish(&mut self) -> Added {
         let Self { arena, ends, table, hasher, start } = self;
         let path = arena.get(*start..).unwrap_or("");
         let end = u32::try_from(arena.len()).ok();
@@ -172,7 +180,7 @@ impl PathIndexBuilder {
         Added::New(index as usize)
     }
 
-    pub(crate) fn build(mut self) -> PathIndex {
+    pub fn build(mut self) -> PathIndex {
         self.arena.truncate(self.start);
         self.arena.shrink_to_fit();
         self.ends.shrink_to_fit();
@@ -208,9 +216,28 @@ impl<'a> Iterator for Paths<'a> {
 impl ExactSizeIterator for Paths<'_> {}
 impl FusedIterator for Paths<'_> {}
 
+pub fn extension_of(path: &str) -> &str {
+    let name_start = path.rfind('/').map_or(0, |i| i + 1);
+    let name = path.get(name_start..).unwrap_or("");
+    match name.rfind('.') {
+        Some(dot) => name.get(dot + 1..).unwrap_or(""),
+        None => "",
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn extension() {
+        assert_eq!(extension_of("materials/a.vmt"), "vmt");
+        assert_eq!(extension_of("a.b/c"), "");
+        assert_eq!(extension_of("a/b.tar.gz"), "gz");
+        assert_eq!(extension_of("noext"), "");
+        assert_eq!(extension_of("dir/.hidden"), "hidden");
+        assert_eq!(extension_of("trailing."), "");
+    }
 
     #[test]
     fn normalize_rules() {
@@ -228,6 +255,7 @@ mod tests {
     fn filter() {
         let f = PathFilter::new("Materials/", Some(".VMT"));
         assert_eq!(f.ext(), Some("vmt"));
+        assert!(f.matches_ext("materials/a/b.vmt") && !f.matches_ext("materials/a/b.vtf"));
         assert!(f.matches_prefix("materials/a/b.vmt"));
         assert!(!f.matches_prefix("materialsx/a.vmt"));
         assert!(!f.matches_prefix("materials"));
@@ -236,6 +264,7 @@ mod tests {
         assert!(all.matches_prefix("x"));
         let none = PathFilter::new("/", Some(""));
         assert_eq!(none.ext(), Some(""));
+        assert!(none.matches_ext("dir/file") && !none.matches_ext("dir/file.txt"));
         assert!(none.matches_prefix("anything"));
     }
 

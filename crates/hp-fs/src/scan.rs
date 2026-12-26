@@ -220,10 +220,6 @@ pub fn configure(config: ScanConfig) {
     g.config = config;
 }
 
-pub fn scan_config() -> ScanConfig {
-    global().read().config.clone()
-}
-
 pub fn clear_index() {
     global().read().cache.clear();
 }

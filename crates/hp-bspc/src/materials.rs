@@ -18,7 +18,6 @@ pub mod contents {
     pub const TESTFOGVOLUME: u32 = 0x100;
     pub const MASK_WATER: u32 = WATER | SLIME;
     pub const MASK_SOLID: u32 = SOLID | MOVEABLE | WINDOW | GRATE | 0x0200_0000;
-    pub const STRUCTURAL: u32 = SOLID | WINDOW | GRATE | WATER | SLIME;
 }
 
 pub mod surf {

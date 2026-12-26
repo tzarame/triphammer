@@ -38,10 +38,6 @@ impl MatFlag {
     pub fn bit(self) -> u8 {
         1 << (self as u8)
     }
-
-    pub fn of_info(self, info: &MaterialInfo) -> bool {
-        flag_bits_of_info(info) & self.bit() != 0
-    }
 }
 
 pub type FlagBits = u8;

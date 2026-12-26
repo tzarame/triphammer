@@ -1,8 +1,4 @@
-const WM: [[f32; 4]; 3] = [
-    [K_IVP2SRC, -0.0, -0.0, 0.0],
-    [0.0, -0.0, K_IVP2SRC, 0.0],
-    [-0.0, -K_IVP2SRC, 0.0, 0.0],
-];
+const WM: [[f32; 4]; 3] = [[K_IVP2SRC, -0.0, -0.0, 0.0], [0.0, -0.0, K_IVP2SRC, 0.0], [-0.0, -K_IVP2SRC, 0.0, 0.0]];
 
 fn trace_record(l: LedgeRef) -> TraceRecord {
     let mut kind = 0u8;
@@ -251,7 +247,12 @@ fn ledge_support(l: LedgeRef, rec: Option<&(u8, Vec<usize>, [u16; 8])>, dsrc: [f
         return point_tf(l.pt(v));
     }
     if l.n_tris() == 2 {
-        let pts = [simd_tf(l.pt(l.sp(0, 0))), simd_tf(l.pt(l.sp(0, 1))), simd_tf(l.pt(l.sp(0, 2))), simd_tf(l.pt(l.sp(0, 0)))];
+        let pts = [
+            simd_tf(l.pt(l.sp(0, 0))),
+            simd_tf(l.pt(l.sp(0, 1))),
+            simd_tf(l.pt(l.sp(0, 2))),
+            simd_tf(l.pt(l.sp(0, 0))),
+        ];
         return simd_support(&pts, dsrc);
     }
     let d = [dsrc[0], -dsrc[2], dsrc[1]];
@@ -284,14 +285,11 @@ fn extent_impl(s: &[u8], dir: [f32; 3]) -> [f32; 3] {
     res
 }
 
-pub fn collide_aabb(c: &[u8]) -> ([f32; 3], [f32; 3]) {
-    aabb_impl(surface_of(c))
-}
-
 fn aabb_impl(s: &[u8]) -> ([f32; 3], [f32; 3]) {
     let leaves = surface_ledges(s);
     let recs = records(s, &leaves);
-    let dirs: [[f32; 3]; 6] = [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
+    let dirs: [[f32; 3]; 6] =
+        [[-1.0, 0.0, 0.0], [0.0, -1.0, 0.0], [0.0, 0.0, -1.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]];
     let root = ri32(s, 32) as usize;
     if ri32(s, root) == 0 {
         let l = LedgeRef { b: s, o: leaves[0] };

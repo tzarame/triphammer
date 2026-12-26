@@ -7,7 +7,6 @@ use crate::materials::MaterialSource;
 use crate::texinfo::{TexInfo, TexInfos};
 
 pub const CLASS: &str = "info_overlay_transition";
-pub const RECORD_SIZE: usize = 1120;
 pub const MAX_FACES: usize = 256;
 const TRANSITION_BLOCK: &str = "overlaytransition";
 const DATA_BLOCK: &str = "overlaydata";

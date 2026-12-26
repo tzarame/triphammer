@@ -13,7 +13,6 @@ pub const INJECT_FILE: &str = "addon.txt";
 pub const MAX_FILE: u64 = 8 << 20;
 pub const MAX_ENTITIES: usize = 16_384;
 pub const MAX_COORD: f64 = 65_536.0;
-pub const SESSION_STALE_SECS: u64 = 10;
 
 pub const BLOCKED_CLASSES: &[&str] =
     &["point_servercommand", "point_clientcommand", "point_broadcastclientcommand", "lua_run"];

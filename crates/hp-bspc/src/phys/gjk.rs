@@ -375,7 +375,9 @@ impl<'a> GjkSup<'a> {
                 let d = [dsrc[0], -dsrc[2], dsrc[1]];
                 let s = match oct {
                     Some(o) => {
-                        let i = (if d[0] < 0.0 { 1 } else { 0 }) + (if d[1] < 0.0 { 2 } else { 0 }) + (if d[2] < 0.0 { 4 } else { 0 });
+                        let i = (if d[0] < 0.0 { 1 } else { 0 })
+                            + (if d[1] < 0.0 { 2 } else { 0 })
+                            + (if d[2] < 0.0 { 4 } else { 0 });
                         let s = o[i] as usize;
                         (s >> 2, s & 3)
                     }
@@ -410,7 +412,8 @@ fn gjk_ray_ledge(sup: &GjkSup, ray: &GjkRay, v: &mut [f32; 3], eps: f32) -> GjkO
         *v = [1.0, 0.0, 0.0];
     }
     let support = |d: [f32; 3]| -> [f32; 3] {
-        let ep = if d[1] * ray.delta[1] + d[0] * ray.delta[0] + d[2] * ray.delta[2] <= 0.0 { ray.start } else { ray.end };
+        let ep =
+            if d[1] * ray.delta[1] + d[0] * ray.delta[0] + d[2] * ray.delta[2] <= 0.0 { ray.start } else { ray.end };
         let w0 = [0.0f32 + ep[0], 0.0f32 + ep[1], 0.0f32 + ep[2]];
         let q = sup.support(neg3(d));
         sub3(w0, q)
@@ -498,7 +501,8 @@ fn gjk_ray_ledge(sup: &GjkSup, ray: &GjkRay, v: &mut [f32; 3], eps: f32) -> GjkO
         }
     }
     let f17 = -dyxz(best_d, ray.delta);
-    let ok = (f17 as f64) < -(eps as f64 * 0.1) || (f17 < f32::from_bits(0xb8d1b717) && (best as f64) < eps as f64 * 0.9);
+    let ok =
+        (f17 as f64) < -(eps as f64 * 0.1) || (f17 < f32::from_bits(0xb8d1b717) && (best as f64) < eps as f64 * 0.9);
     if !ok {
         return GjkOut::Miss;
     }
@@ -619,9 +623,17 @@ impl<'a> TraceCtx<'a> {
             if f5 < 1.0 {
                 ray.len = f5 * ray.len0;
                 let f6 = f5 * 0.5f32;
-                ray.end = [f5 * ray.delta[0] + ray.start[0], f5 * ray.delta[1] + ray.start[1], f5 * ray.delta[2] + ray.start[2]];
+                ray.end = [
+                    f5 * ray.delta[0] + ray.start[0],
+                    f5 * ray.delta[1] + ray.start[1],
+                    f5 * ray.delta[2] + ray.start[2],
+                ];
                 cull.klen = k * ray.len;
-                cull.mid = [f6 * cull.delta[0] + cull.start[0], f6 * cull.delta[1] + cull.start[1], f6 * cull.delta[2] + cull.start[2]];
+                cull.mid = [
+                    f6 * cull.delta[0] + cull.start[0],
+                    f6 * cull.delta[1] + cull.start[1],
+                    f6 * cull.delta[2] + cull.start[2],
+                ];
             }
             false
         };
@@ -684,8 +696,4 @@ impl<'a> TraceCtx<'a> {
         }
         frac < 1.0
     }
-}
-
-pub fn trace_ray_hit(s: &[u8], start: [f32; 3], end: [f32; 3]) -> bool {
-    TraceCtx::new(s).ray_hit(start, end)
 }

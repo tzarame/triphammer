@@ -38,7 +38,7 @@ pub fn backup_path(path: &Path) -> PathBuf {
     PathBuf::from(s)
 }
 
-pub fn write_with_backup(path: &Path, text: &str) -> std::io::Result<WriteOutcome> {
+pub fn write_with_backup(path: &Path, data: impl AsRef<[u8]>) -> std::io::Result<WriteOutcome> {
     let existed = path.is_file();
     let mut backup = None;
     if existed {
@@ -53,7 +53,7 @@ pub fn write_with_backup(path: &Path, text: &str) -> std::io::Result<WriteOutcom
     let mut tmp = path.as_os_str().to_owned();
     tmp.push(".tmp");
     let tmp = PathBuf::from(tmp);
-    std::fs::write(&tmp, text)?;
+    std::fs::write(&tmp, data)?;
     if let Err(e) = std::fs::rename(&tmp, path) {
         let _ = std::fs::remove_file(&tmp);
         return Err(e);

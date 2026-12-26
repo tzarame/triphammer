@@ -418,16 +418,6 @@ pub fn write(doc: &mut Document, spec: &WriteSpec<'_>) -> Result<Applied, StoreE
     Ok(applied)
 }
 
-pub fn retag_outputs(doc: &mut Document, uid: &str, objs: &[ObjRef]) -> Result<(), StoreError> {
-    for o in objs {
-        match *o {
-            ObjRef::Solid(id) => doc.edit_solid(id, |s| set_owner(&mut s.editor, Some(uid), None))?,
-            ObjRef::Entity(id) => doc.edit_entity(id, |e| set_owner(&mut e.editor, Some(uid), None))?,
-        };
-    }
-    Ok(())
-}
-
 pub fn save_meta(doc: &mut Document, anchor: Id, meta: &SplineMeta) -> Result<(), StoreError> {
     let uid = anchor_uid(doc, anchor).ok_or(StoreError::NotSpline)?;
     let (origin, rot) = anchor_frame(doc, anchor).ok_or(StoreError::NotSpline)?;

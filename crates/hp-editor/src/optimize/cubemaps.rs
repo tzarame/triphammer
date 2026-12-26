@@ -261,11 +261,7 @@ pub struct CubemapReport {
     pub revision: u64,
 }
 
-impl CubemapReport {
-    pub fn probe_index(&self, id: Id) -> Option<usize> {
-        self.probes.iter().position(|p| p.id == id)
-    }
-}
+impl CubemapReport {}
 
 fn atoi(s: &str) -> i32 {
     let s = s.trim_start();

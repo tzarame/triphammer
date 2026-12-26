@@ -290,22 +290,6 @@ pub fn edges_op(
     Ok(done)
 }
 
-pub fn align_edge(
-    state: &mut AppState,
-    face: FaceRef,
-    edge: usize,
-    axis: EdgeAxis,
-    fit: Option<f64>,
-    others: &[FaceRef],
-    tag: &str,
-) -> Result<usize, String> {
-    let op = match fit {
-        Some(n) => EdgeOp::Fit(axis, n),
-        None => EdgeOp::Align(axis),
-    };
-    edges_op(state, &[(face, edge)], others, op, tag)
-}
-
 pub fn vertex_origin(
     state: &mut AppState,
     face: FaceRef,

@@ -180,11 +180,6 @@ impl ImageFormat {
     }
 
     #[must_use]
-    pub const fn is_block_compressed(self) -> bool {
-        self.bc_format().is_some()
-    }
-
-    #[must_use]
     pub const fn bytes_per_pixel(self) -> Option<u32> {
         Some(match self {
             Self::I8 | Self::P8 | Self::A8 => 1,

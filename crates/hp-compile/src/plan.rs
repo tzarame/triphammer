@@ -297,7 +297,6 @@ pub enum CubemapMode {
 }
 
 pub const BUILD_CUBEMAPS_FLAG: &str = "-buildcubemaps";
-pub const NO_BUILD_CUBEMAPS_FLAG: &str = "-nobuildcubemaps";
 pub const PARALLAX_CUBEMAPS_FLAG: &str = "-parallaxcubemaps";
 pub const PARALLAX_DEPTH_FLAG: &str = "-parallaxdepth";
 pub const CUBEMAP_SIZE_FLAG: &str = "-cubemapsize";

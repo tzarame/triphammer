@@ -46,10 +46,6 @@ pub fn set_pause_minimized(on: bool) {
     PAUSE_MINIMIZED.store(on, Ordering::Relaxed);
 }
 
-pub fn take_stopped() -> bool {
-    STOPPED.swap(false, Ordering::AcqRel)
-}
-
 pub fn window_away() -> bool {
     PAUSE_MINIMIZED.load(Ordering::Relaxed)
         && crate::native_window::main_window_state().is_some_and(|(minimized, _)| minimized)

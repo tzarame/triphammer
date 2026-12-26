@@ -247,10 +247,6 @@ pub fn plan(opts: &ImportOptions, state: &AppState) -> Result<Plan, String> {
     Ok(Plan { field, setup, image, raw_range, described: src.described })
 }
 
-pub fn height_field(opts: &ImportOptions, state: &AppState) -> Result<HeightField, String> {
-    plan(opts, state).map(|p| p.field)
-}
-
 pub fn shape_field(mut field: HeightField, opts: &ImportOptions) -> HeightField {
     if opts.invert {
         field.invert();

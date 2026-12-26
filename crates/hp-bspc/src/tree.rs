@@ -700,10 +700,6 @@ impl Tree {
         n
     }
 
-    pub fn number_clusters(&mut self) -> i32 {
-        self.number_clusters_with(&[])
-    }
-
     pub fn number_clusters_with(&mut self, forced: &[Option<u32>]) -> i32 {
         let mut count = 0;
         let mut keyed: ahash::AHashMap<u32, i32> = ahash::AHashMap::new();

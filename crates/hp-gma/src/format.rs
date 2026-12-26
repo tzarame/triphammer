@@ -1,6 +1,6 @@
 use crate::archive::GmaEntry;
 use crate::error::GmaError;
-use crate::index::{Added, PathIndex, PathIndexBuilder};
+use hp_vpk::index::{Added, PathIndex, PathIndexBuilder};
 
 pub(crate) const MAGIC: &[u8; 4] = b"GMAD";
 pub(crate) const MAX_VERSION: u8 = 3;

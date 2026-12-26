@@ -4,7 +4,7 @@ use rayon::prelude::*;
 
 use crate::Id;
 use crate::document::Document;
-use crate::scene::{Owner, SolidNode};
+use crate::scene::SolidNode;
 use crate::selection::FaceRef;
 
 pub const DEFAULT_LIGHTMAP_SCALE: f64 = 16.0;
@@ -341,13 +341,6 @@ impl Document {
             }
         }
         out
-    }
-
-    pub fn solid_owner_class(&self, id: Id) -> Option<&str> {
-        match self.scene.solids.get(&id)?.owner {
-            Owner::World => None,
-            Owner::Entity(e) => self.scene.entities.get(&e).map(|n| n.entity.classname.as_str()),
-        }
     }
 }
 

@@ -449,10 +449,6 @@ impl SelectTool {
         true
     }
 
-    pub fn cancel_pending_box(&mut self) -> bool {
-        self.pending.take().is_some()
-    }
-
     pub fn set_pending_box(&mut self, view: usize, kind: ViewKind, a: DVec2, b: DVec2) -> bool {
         if kind.axes_2d().is_none() || !a.is_finite() || !b.is_finite() {
             return false;

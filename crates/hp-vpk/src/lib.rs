@@ -1,6 +1,8 @@
 mod archive;
 mod error;
-mod index;
+/// The index of the paths of an archive, shared with `hp-gma`.
+#[doc(hidden)]
+pub mod index;
 mod tree;
 
 pub use archive::{Entries, VpkArchive, VpkEntry};

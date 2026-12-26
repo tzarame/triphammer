@@ -322,14 +322,6 @@ pub fn read_u16s<S: MemSource + ?Sized>(src: &S, addr: u64, count: usize) -> Opt
     Some(raw.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect())
 }
 
-pub fn read_vecs<S: MemSource + ?Sized>(src: &S, addr: u64, count: usize) -> Option<Vec<[f32; 3]>> {
-    let raw = src.read_vec(addr, count * 12);
-    if raw.len() != count * 12 {
-        return None;
-    }
-    Some(raw.chunks_exact(12).map(|c| [f32_at(c, 0), f32_at(c, 4), f32_at(c, 8)]).collect())
-}
-
 pub fn plane_fit(faces: &[RenderFace], planes: &[[f32; 4]], vi: &[u16], verts: &[[f32; 3]], sample: usize) -> f64 {
     let step = (faces.len() / sample.max(1)).max(1);
     let mut ok = 0usize;

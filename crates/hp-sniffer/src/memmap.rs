@@ -68,18 +68,6 @@ fn f32_at(d: &[u8], at: usize) -> f32 {
     f32::from_le_bytes([d[at], d[at + 1], d[at + 2], d[at + 3]])
 }
 
-pub fn parse_bsp_leafs(data: &[u8]) -> Vec<CLeaf> {
-    data.chunks_exact(32)
-        .map(|c| CLeaf {
-            contents: i32_at(c, 0),
-            cluster: i16::from_le_bytes([c[4], c[5]]),
-            area_flags: u16_at(c, 6),
-            first_brush: u16_at(c, 24),
-            num_brushes: u16_at(c, 26),
-        })
-        .collect()
-}
-
 pub fn parse_leafs(data: &[u8]) -> Vec<CLeaf> {
     data.chunks_exact(LEAF_RECORD)
         .map(|c| CLeaf {

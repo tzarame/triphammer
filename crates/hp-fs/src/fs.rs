@@ -11,7 +11,7 @@ use crate::error::FsError;
 use crate::material::MaterialCache;
 use crate::mount::{
     DeferredMount, MountOptions, Opened, PlanItem, PlanKind, folder_name, game_folder_items, is_deferred, open_all_for,
-    open_item, plan_gmod, vpk_label,
+    open_item, plan_gmod,
 };
 use crate::path::normalize_path;
 use crate::progress::{MountProgress, MountStage};
@@ -394,36 +394,6 @@ impl GameFs {
         self.inner.warnings.lock().extend(warnings);
         ids.extend(self.insert(opened, Insert::Bottom));
         Ok(ids)
-    }
-
-    pub fn add_vpk(&self, path: &Path) -> Result<u32, FsError> {
-        if let Some(id) = self.mounted_ids(path, |d| matches!(d, SourceData::Vpk(_))).first() {
-            return Ok(*id);
-        }
-        let item = PlanItem {
-            kind: PlanKind::Vpk,
-            path: path.to_path_buf(),
-            label: vpk_label(path),
-            origin: SourceOrigin::Extra,
-            enabled: true,
-        };
-        let opened = open_item(item)?;
-        Ok(self.insert(vec![opened], Insert::Bottom).first().copied().unwrap_or_default())
-    }
-
-    pub fn add_gma(&self, path: &Path) -> Result<u32, FsError> {
-        if let Some(id) = self.mounted_ids(path, |d| matches!(d, SourceData::Gma(_))).first() {
-            return Ok(*id);
-        }
-        let item = PlanItem {
-            kind: PlanKind::Gma { label_prefix: "Addon" },
-            path: path.to_path_buf(),
-            label: folder_name(path),
-            origin: SourceOrigin::Extra,
-            enabled: true,
-        };
-        let opened = open_item(item)?;
-        Ok(self.insert(vec![opened], Insert::Bottom).first().copied().unwrap_or_default())
     }
 
     pub fn remove_source(&self, id: u32) -> bool {

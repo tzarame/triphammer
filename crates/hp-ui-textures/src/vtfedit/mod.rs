@@ -706,7 +706,8 @@ impl VtfEditor {
         let spawned = std::thread::Builder::new().name("hp-vtf-save".into()).spawn(move || {
             let result = (|| {
                 let bytes = doc.to_bytes().map_err(|e| e.to_string())?;
-                let outcome = store::write_bytes_with_backup(&worker_target.path, &bytes).map_err(|e| e.to_string())?;
+                let outcome =
+                    crate::matedit::write_with_backup(&worker_target.path, &bytes).map_err(|e| e.to_string())?;
                 let material = match plan {
                     None => Ok(None),
                     Some(mut plan) => {

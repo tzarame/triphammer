@@ -59,11 +59,6 @@ pub fn from_id(id: &str) -> Option<u32> {
 }
 
 #[must_use]
-pub fn id_of(bit: u32) -> Option<&'static str> {
-    NAMED.iter().find(|(b, _)| *b == bit).map(|(_, n)| *n)
-}
-
-#[must_use]
 pub fn names(flags: u32) -> Vec<&'static str> {
     NAMED.iter().filter(|(b, _)| flags & b != 0).map(|(_, n)| *n).collect()
 }

@@ -9,7 +9,6 @@ use crate::portals::Portals;
 use crate::texinfo::TexInfos;
 use crate::tree::Tree;
 
-pub const BSP_VERSION: i32 = 20;
 pub const LEAF_FLAGS_SKY: u16 = 0x01;
 pub const LEAF_FLAGS_SKY2D: u16 = 0x04;
 pub const LEAF_FLAGS_RADIAL: u16 = 0x02;

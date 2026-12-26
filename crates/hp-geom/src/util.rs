@@ -87,10 +87,6 @@ pub fn polygon_center(poly: &[DVec3]) -> DVec3 {
     poly.iter().copied().sum::<DVec3>() / poly.len() as f64
 }
 
-pub fn to_hammer_winding(poly: &[DVec3]) -> Vec<DVec3> {
-    poly.iter().rev().copied().collect()
-}
-
 pub fn plane_points_from_polygon(poly: &[DVec3]) -> Option<[DVec3; 3]> {
     let (&p0, rest) = poly.split_first()?;
     if rest.len() < 2 {

@@ -129,10 +129,6 @@ pub fn sweep_box_triangle(start: DVec3, end: DVec3, half: DVec3, triangle: [DVec
     )
 }
 
-pub fn sweep_box_solid(start: DVec3, end: DVec3, half: DVec3, solid: &SolidGeom) -> Option<SweepHit> {
-    SweepHull::new(solid).trace(start, end, half)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

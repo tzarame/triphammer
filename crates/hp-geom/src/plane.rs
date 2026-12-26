@@ -1,8 +1,8 @@
 use glam::DVec3;
 use hp_vmf::Side;
 
+use crate::PLANE_EPS;
 use crate::util::clean_coord;
-use crate::{PLANE_EPS, Ray};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum PlaneSide {
@@ -99,15 +99,6 @@ impl Plane {
 
     pub fn approx_eq(&self, other: &Plane, normal_eps: f64, dist_eps: f64) -> bool {
         (self.normal - other.normal).abs().max_element() <= normal_eps && (self.dist - other.dist).abs() <= dist_eps
-    }
-
-    pub fn intersect_ray(&self, ray: &Ray) -> Option<f64> {
-        let denom = self.normal.dot(ray.dir);
-        if denom.abs() < 1e-15 {
-            return None;
-        }
-        let t = -self.distance(ray.origin) / denom;
-        t.is_finite().then_some(t)
     }
 
     pub fn intersect_three(a: &Plane, b: &Plane, c: &Plane) -> Option<DVec3> {

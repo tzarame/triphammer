@@ -39,10 +39,6 @@ pub fn clean_grid_name(name: &str) -> String {
 }
 
 impl Document {
-    pub fn own_object_grid(&self, obj: ObjRef) -> Option<&str> {
-        self.scene.editor_info(obj).and_then(editor_grid)
-    }
-
     pub fn group_grid(&self, group: Id) -> Option<&str> {
         self.scene.groups.get(&group).and_then(|g| editor_grid(&g.group.editor))
     }

@@ -677,8 +677,8 @@ fn edit_vtf(state: &mut AppState, a: &Args<'_>) -> R<Outcome> {
             if dry {
                 return Ok((out, None));
             }
-            let written =
-                store::write_bytes_with_backup(&t.path, &bytes).map_err(|e| format!("{}: {e}", t.path.display()))?;
+            let written = hp_ui_textures::matedit::write_with_backup(&t.path, &bytes)
+                .map_err(|e| format!("{}: {e}", t.path.display()))?;
             out["backup"] = json!(written.backup.as_ref().map(|b| b.display().to_string()));
             let mut vmt_made = false;
             if create_material && !t.name.is_empty() {

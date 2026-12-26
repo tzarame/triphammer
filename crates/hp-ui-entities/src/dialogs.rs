@@ -330,10 +330,6 @@ impl EntityDialogs {
         &mut self.particles
     }
 
-    pub fn set_find_replace(&mut self, find: &str, replace: &str) {
-        self.find_replace.set_find(find, replace);
-    }
-
     pub fn show(&mut self, ctx: &egui::Context, state: &mut AppState) {
         self.show_with_fgd(ctx, state, None);
     }

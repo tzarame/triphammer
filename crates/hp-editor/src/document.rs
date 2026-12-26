@@ -1231,10 +1231,6 @@ impl Document {
         std::mem::take(&mut self.history.selection_restored)
     }
 
-    pub fn undo_is_selection_step(&self) -> bool {
-        self.history.undo.back().is_some_and(|e| e.selection_only)
-    }
-
     fn note_selection_change(&mut self, before: Option<SelSnap>) {
         let h = &mut self.history;
         let top_selection_only = h.undo.back().map(|e| e.selection_only);

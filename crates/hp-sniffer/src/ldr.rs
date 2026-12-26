@@ -3,7 +3,6 @@ use hp_bsp::Bsp;
 use crate::hubdata::HubData;
 
 pub const LDR_SLOTS: [usize; 5] = [7, 8, 15, 52, 56];
-pub const HDR_SLOTS: [usize; 5] = [58, 53, 54, 51, 55];
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct LdrSummary {

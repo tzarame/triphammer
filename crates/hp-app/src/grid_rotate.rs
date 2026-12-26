@@ -6,8 +6,6 @@ use crate::settings::ViewGrid;
 use crate::state::AppState;
 use crate::view::ViewKind;
 
-pub const ALIGN_QUICK_ANGLE: f64 = 45.0;
-
 fn tidy_angle(v: f64) -> f64 {
     let r = (v * 1e6).round() / 1e6;
     r + 0.0

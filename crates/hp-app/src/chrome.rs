@@ -399,10 +399,6 @@ impl Chrome {
         &self.geom
     }
 
-    pub fn is_native(&self) -> bool {
-        self.spec.native
-    }
-
     fn paint_window(&self, ui: &Ui) {
         let g = &self.geom;
         let c = colors(self.focused);

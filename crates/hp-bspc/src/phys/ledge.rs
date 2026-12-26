@@ -746,14 +746,6 @@ pub fn convex_from_planes(planes: &[[f32; 4]], merge: f32, qhull: &mut QhullFn) 
     pointsoup_to_ledge(&halfspace_corners(&hs, IVP_SCALE * merge), qhull)
 }
 
-pub fn planes_corners(planes: &[[f32; 4]], merge: f32) -> Vec<[f32; 3]> {
-    let mut hs: Vec<[f32; 4]> = Vec::with_capacity(planes.len());
-    for p in planes {
-        add_halfspace(&mut hs, [-p[0], p[2], -p[1], -((-p[3]) * IVP_SCALE)]);
-    }
-    halfspace_corners(&hs, IVP_SCALE * merge)
-}
-
 fn add_halfspace(list: &mut Vec<[f32; 4]>, h: [f32; 4]) {
     let thr = f32::from_bits(0x3f7f_f972);
     let mut remove: Vec<usize> = Vec::new();

@@ -289,10 +289,6 @@ impl Action {
         Action::DECLARED.iter().copied().find(|a| a.id() == id)
     }
 
-    pub fn is_plain_key_shortcut(sc: &KeyboardShortcut) -> bool {
-        !sc.modifiers.command && !sc.modifiers.ctrl && !sc.modifiers.alt
-    }
-
     pub fn repeats(self) -> bool {
         REPEATS.iter().any(|list| list.contains(&self))
     }

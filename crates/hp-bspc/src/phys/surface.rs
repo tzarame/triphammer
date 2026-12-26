@@ -881,20 +881,6 @@ fn ledge_volume(l: LedgeRef) -> f32 {
     v
 }
 
-fn ledge_area(l: LedgeRef) -> f32 {
-    let mut s = 0f32;
-    for t in 0..l.n_tris() {
-        let a = to_src(l.pt(l.sp(t, 0)));
-        let b = to_src(l.pt(l.sp(t, 1)));
-        let c = to_src(l.pt(l.sp(t, 2)));
-        let f1 = (c[0] - a[0]) * (b[2] - a[2]) - (c[2] - a[2]) * (b[0] - a[0]);
-        let f2 = (c[2] - a[2]) * (b[1] - a[1]) - (c[1] - a[1]) * (b[2] - a[2]);
-        let f3 = (c[1] - a[1]) * (b[0] - a[0]) - (c[0] - a[0]) * (b[1] - a[1]);
-        s += (f1 * f1 + f2 * f2 + f3 * f3).sqrt() * 0.5f32;
-    }
-    s
-}
-
 pub fn collide_volume(c: &[u8]) -> f32 {
     let s = surface_of(c);
     let mut v = 0f32;
@@ -904,23 +890,8 @@ pub fn collide_volume(c: &[u8]) -> f32 {
     v
 }
 
-pub fn collide_surface_area(c: &[u8]) -> f32 {
-    let s = surface_of(c);
-    let mut v = 0f32;
-    for o in surface_ledges(s) {
-        v += ledge_area(LedgeRef { b: s, o });
-    }
-    v
-}
-
 pub fn convex_volume(ledge: &[u8]) -> f32 {
     ledge_volume(LedgeRef { b: ledge, o: 0 })
-}
-
-pub fn collide_mass_center(c: &[u8]) -> [f32; 3] {
-    let s = surface_of(c);
-    let m = [rf32(s, 0), rf32(s, 4), rf32(s, 8)];
-    to_src(m)
 }
 
 pub fn collide_extent(c: &[u8], dir: [f32; 3]) -> [f32; 3] {

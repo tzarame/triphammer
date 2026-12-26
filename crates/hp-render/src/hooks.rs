@@ -39,12 +39,4 @@ impl<'a> HookContext<'a> {
     pub fn queue(&self) -> &'a wgpu::Queue {
         &self.renderer.queue
     }
-
-    pub fn color_format(&self) -> wgpu::TextureFormat {
-        crate::pipelines::COLOR_FORMAT
-    }
-
-    pub fn depth_format(&self) -> wgpu::TextureFormat {
-        crate::pipelines::DEPTH_FORMAT
-    }
 }

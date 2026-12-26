@@ -9,7 +9,6 @@ use crate::error::{BspError, Result};
 use crate::lzma;
 
 pub const METHOD_STORED: u16 = 0;
-pub const METHOD_DEFLATE: u16 = 8;
 pub const METHOD_LZMA: u16 = 14;
 
 const SIG_LOCAL: u32 = 0x0403_4b50;
@@ -70,10 +69,6 @@ pub struct PakEntry {
 }
 
 impl PakEntry {
-    pub fn engine_readable(&self) -> bool {
-        matches!(self.method, METHOD_STORED | METHOD_LZMA)
-    }
-
     pub fn is_compressed(&self) -> bool {
         self.method != METHOD_STORED
     }

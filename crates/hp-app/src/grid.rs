@@ -225,10 +225,6 @@ impl GridFrame {
         tool_grid(self.nominal())
     }
 
-    pub fn tool_step_along(&self, k: usize) -> f64 {
-        tool_grid(self.step_along(k))
-    }
-
     pub fn plane_step(&self, normal: DVec3) -> f64 {
         let Some(n) = normal.try_normalize() else { return self.tool_nominal() };
         let cols = [self.axes.x_axis, self.axes.y_axis, self.axes.z_axis];

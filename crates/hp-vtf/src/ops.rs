@@ -72,11 +72,6 @@ pub fn nearest_power_of_two(v: u32) -> u32 {
     if down > 0 && v - down < up - v { down } else { up }
 }
 
-#[must_use]
-pub fn is_pow2(v: u32) -> bool {
-    v.is_power_of_two()
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Hash)]
 pub enum HeightSource {
     #[default]

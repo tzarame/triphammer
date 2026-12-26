@@ -8,7 +8,6 @@ pub const MAX_TRACE: f32 = 56_755.84;
 pub const ACC: usize = MAX_PASSES * MAX_SLOTS * MAX_NORMALS;
 pub const SURFACE_EPSILON: f32 = 0.031_25;
 pub const BOUNCE_OFFSET: f32 = 0.125;
-pub const MAX_CROSSINGS: u32 = 8;
 pub const DIM_POINT: u32 = 0;
 pub const DIM_SKY: u32 = 1;
 pub const DIM_AO: u32 = 2;

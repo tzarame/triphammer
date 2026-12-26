@@ -1,4 +1,4 @@
-use glam::{DVec2, DVec3};
+use glam::DVec2;
 use hp_app::ViewKind;
 use hp_geom::{GeomError, hull_solid};
 use hp_vmf::Side;
@@ -310,21 +310,6 @@ pub fn layout_centers_capped(
         return Err(CurveError::OutOfRange);
     }
     Ok(CurveLayout { centers, quads, folded, length })
-}
-
-pub fn quad_corners(kind: ViewKind, quad: &[DVec2; 4], depth: (f64, f64)) -> [DVec3; 8] {
-    let at = |p: DVec2, d: f64| kind.from_2d(p, d);
-    let [a, b, c, e] = *quad;
-    [
-        at(a, depth.0),
-        at(b, depth.0),
-        at(e, depth.0),
-        at(c, depth.0),
-        at(a, depth.1),
-        at(b, depth.1),
-        at(e, depth.1),
-        at(c, depth.1),
-    ]
 }
 
 pub fn is_convex_quad(quad: &[DVec2; 4]) -> bool {

@@ -8,12 +8,10 @@ use hp_vmf::{Entity, Group, Map, Solid};
 
 pub const INSTANCE_CLASS: &str = "func_instance";
 pub const PARMS_CLASS: &str = "func_instance_parms";
-pub const IO_PROXY_CLASS: &str = "func_instance_io_proxy";
 pub const MAX_DEPTH: usize = 16;
 pub const MAX_PIECES: usize = 20_000;
 pub const MAX_VALUE_LEN: usize = 8192;
 pub const REPLACE_PREFIX: &str = "replace";
-pub const PARM_SLOTS: usize = 10;
 
 pub fn is_instance(e: &Entity) -> bool {
     e.classname.trim().eq_ignore_ascii_case(INSTANCE_CLASS)

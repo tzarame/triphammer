@@ -19,16 +19,6 @@ pub fn qhull_ivp_joggle(points: &[[f64; 3]], joggle: f64) -> Result<Vec<QhFacet>
     run(points, Opts { joggle: Some(j), distround: 1.0e-18 })
 }
 
-pub fn ivp_joggle_sequence(n: usize) -> Vec<f64> {
-    let mut v = Vec::with_capacity(n);
-    let mut j = 1.0e-12f32 as f64;
-    for _ in 0..n {
-        v.push(j);
-        j = j * (1.2f32 as f64) + (1.2e-12f32 as f64);
-    }
-    v
-}
-
 pub fn format_g(x: f64) -> String {
     if x == 0.0 {
         return "0".to_string();
@@ -85,10 +75,6 @@ const ERR_PREC: i32 = 3;
 const ERR_QHULL: i32 = 5;
 
 const QH_HASHFACTOR: i32 = 2;
-const QH_JOGGLEMAXRETRY: i32 = 100;
-const QH_JOGGLERETRY: i32 = 2;
-const QH_JOGGLEINCREASE: f64 = 10.0;
-const QH_JOGGLEMAXINCREASE: f64 = 1e-2;
 const QH_DIMMERGEVERTEX: usize = 6;
 const QH_DIMREDUCEBUILD: usize = 5;
 const QH_BESTCENTRUM: usize = 20;
@@ -343,29 +329,6 @@ fn setnew_delnthsorted(s: &[u32], size: usize, nth: usize, prepend: usize) -> Ve
     v.extend_from_slice(&s[..nth]);
     v.extend_from_slice(&s[nth + 1..size]);
     v
-}
-
-fn setequal_skip(a: &[u32], skip_a: usize, b: &[u32], skip_b: usize) -> bool {
-    let (mut ia, mut ib) = (0usize, 0usize);
-    loop {
-        if ia == skip_a {
-            ia += 1;
-        }
-        if ib == skip_b {
-            ib += 1;
-        }
-        let ea = set_get(a, ia);
-        if ea == NONE {
-            break;
-        }
-        let eb = set_get(b, ib);
-        ia += 1;
-        ib += 1;
-        if ea != eb {
-            return false;
-        }
-    }
-    set_get(b, ib) == NONE
 }
 
 fn setequal_except(a: &[u32], skipelem_a: u32, b: &[u32], mut skipelem_b: u32) -> bool {
@@ -5411,31 +5374,4 @@ mod tests {
         assert_eq!(format_g(123456.7), "123457");
         assert_eq!(format_g(1234567.0), "1.23457E+06");
     }
-}
-
-#[doc(hidden)]
-pub fn msvc_qsort_test(keys: &[f64], mode: u32) -> Vec<u32> {
-    let mut a: Vec<u32> = (0..keys.len() as u32).collect();
-    if mode == 0 {
-        msvc_qsort(&mut a, &mut |x, y| if keys[x as usize] > keys[y as usize] { 1 } else { -1 });
-    } else {
-        msvc_qsort(&mut a, &mut |x, y| keys[x as usize] as i32 - keys[y as usize] as i32);
-    }
-    a
-}
-
-pub fn qhull_ivp_retry(points: &[[f64; 3]], max_joggles: usize) -> Result<(Vec<QhFacet>, usize), i32> {
-    let mut rc = match qhull_ivp(points) {
-        Ok(f) => return Ok((f, 0)),
-        Err(e) => e,
-    };
-    let mut j = 1.0e-12f32 as f64;
-    for k in 0..max_joggles {
-        match qhull_ivp_joggle(points, j) {
-            Ok(f) => return Ok((f, k + 1)),
-            Err(e) => rc = e,
-        }
-        j = j * (1.2f32 as f64) + (1.2e-12f32 as f64);
-    }
-    Err(rc)
 }

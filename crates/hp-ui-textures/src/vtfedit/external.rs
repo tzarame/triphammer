@@ -72,7 +72,7 @@ impl Session {
         if self.is_in_place() {
             return Ok(false);
         }
-        super::store::write_bytes_with_backup(&self.dest, &data).map_err(|e| e.to_string())?;
+        crate::matedit::write_with_backup(&self.dest, &data).map_err(|e| e.to_string())?;
         Ok(true)
     }
 }

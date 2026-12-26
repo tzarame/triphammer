@@ -114,10 +114,6 @@ impl Renderer {
         cc.zone = lut.map(|data| upload_lut(&self.device, &self.queue, data));
         self.bump_3d_content();
     }
-
-    pub fn has_color_zone(&self) -> bool {
-        self.lightmap.color.zone.is_some()
-    }
 }
 
 struct Source {
