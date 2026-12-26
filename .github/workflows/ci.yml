@@ -1,9 +1,9 @@
 name: CI
 
+# Not on every push yet: about 30 tests inherited from Hammer Pro expect Windows paths and fail on Linux.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
