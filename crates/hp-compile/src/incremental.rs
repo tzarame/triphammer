@@ -142,13 +142,14 @@ pub fn choose(
     let details = p.detail_props != now.detail_props;
     let relight = if base.rad == RadMode::Off { RadMode::Draft } else { base.rad };
     let entities = logic || bake;
+    let ents = if statics { BspMode::EntsAndProps } else { BspMode::OnlyEnts };
     let (bsp, rad, kind) = if details {
         let bsp = if entities { BspMode::EntsAndProps } else { BspMode::OnlyProps };
         (bsp, relight, if bake { AutoKind::LightingOnly } else { AutoKind::DetailProps })
     } else if bake {
-        (BspMode::OnlyEnts, relight, AutoKind::LightingOnly)
+        (ents, relight, AutoKind::LightingOnly)
     } else if logic {
-        (BspMode::OnlyEnts, RadMode::Off, if statics { AutoKind::PropsOnly } else { AutoKind::EntitiesOnly })
+        (ents, RadMode::Off, if statics { AutoKind::PropsOnly } else { AutoKind::EntitiesOnly })
     } else if statics {
         (BspMode::OnlyProps, RadMode::Off, AutoKind::PropsOnly)
     } else {
@@ -197,7 +198,9 @@ mod tests {
         let props = pick(Fingerprint { static_props: 40, ..fp });
         assert_eq!((props.kind, props.modes.bsp), (AutoKind::PropsOnly, BspMode::OnlyProps));
         let props_logic = pick(Fingerprint { static_props: 40, logic: 60, ..fp });
-        assert_eq!((props_logic.kind, props_logic.modes.bsp), (AutoKind::PropsOnly, BspMode::OnlyEnts));
+        assert_eq!((props_logic.kind, props_logic.modes.bsp), (AutoKind::PropsOnly, BspMode::EntsAndProps));
+        let props_lights = pick(Fingerprint { static_props: 40, bake: 30, ..fp });
+        assert_eq!((props_lights.modes.bsp, props_lights.modes.rad), (BspMode::EntsAndProps, RadMode::Draft));
 
         let lights = pick(Fingerprint { bake: 30, ..fp });
         assert_eq!(

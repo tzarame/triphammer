@@ -109,6 +109,8 @@ pub enum EditError {
     TransactionOpen,
     #[error("the document has no file path")]
     NoPath,
+    #[error("the file was changed by another program since it was opened")]
+    ChangedOnDisk,
 }
 
 pub type EditResult<T> = Result<T, EditError>;

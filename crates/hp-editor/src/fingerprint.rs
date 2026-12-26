@@ -189,6 +189,11 @@ fn is_vis_entity(class: &str) -> bool {
     ["func_areaportal", "func_areaportalwindow", "func_viscluster"].iter().any(|c| class.eq_ignore_ascii_case(c))
 }
 
+/// Entities the compiler turns into geometry, visibility or cubemap lumps: writing the entities alone changes nothing.
+fn needs_full_compile(class: &str) -> bool {
+    ["func_instance", "env_cubemap", "env_fog_controller"].iter().any(|c| class.eq_ignore_ascii_case(c))
+}
+
 fn is_light_key(key: &str) -> bool {
     let k = key.to_ascii_lowercase();
     k.starts_with('_') || k.contains("shadow") || k.starts_with("vrad")
@@ -251,7 +256,11 @@ fn entity_hash(e: &Entity) -> EntityHash {
         solids.word(whole_solid(s));
     }
     let is_detail = e.classname.eq_ignore_ascii_case("func_detail");
-    let structural = (is_vis_entity(&e.classname) && !visible.is_empty()).then(|| solids.get());
+    let structural = if needs_full_compile(&e.classname) {
+        Some(entity_keys(e, false))
+    } else {
+        (is_vis_entity(&e.classname) && !visible.is_empty()).then(|| solids.get())
+    };
     let brush_model = (!visible.is_empty() && !is_detail).then(|| {
         let mut h = H::new(6);
         h.word(u64::from(e.id));
@@ -407,6 +416,17 @@ entity { "id" "13" "classname" "func_detail"
         assert_eq!(diff(&base, &d.build_fingerprint()), ["logic"]);
         d.set_visgroup_visible(vg, true).expect("show");
         assert_eq!(d.build_fingerprint(), base);
+    }
+
+    #[test]
+    fn entities_that_shape_the_bsp_need_a_full_compile() {
+        for class in ["func_instance", "env_cubemap", "env_fog_controller"] {
+            let mut d = doc();
+            d.set_entity_class(&[11], class).expect("class");
+            let base = d.build_fingerprint();
+            d.set_entity_key(&[11], "origin", "64 0 0").expect("key");
+            assert!(diff(&base, &d.build_fingerprint()).contains(&"structural"), "{class}");
+        }
     }
 
     #[test]

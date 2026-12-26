@@ -12,6 +12,7 @@ use serde::{Deserialize, Serialize};
 
 pub const MAX_MAP_BYTES: usize = 500 * 1024 * 1024;
 pub const MAX_CHANGE_BYTES: usize = 8 * 1024 * 1024;
+pub const MAX_CHANGES: usize = 8192;
 pub const MAX_UNITS: usize = 200_000;
 pub const ID_STRIDE: u32 = 1_000_000;
 

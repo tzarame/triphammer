@@ -132,53 +132,57 @@ pub struct Combined {
     pub frames: Vec<Map>,
 }
 
-fn shift_id(id: Id, off: Id) -> Id {
-    if id == 0 { 0 } else { id.saturating_add(off) }
-}
-
-fn offset_editor(ed: &mut EditorInfo, off: Id) {
+fn map_editor(ed: &mut EditorInfo, to: &impl Fn(Id) -> Id) {
     if let Some(g) = ed.group_id.as_mut() {
-        *g = shift_id(*g, off);
+        *g = to(*g);
     }
     for v in &mut ed.visgroup_ids {
-        *v = shift_id(*v, off);
+        *v = to(*v);
     }
 }
 
-fn offset_solid(s: &mut Solid, off: Id) {
-    s.id = shift_id(s.id, off);
+fn map_solid(s: &mut Solid, to: &impl Fn(Id) -> Id) {
+    s.id = to(s.id);
     for side in &mut s.sides {
-        side.id = shift_id(side.id, off);
+        side.id = to(side.id);
     }
-    offset_editor(&mut s.editor, off);
+    map_editor(&mut s.editor, to);
 }
 
-fn offset_entity(e: &mut Entity, off: Id) {
-    e.id = shift_id(e.id, off);
-    offset_editor(&mut e.editor, off);
+fn map_entity(e: &mut Entity, to: &impl Fn(Id) -> Id) {
+    e.id = to(e.id);
+    map_editor(&mut e.editor, to);
     for s in &mut e.solids {
-        offset_solid(s, off);
+        map_solid(s, to);
     }
     for g in &mut e.groups {
-        g.id = shift_id(g.id, off);
-        offset_editor(&mut g.editor, off);
+        g.id = to(g.id);
+        map_editor(&mut g.editor, to);
+    }
+    // Overlays and cubemaps name their faces by side id.
+    for (k, v) in &mut e.props {
+        if k.eq_ignore_ascii_case("sides") || k.eq_ignore_ascii_case("sides2") {
+            let ids: Vec<String> =
+                v.split_whitespace().map(|x| x.parse().map_or_else(|_| x.to_owned(), |n| to(n).to_string())).collect();
+            *v = ids.join(" ");
+        }
     }
 }
 
-fn offset_visgroup(vg: &mut VisGroup, off: Id) {
-    vg.id = shift_id(vg.id, off);
+fn map_visgroup(vg: &mut VisGroup, to: &impl Fn(Id) -> Id) {
+    vg.id = to(vg.id);
     for c in &mut vg.children {
-        offset_visgroup(c, off);
+        map_visgroup(c, to);
     }
 }
 
-fn offset_map(m: &mut Map, off: Id) {
-    offset_entity(&mut m.world, off);
+fn map_ids(m: &mut Map, to: &impl Fn(Id) -> Id) {
+    map_entity(&mut m.world, to);
     for e in &mut m.entities {
-        offset_entity(e, off);
+        map_entity(e, to);
     }
     for vg in &mut m.visgroups {
-        offset_visgroup(vg, off);
+        map_visgroup(vg, to);
     }
 }
 
@@ -238,7 +242,7 @@ pub fn combine(submaps: &[(ManifestEntry, Map)]) -> Combined {
         frames.push(frame_of(map));
         let top = max_id(map);
         let mut shifted = map.clone();
-        offset_map(&mut shifted, base);
+        map_ids(&mut shifted, &|id| if id == 0 { 0 } else { id.saturating_add(base) });
         out.world.solids.extend(shifted.world.solids);
         out.world.groups.extend(shifted.world.groups);
         out.entities.extend(shifted.entities);
@@ -311,7 +315,7 @@ pub fn split(combined: &Map, layout: &[SubmapLayout], frames: &[Map], active: us
     outs[primary].view_settings = combined.view_settings.clone();
     outs[primary].cordons = combined.cordons.clone();
     outs[primary].cameras = combined.cameras.clone();
-    for out in &mut outs {
+    for (i, out) in outs.iter_mut().enumerate() {
         let vgs = visgroup_ids(out);
         let groups: std::collections::HashSet<Id> = out.world.groups.iter().map(|g| g.id).collect();
         sanitize_editor(&mut out.world.editor, &groups, &vgs);
@@ -323,6 +327,12 @@ pub fn split(combined: &Map, layout: &[SubmapLayout], frames: &[Map], active: us
             for s in &mut e.solids {
                 sanitize_editor(&mut s.editor, &groups, &vgs);
             }
+        }
+        // Give the ids of the file back: shifted ones would be shifted again, and grow, at every open.
+        if let Some(l) = layout.get(i) {
+            let world = out.world.id;
+            map_ids(out, &|id| if id >= l.id_start && id < l.id_end { id - l.id_start + 1 } else { id });
+            out.world.id = world;
         }
     }
     outs
@@ -438,6 +448,33 @@ mod tests {
         assert_eq!(outs[1].world.solids.len(), 1);
         assert_eq!(outs[1].entities.len(), 1);
         assert!(outs[1].visgroups.is_empty());
+    }
+
+    #[test]
+    fn ids_and_overlay_faces_survive_many_sessions() {
+        let mut brush = solid(7, None);
+        brush.sides.push(crate::Side { id: 5, ..Default::default() });
+        let mut b = world_map(vec![brush], vec![(9, "info_overlay")], vec![]);
+        b.entities[0].set("sides", "5");
+        let mut submaps = vec![
+            (entry(1, "a.vmf", true), world_map(vec![solid(60_000, None)], vec![], vec![])),
+            (entry(2, "b.vmf", false), b.clone()),
+        ];
+        for session in 0..40 {
+            let mut c = combine(&submaps);
+            let side = c.map.world.solids[c.map.world.solids.len() - 1].sides[0].id;
+            let overlay = c.map.entities.iter().find(|e| e.classname == "info_overlay").unwrap();
+            assert_eq!(overlay.get("sides"), Some(side.to_string().as_str()), "session {session}");
+            let new = c.layout[1].id_end + 1;
+            c.map.world.solids.insert(0, solid(new, None));
+            let outs = split(&c.map, &c.layout, &c.frames, 0);
+            assert_eq!(outs[1], b, "an untouched submap keeps its ids");
+            for (slot, out) in submaps.iter_mut().zip(outs) {
+                slot.1 = out;
+            }
+        }
+        assert_eq!(submaps[0].1.world.solids.len(), 41);
+        assert!(max_id(&submaps[0].1) < 62_000);
     }
 
     #[test]

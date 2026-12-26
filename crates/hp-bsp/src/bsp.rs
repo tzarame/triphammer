@@ -161,11 +161,16 @@ impl Bsp {
     pub fn texture_names(&self) -> Result<Vec<String>> {
         let data = self.lump(lump::TEXDATA_STRING_DATA)?;
         let table = self.lump(lump::TEXDATA_STRING_TABLE)?;
-        let mut out = Vec::with_capacity(table.len() / 4);
+        // Entries may repeat a name, but a small compressed table must not ask for gigabytes.
+        let mut budget = data.len().saturating_mul(16).max(1 << 20);
+        let mut out = Vec::new();
         for c in table.chunks_exact(4) {
             let ofs = u32::from_le_bytes([c[0], c[1], c[2], c[3]]) as usize;
             let Some(rest) = data.get(ofs..) else { continue };
             let end = rest.iter().position(|&b| b == 0).unwrap_or(rest.len()).min(1024);
+            budget = budget
+                .checked_sub(end + size_of::<String>())
+                .ok_or_else(|| BspError::corrupt("the texture name table is too large"))?;
             out.push(String::from_utf8_lossy(&rest[..end]).into_owned());
         }
         Ok(out)

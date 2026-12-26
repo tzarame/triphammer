@@ -532,7 +532,8 @@ pub fn save_map_to(state: &mut AppState, path: &Path) -> bool {
     store_view_in_doc(state);
     remember_view(state);
     let seq = crate::autosave::next_save_seq();
-    let saved = crate::autosave::write_in_order(path, seq, || state.doc.save(path)).unwrap_or(Ok(()));
+    let saved = crate::autosave::write_in_order(path, seq, || crate::autosave::checked(path, || state.doc.save(path)))
+        .unwrap_or(Ok(()));
     match saved {
         Ok(()) => {
             if let Err(e) = state.sidecar.save_as(path) {
@@ -575,7 +576,11 @@ pub fn default_save_name(doc: &Document) -> String {
 pub fn save_map_as(state: &mut AppState) -> bool {
     let default_name = default_save_name(&state.doc);
     match pick_save_vmf(state, &default_name) {
-        Some(path) => save_map_to(state, &path),
+        Some(path) => {
+            // The dialog has asked about replacing the file.
+            crate::autosave::forget_stamp(&path);
+            save_map_to(state, &path)
+        }
         None => false,
     }
 }

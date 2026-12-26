@@ -5,7 +5,9 @@ use anyhow::{Result, bail, ensure};
 use hp_kv::Block;
 use rayon::prelude::*;
 
-use super::{Change, MAX_CHANGE_BYTES, MAX_MAP_BYTES, MAX_UNITS, Snapshot, Unit, digest, object_id, validate_block};
+use super::{
+    Change, MAX_CHANGE_BYTES, MAX_CHANGES, MAX_MAP_BYTES, MAX_UNITS, Snapshot, Unit, digest, object_id, validate_block,
+};
 
 const MAX_DEPTH: usize = 128;
 const GEOMETRY_LIMIT: u64 = 100_000_000;
@@ -561,7 +563,7 @@ impl ValidatedSnapshot {
     }
 
     fn precheck(&self, changes: &[Change]) -> Result<()> {
-        ensure!(!changes.is_empty() && changes.len() <= 8192, "Invalid change count");
+        ensure!(!changes.is_empty() && changes.len() <= MAX_CHANGES, "Invalid change count");
         ensure!(changes_len(changes)? <= MAX_CHANGE_BYTES, "Change exceeds the session size limit");
         let mut seen = HashSet::with_capacity(changes.len());
         for change in changes {
@@ -687,7 +689,7 @@ impl ValidatedSnapshot {
 }
 
 pub fn check_units(changes: &[Change]) -> Result<()> {
-    ensure!(!changes.is_empty() && changes.len() <= 8192, "Invalid change count");
+    ensure!(!changes.is_empty() && changes.len() <= MAX_CHANGES, "Invalid change count");
     ensure!(changes_len(changes)? <= MAX_CHANGE_BYTES, "Change exceeds the session size limit");
     let mut seen = HashSet::with_capacity(changes.len());
     for change in changes {

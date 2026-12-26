@@ -199,6 +199,7 @@ fn removed_class(class: &str) -> bool {
     matches!(
         c.as_str(),
         "func_detail"
+            | "func_detail_blocker"
             | "func_viscluster"
             | "info_overlay"
             | "info_overlay_transition"
@@ -534,8 +535,7 @@ fn compile_once(
             class.to_ascii_lowercase().as_str(),
             "func_instance" | "func_instance_parms" | "func_instance_origin" | "func_instance_io_proxy"
         );
-        let key_origin =
-            if world_particles || editor_only { None } else { key(ent, "origin").and_then(parse_vec) };
+        let key_origin = if world_particles || editor_only { None } else { key(ent, "origin").and_then(parse_vec) };
         origins_of[ei] = key_origin;
         if areaportal && ent.solids.len() != 1 {
             return Err(CompileError::Failed(format!(
@@ -1745,7 +1745,8 @@ Probably too many areaportals"
         opts.format,
         &|n| leaf_numbers.get(&n).copied(),
         &mut |w| warnings.push(w),
-    );
+    )
+    .map_err(CompileError::Failed)?;
     for w in warnings {
         log(&w);
     }
@@ -2366,7 +2367,7 @@ pub fn entities_only_for(
         let hi = w.get("world_maxs").and_then(parse_vec)?;
         Some((lo, hi))
     });
-    let ents = entity_list(
+    let mut ents = entity_list(
         &entities,
         &EntityKeys {
             removed: &removed,
@@ -2378,20 +2379,34 @@ pub fn entities_only_for(
             format,
         },
     )?;
+    // The full compile adds this entity to maps with water, so it is not in the map file.
+    if let Some(water) = old.iter().find(|e| e.classname().eq_ignore_ascii_case("water_lod_control"))
+        && !ents.iter().any(|e| e.classname().eq_ignore_ascii_case("water_lod_control"))
+    {
+        ents.push(water.clone());
+    }
     let mut edit = bsp.edit();
     edit.set_entities(&ents).map_err(|e| CompileError::Failed(e.to_string()))?;
     edit.to_vec().map_err(|e| CompileError::Failed(e.to_string()))
 }
 
-pub fn props_only(
-    map: &hp_vmf::Map,
-    materials: &dyn MaterialSource,
-    model_files: &dyn crate::props::ModelSource,
-    existing: &[u8],
-    prop_debug: bool,
-    log: &mut dyn FnMut(&str),
-) -> Result<Vec<u8>, CompileError> {
-    props_only_for(map, materials, model_files, existing, prop_debug, hp_bsp::BspFormat::default(), log)
+/// The lighting files of props are named by their place in the list, so a file is wrong when another prop, or the
+/// same one elsewhere, is now in that place.
+fn stale_prop_lighting(
+    before: &[u8],
+    after: &[u8],
+    format: hp_bsp::BspFormat,
+) -> Option<impl Fn(usize) -> bool + use<>> {
+    let read = |data: &[u8]| {
+        let kind = format.static_props;
+        let (lump, _) = hp_bsp::staticprops::StaticPropLump::parse(data, kind.version(), Some(kind)).ok()?;
+        let key = |p: &hp_bsp::staticprops::StaticPropRecord| {
+            (lump.names.get(usize::from(p.prop_type)).cloned(), p.origin.map(f32::to_bits), p.angles.map(f32::to_bits))
+        };
+        Some(lump.props.iter().map(key).collect::<Vec<_>>())
+    };
+    let (before, after) = (read(before)?, read(after)?);
+    (before != after).then_some(move |i: usize| before.get(i) != after.get(i))
 }
 
 pub fn props_only_for(
@@ -2458,7 +2473,8 @@ pub fn props_only_for(
         format,
         &|n| n.checked_sub(count).map(|l| l as u16),
         &mut |w| log(&w),
-    );
+    )
+    .map_err(CompileError::Failed)?;
     if prop_debug {
         let outside: Vec<u32> = outside.iter().map(|&k| prop_ids[k]).collect();
         for l in crate::prop_debug::report(&entities, model_files, &outside) {
@@ -2466,9 +2482,10 @@ pub fn props_only_for(
         }
     }
     let mut games = bsp.game_lumps().map_err(|e| CompileError::Failed(e.to_string()))?;
-    games
-        .set(u32::from_be_bytes(*b"sprp"), format.static_props.version(), sprp)
-        .map_err(|e| CompileError::Failed(e.to_string()))?;
+    let sprp_id = u32::from_be_bytes(*b"sprp");
+    let before = games.get(sprp_id).and_then(|g| g.data().ok()).map(|d| d.into_owned()).unwrap_or_default();
+    let stale = stale_prop_lighting(&before, &sprp, format);
+    games.set(sprp_id, format.static_props.version(), sprp).map_err(|e| CompileError::Failed(e.to_string()))?;
     let mut blockers = Vec::new();
     {
         let mut planes = PlaneSet::new();
@@ -2510,6 +2527,23 @@ pub fn props_only_for(
         .map_err(|e| CompileError::Failed(e.to_string()))?;
     let mut edit = bsp.edit();
     edit.set_game_lumps(games);
+    if let Some(stale) = stale {
+        let pak = edit.source().pakfile().map_err(|e| CompileError::Failed(e.to_string()))?;
+        let mut kept = pak.to_writer().map_err(|e| CompileError::Failed(e.to_string()))?;
+        let mut dropped = 0;
+        for name in pak.entries().iter().map(|e| e.name.as_str()) {
+            let number = name.strip_prefix("sp_").and_then(|n| n.strip_suffix(".vhv"));
+            let index = number.and_then(|n| n.trim_start_matches("hdr_").parse::<usize>().ok());
+            if index.is_some_and(&stale) && kept.remove(name) {
+                dropped += 1;
+            }
+        }
+        let zip = kept.finish_vbsp().map_err(|e| CompileError::Failed(e.to_string()))?;
+        if dropped > 0 {
+            edit.set_pakfile(zip).map_err(|e| CompileError::Failed(e.to_string()))?;
+            log("Props moved: their baked lighting is left out until the next lighting compile");
+        }
+    }
     log(&format!("{} static props", props.len()));
     edit.to_vec().map_err(|e| CompileError::Failed(e.to_string()))
 }

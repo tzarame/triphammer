@@ -39,9 +39,11 @@ pub fn save_with(map: &Map, path: &Path, options: &SaveOptions) -> Result<SaveRe
 }
 
 pub(crate) fn write_atomic(path: &Path, data: &[u8], options: &SaveOptions) -> Result<SaveReport, VmfError> {
+    // A map that is a link stays a link: the file it points at is replaced.
+    let target = if path.is_symlink() { fs::canonicalize(path)? } else { path.to_path_buf() };
     let file_name =
-        path.file_name().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "save path has no file name"))?;
-    let dir = path.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
+        target.file_name().ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "save path has no file name"))?;
+    let dir = target.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
     let tmp = dir.join(format!(
         ".{}.{}-{}.tmp",
         file_name.to_string_lossy(),
@@ -67,7 +69,7 @@ pub(crate) fn write_atomic(path: &Path, data: &[u8], options: &SaveOptions) -> R
                 }
             }
         }
-        fs::rename(&tmp, path)?;
+        fs::rename(&tmp, &target)?;
         Ok(report)
     })();
 

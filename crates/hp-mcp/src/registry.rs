@@ -43,7 +43,13 @@ pub fn write_record(dir: &Path, record: &InstanceRecord) -> io::Result<()> {
     let text = serde_json::to_string_pretty(record).map_err(io::Error::other)?;
     let path = record_path(dir, record.pid);
     let tmp = dir.join(format!("{}.json.tmp", record.pid));
-    std::fs::write(&tmp, text)?;
+    let _ = std::fs::remove_file(&tmp);
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create_new(true);
+    // The token lets a program control the editor: only this user may read it.
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    io::Write::write_all(&mut options.open(&tmp)?, text.as_bytes())?;
     std::fs::rename(&tmp, &path).inspect_err(|_| {
         let _ = std::fs::remove_file(&tmp);
     })

@@ -215,6 +215,26 @@ fn box_prop_shadow_and_vertex_lighting() {
 }
 
 #[test]
+fn a_moved_prop_loses_its_old_vertex_lighting() {
+    let models = BoxModel { files: box_files() };
+    let lit = light_bsp_with(&room_with_box(""), &opts(true), &models, &mut |_| {}).expect("light");
+    let again = |origin: &str| {
+        let mut prop = hp_vmf::Entity { classname: "prop_static".into(), ..Default::default() };
+        prop.set("model", "models/test/box.mdl");
+        prop.set("angles", "0 0 0");
+        prop.set("solid", "6");
+        prop.set("origin", origin);
+        let map = hp_vmf::Map { entities: vec![prop], ..Default::default() };
+        let format = hp_bsp::BspFormat::default();
+        let materials = super::super::tests::Mats;
+        crate::compile::props_only_for(&map, &materials, &models, &lit, false, format, &mut |_| {}).expect("props")
+    };
+    assert!(pak_file(&again("128 128 0"), "sp_0.vhv").is_some(), "an unmoved prop keeps it");
+    let moved = again("60 60 0");
+    assert!(pak_file(&moved, "sp_0.vhv").is_none() && pak_file(&moved, "sp_hdr_0.vhv").is_none());
+}
+
+#[test]
 fn box_prop_flags() {
     let models = BoxModel { files: box_files() };
     let bsp = room_with_box("\t\"disableshadows\" \"1\"\n");

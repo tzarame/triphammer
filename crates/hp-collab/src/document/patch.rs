@@ -1,6 +1,6 @@
 use anyhow::{Result, bail, ensure};
 
-use super::{Change, Snapshot, digest};
+use super::{Change, MAX_CHANGE_BYTES, MAX_CHANGES, Snapshot, digest};
 
 const MARKER: &str = "\u{1}hp-patch\n";
 const MIN_PATCHED: usize = 160;
@@ -94,6 +94,8 @@ pub fn patch_changes(changes: &[Change], base: &Snapshot) -> Vec<Change> {
 }
 
 pub fn expand_changes(changes: &mut [Change], base: &Snapshot) -> Result<()> {
+    ensure!(changes.len() <= MAX_CHANGES, "Invalid change count");
+    let mut expanded = 0;
     for change in changes {
         let Some(after) = change.after.as_mut() else { continue };
         if !is_patch(&after.vmf) {
@@ -102,6 +104,8 @@ pub fn expand_changes(changes: &mut [Change], base: &Snapshot) -> Result<()> {
         let before = base.0.get(&change.key).ok_or_else(|| anyhow::anyhow!("Invalid map patch"))?;
         ensure!(change.before == Some(digest(before)), "An object changed on another participant: {}", change.key);
         after.vmf = apply_patch(&before.vmf, &after.vmf)?;
+        expanded += after.vmf.len();
+        ensure!(expanded <= MAX_CHANGE_BYTES, "Change exceeds the session size limit");
     }
     Ok(())
 }
@@ -112,6 +116,21 @@ mod tests {
 
     fn text(rows: &[&str]) -> String {
         rows.iter().map(|row| format!("\t\t\"{row}\"\n")).collect::<String>()
+    }
+
+    #[test]
+    fn many_small_patches_of_a_big_object_are_refused() {
+        let unit = crate::document::Unit { vmf: text(&["row"; 200_000]), ..cube(1, 0.0, "A") };
+        let base = Snapshot([("solid:1".to_owned(), unit.clone())].into_iter().collect());
+        let change = Change {
+            key: "solid:1".to_owned(),
+            before: Some(digest(&unit)),
+            after: Some(crate::document::Unit { vmf: MARKER.to_owned(), ..unit }),
+        };
+        assert!(expand_changes(&mut vec![change.clone(); 2], &base).is_ok());
+        let error = expand_changes(&mut vec![change.clone(); 20], &base).unwrap_err();
+        assert!(error.to_string().contains("size limit"), "{error}");
+        assert!(expand_changes(&mut vec![change; MAX_CHANGES + 1], &base).is_err());
     }
 
     #[test]

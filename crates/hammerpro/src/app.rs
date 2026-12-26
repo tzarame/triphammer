@@ -83,6 +83,7 @@ pub struct HammerProApp {
     pub(crate) particle_exit: crate::particle_exit::Controller,
     background: hp_ui_shell::background::BackgroundImage,
     settings_saved_at: Instant,
+    saved_settings: Settings,
     screenshot: Option<ScreenshotJob>,
     last_frame: Instant,
     start: Instant,
@@ -387,6 +388,7 @@ impl HammerProApp {
         }
 
         let assets = make_assets(&settings, automated);
+        let saved_settings = settings.clone();
         crate::gpu_recovery::install_shadow_filter(&cc.egui_ctx);
         let mut state = AppState::new(settings, assets);
         if !automated {
@@ -465,6 +467,7 @@ impl HammerProApp {
             particle_exit: crate::particle_exit::Controller::default(),
             background: hp_ui_shell::background::BackgroundImage::default(),
             settings_saved_at: Instant::now(),
+            saved_settings,
             screenshot,
             last_frame: Instant::now(),
             start: Instant::now(),
@@ -1404,8 +1407,9 @@ impl HammerProApp {
             return;
         }
         self.state.settings.keybindings = self.state.keys.to_settings();
-        if let Err(e) = self.state.settings.save(&Settings::default_path()) {
-            self.state.log(Severity::Warning, tf!("app.settings_save_failed", e));
+        match self.state.settings.save(&Settings::default_path()) {
+            Ok(()) => self.saved_settings = self.state.settings.clone(),
+            Err(e) => self.state.log(Severity::Warning, tf!("app.settings_save_failed", e)),
         }
         self.state.settings_dirty = false;
         self.settings_saved_at = Instant::now();
@@ -1977,7 +1981,11 @@ impl eframe::App for HammerProApp {
         if self.persist_settings {
             crash::end_session(&Settings::crash_dir(), std::process::id());
         }
-        self.save_settings();
+        // Another window may have saved newer settings: write only what changed in this one.
+        self.state.settings.keybindings = self.state.keys.to_settings();
+        if self.state.settings != self.saved_settings || !Settings::default_path().exists() {
+            self.save_settings();
+        }
         files::flush_sidecar(&mut self.state);
         self.update.spawn_on_exit();
         for (_, parked) in self.tabs.parked_mut() {
@@ -2101,6 +2109,11 @@ pub const TR: hp_app::i18n::TrTable = &[
     ("app.imported_many", "Imported {0} objects from {1}", "{0} objets importés depuis {1}"),
     ("app.import_empty", "{0} has no objects to import", "{0} ne contient aucun objet à importer"),
     ("app.import_failed", "Could not import {0}: {1}", "Impossible d'importer {0} : {1}"),
+    (
+        "app.autosave_failed",
+        "Autosave failed, save the map yourself: {0}",
+        "La sauvegarde automatique a échoué, enregistrez la carte vous-même : {0}",
+    ),
     (
         "app.recovered",
         "Autosave {0} opened. Save to keep it.",
@@ -2229,6 +2242,13 @@ Relancer Triphammer maintenant ? Il rouvre vos maps, avec les modifications sauv
     ("app.err.invalid", "invalid value ({0})", "valeur invalide ({0})"),
     ("app.err.nothing", "nothing to do ({0})", "rien à faire ({0})"),
     ("app.err.busy", "another edit is in progress", "une autre modification est en cours"),
+    (
+        "app.err.changed_on_disk",
+        "another program or window changed this file after you opened it. Use Save As: pick another name to keep both, \
+         or the same name to replace it",
+        "un autre programme ou une autre fenêtre a modifié ce fichier depuis son ouverture. Utilisez Enregistrer sous : \
+         un autre nom garde les deux, le même nom le remplace",
+    ),
     ("app.err.no_path", "the map has not been saved yet", "la map n'a pas encore été enregistrée"),
 ];
 

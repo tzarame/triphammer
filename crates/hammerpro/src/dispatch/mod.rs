@@ -283,6 +283,7 @@ pub fn edit_error_text(e: &EditError) -> String {
         EditError::Nothing(detail) => tf!("app.err.nothing", detail),
         EditError::TransactionOpen => t!("app.err.busy").to_owned(),
         EditError::NoPath => t!("app.err.no_path").to_owned(),
+        EditError::ChangedOnDisk => t!("app.err.changed_on_disk").to_owned(),
         other => other.to_string(),
     }
 }

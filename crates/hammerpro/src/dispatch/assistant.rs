@@ -12,7 +12,7 @@ use hp_app::i18n::TrTable;
 use hp_app::settings::{AssistantProgram, AssistantSettings, Settings};
 use hp_app::{Action, t, tf, theme};
 use hp_mcp::install::{Env, find_cli};
-use hp_mcp::{BRIDGE_ARG, INSTANCE_ENV, SERVER_NAME};
+use hp_mcp::{BRIDGE_ARG, DIR_ENV, INSTANCE_ENV, SERVER_NAME};
 use serde_json::{Value, json};
 
 use super::Package;
@@ -90,16 +90,41 @@ fn label(program: AssistantProgram) -> &'static str {
     }
 }
 
+/// Tools without such a switch that start or stop programs, install or delete files outside the map, share it with
+/// other people, or press buttons and shortcuts that do one of these.
+const USER_ONLY: &[&str] = &[
+    "blender_setup",
+    "compile_map",
+    "live_link_start",
+    "live_link_stop",
+    "send_to_blender",
+    "sniffer_set_settings",
+    "sniffer_start",
+    "team_mapping_host",
+    "team_mapping_join",
+    "ui_click",
+    "ui_double_click",
+    "ui_drag",
+    "ui_key",
+    "ui_type",
+    "use_instance",
+];
+
 /// Tools with a `confirm` switch publish, install, delete or start programs. In this chat nobody is asked before a
 /// tool runs, so they are off: the user does these with the buttons of the editor.
 fn blocked_tools() -> Vec<&'static str> {
     let specs = super::mcp::tool_specs();
-    specs.iter().filter(|t| (t.schema)()["properties"].get("confirm").is_some()).map(|t| t.name).collect()
+    let confirms = |t: &hp_mcp::tools::ToolSpec| (t.schema)()["properties"].get("confirm").is_some();
+    let mut names: Vec<_> = specs.iter().filter(|t| confirms(t)).map(|t| t.name).collect();
+    names.extend(USER_ONLY.iter().filter(|name| !names.contains(*name)).collect::<Vec<_>>());
+    names
 }
 
 fn launch(program: PathBuf, exe: &Path, dir: &Path, s: &AssistantSettings, session: Option<&str>) -> Launch {
     let exe = exe.to_string_lossy().into_owned();
     let window = std::process::id().to_string();
+    // Codex starts its tools with few variables, so a changed XDG folder would be lost and the window not found.
+    let records = hp_mcp::registry::instances_dir().to_string_lossy().into_owned();
     let mut env = Vec::new();
     let mut args: Vec<String> = Vec::new();
     let mut add = |list: &[&str]| args.extend(list.iter().map(|a| (*a).to_owned()));
@@ -107,7 +132,7 @@ fn launch(program: PathBuf, exe: &Path, dir: &Path, s: &AssistantSettings, sessi
     match s.program {
         AssistantProgram::ClaudeCode => {
             let config = json!({ "mcpServers": { SERVER_NAME: {
-                "command": exe, "args": [BRIDGE_ARG], "env": { INSTANCE_ENV: window }
+                "command": exe, "args": [BRIDGE_ARG], "env": { INSTANCE_ENV: window, DIR_ENV: records }
             } } });
             let file = dir.join("mcp.json");
             if let Err(e) = std::fs::write(&file, config.to_string()) {
@@ -145,7 +170,7 @@ fn launch(program: PathBuf, exe: &Path, dir: &Path, s: &AssistantSettings, sessi
             add(&["--json", "--skip-git-repo-check", "-c", "sandbox_mode=\"read-only\""]);
             add(&["-c", &format!("{server}.command={}", text(&exe))]);
             add(&["-c", &format!("{server}.args=[{}]", text(BRIDGE_ARG))]);
-            add(&["-c", &format!("{server}.env={{{INSTANCE_ENV}={}}}", text(&window))]);
+            add(&["-c", &format!("{server}.env={{{INSTANCE_ENV}={},{DIR_ENV}={}}}", text(&window), text(&records))]);
             add(&["-c", &format!("{server}.disabled_tools=[{}]", blocked.join(","))]);
             add(&["-c", &format!("{server}.default_tools_approval_mode=\"approve\"")]);
             add(&["-c", &format!("developer_instructions={}", text(RULES))]);
@@ -549,6 +574,12 @@ mod tests {
         let blocked = blocked_tools();
         for name in ["delete_storage", "reset_compilers", "run_action"] {
             assert!(blocked.contains(&name), "{name}: {blocked:?}");
+        }
+        for name in USER_ONLY {
+            let known = super::super::mcp::tool_specs().iter().any(|t| t.name == *name);
+            // The bridge answers this one itself.
+            assert!(known || *name == "use_instance", "{name} does not exist");
+            assert_eq!(blocked.iter().filter(|b| *b == name).count(), 1, "{name}");
         }
         assert!(!blocked.contains(&"create_brush") && !blocked.contains(&"get_map_info"));
         let dir = std::env::temp_dir().join(format!("hp_assistant_{}", std::process::id()));

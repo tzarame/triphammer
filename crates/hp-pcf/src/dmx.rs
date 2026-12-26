@@ -125,9 +125,18 @@ struct Layout {
 struct Cur<'a> {
     d: &'a [u8],
     p: usize,
+    /// Bytes of text still allowed: a small file can name one long string many times.
+    text_left: usize,
 }
 
 impl<'a> Cur<'a> {
+    fn new(d: &'a [u8], p: usize) -> Self {
+        Self { d, p, text_left: d.len().saturating_mul(16).max(1 << 20) }
+    }
+    fn text(&mut self, b: &[u8]) -> Option<String> {
+        self.text_left = self.text_left.checked_sub(b.len())?;
+        Some(String::from_utf8_lossy(b).into_owned())
+    }
     fn left(&self) -> usize {
         self.d.len().saturating_sub(self.p)
     }
@@ -176,10 +185,6 @@ const TYPE_QUAT: u8 = 13;
 const TYPE_MATRIX: u8 = 14;
 const ARRAY_BASE: u8 = 14;
 
-fn text(b: &[u8]) -> String {
-    String::from_utf8_lossy(b).into_owned()
-}
-
 fn fixed_size(t: u8, layout: Layout) -> Option<usize> {
     Some(match t {
         TYPE_ELEMENT | TYPE_INT | TYPE_FLOAT | TYPE_COLOR => 4,
@@ -202,7 +207,8 @@ fn fixed_size(t: u8, layout: Layout) -> Option<usize> {
 fn element_ref(c: &mut Cur<'_>, count: usize) -> Option<Reference> {
     let i = c.i32()?;
     if i == -2 {
-        return Some(Reference::External(text(c.cstr()?)));
+        let id = c.cstr()?;
+        return c.text(id).map(Reference::External);
     }
     if i == -1 {
         return Some(Reference::Element(None));
@@ -225,7 +231,7 @@ fn read_value(c: &mut Cur<'_>, t: u8, layout: Layout, table: &[&[u8]], count: us
         TYPE_BOOL => Value::Bool(c.u8()? != 0),
         TYPE_STRING => {
             let s = if layout.values_indexed { *table.get(index(c)?)? } else { c.cstr()? };
-            Value::Str(text(s))
+            Value::Str(c.text(s)?)
         }
         TYPE_VOID => {
             let start = c.p;
@@ -290,7 +296,8 @@ fn read_value(c: &mut Cur<'_>, t: u8, layout: Layout, table: &[&[u8]], count: us
                     let n = c.count(1)?;
                     let mut v = Vec::with_capacity(n);
                     for _ in 0..n {
-                        v.push(text(c.cstr()?));
+                        let s = c.cstr()?;
+                        v.push(c.text(s)?);
                     }
                     Value::Strs(v)
                 }
@@ -321,7 +328,7 @@ fn read_value(c: &mut Cur<'_>, t: u8, layout: Layout, table: &[&[u8]], count: us
 }
 
 fn parse_with(data: &[u8], body: usize, version: u32, layout: Layout) -> Option<Dmx> {
-    let mut c = Cur { d: data, p: body };
+    let mut c = Cur::new(data, body);
     let mut table: Vec<&[u8]> = Vec::new();
     if version >= 2 {
         let n = if layout.count_i32 { c.count(1)? } else { usize::from(c.u16()?) };
@@ -343,7 +350,7 @@ fn parse_with(data: &[u8], body: usize, version: u32, layout: Layout) -> Option<
         let kind = if version >= 2 { *table.get(index(&mut c)?)? } else { c.cstr()? };
         let name = if layout.names_indexed { *table.get(index(&mut c)?)? } else { c.cstr()? };
         ids.push(c.take(16)?.try_into().ok()?);
-        elements.push(Element { kind: text(kind), name: text(name), attrs: Vec::new() });
+        elements.push(Element { kind: c.text(kind)?, name: c.text(name)?, attrs: Vec::new() });
     }
     for e in elements.iter_mut() {
         let n = c.count(2)?;
@@ -352,7 +359,7 @@ fn parse_with(data: &[u8], body: usize, version: u32, layout: Layout) -> Option<
             let name = if version >= 2 { *table.get(index(&mut c)?)? } else { c.cstr()? };
             let t = c.u8()?;
             let v = read_value(&mut c, t, layout, &table, count)?;
-            e.attrs.push((text(name), v));
+            e.attrs.push((c.text(name)?, v));
         }
     }
     (c.p == data.len()).then_some(Dmx { version, elements, ids })

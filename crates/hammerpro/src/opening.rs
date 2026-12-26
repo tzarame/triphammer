@@ -675,7 +675,10 @@ impl crate::app::HammerProApp {
         let name = loaded.path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let mut report = crate::timing::OpenReport::new(name, loaded.requested, &loaded.timings, loaded.worker);
         report.longest_frame = self.open_longest_frame;
-        let Loaded { path, kind, result, requested, import, .. } = loaded;
+        let Loaded { path, kind, stamp, result, requested, import, .. } = loaded;
+        if kind == OpenKind::Map && result.is_ok() {
+            crate::autosave::remember_stamp(&path, stamp);
+        }
         let installed =
             crate::files::install_loaded(&mut self.state, &path, &kind, result, requested, self.central_size);
         self.tabs.touch();

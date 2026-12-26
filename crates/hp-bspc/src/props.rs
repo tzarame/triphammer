@@ -271,32 +271,6 @@ impl StaticProp {
     }
 }
 
-pub fn box_leaves(tree: &Tree, planes: &PlaneSet, lo: DVec3, hi: DVec3) -> Vec<usize> {
-    let center = (lo + hi) * 0.5;
-    let half = (hi - lo) * 0.5;
-    let mut out = Vec::new();
-    let mut stack = vec![tree.head];
-    while let Some(n) = stack.pop() {
-        let node = &tree.nodes[n];
-        let Some(pl) = node.plane else {
-            if node.contents & crate::materials::contents::SOLID == 0 {
-                out.push(n);
-            }
-            continue;
-        };
-        let p = planes.get(pl);
-        let d = p.distance(center);
-        let r = p.normal.abs().dot(half);
-        if d >= -r {
-            stack.push(node.children[0]);
-        }
-        if d <= r {
-            stack.push(node.children[1]);
-        }
-    }
-    out
-}
-
 pub enum TreeStep {
     Node { normal: DVec3, dist: f64, children: [usize; 2] },
     Leaf { open: bool },
@@ -484,8 +458,6 @@ pub type LeafCollideFn<'a> = dyn Fn(usize, &[[f32; 4]]) -> Option<std::sync::Arc
 
 type LeafTestFn<'a> = dyn FnMut(usize, &[(usize, bool)]) + 'a;
 
-pub type PropLeavesFn<'a> = dyn Fn(&StaticProp, Option<&[Vec<DVec3>]>) -> Vec<u16> + Sync + 'a;
-
 pub fn prop_leaves(
     head: usize,
     step: &dyn Fn(usize) -> TreeStep,
@@ -603,7 +575,7 @@ pub fn sprp_lump(
     format: hp_bsp::BspFormat,
     leaf_number: &(dyn Fn(usize) -> Option<u16> + Sync),
     warn: &mut dyn FnMut(String),
-) -> (Vec<u8>, Vec<usize>) {
+) -> Result<(Vec<u8>, Vec<usize>), String> {
     let step = |n: usize| match tree.nodes[n].plane {
         Some(pl) => {
             let (normal, dist) = planes.getf(pl);
@@ -622,7 +594,7 @@ pub fn sprp_lump_tree(
     format: hp_bsp::BspFormat,
     leaf_number: &(dyn Fn(usize) -> Option<u16> + Sync),
     warn: &mut dyn FnMut(String),
-) -> (Vec<u8>, Vec<usize>) {
+) -> Result<(Vec<u8>, Vec<usize>), String> {
     use std::sync::{Arc, Mutex, OnceLock};
     type Cell = Arc<OnceLock<Option<Arc<TraceSurface>>>>;
     let cells: Mutex<std::collections::HashMap<usize, Cell>> = Mutex::new(std::collections::HashMap::new());
@@ -649,19 +621,6 @@ pub fn sprp_lump_tree(
         found.into_iter().filter_map(leaf_number).collect()
     };
     sprp_build(props, models, true, format, &leaves, warn)
-}
-
-pub fn sprp_lump_with(
-    props: &[StaticProp],
-    models: &dyn ModelSource,
-    leaves_of: &PropLeavesFn<'_>,
-    warn: &mut dyn FnMut(String),
-) -> Vec<u8> {
-    let leaves = |p: &StaticProp, model: &ModelData| {
-        let hulls = model.meshes.as_deref().map(|m| p.world_hulls(m));
-        leaves_of(p, hulls.as_deref())
-    };
-    sprp_build(props, models, false, hp_bsp::BspFormat::default(), &leaves, warn).0
 }
 
 struct ModelData {
@@ -701,7 +660,7 @@ fn sprp_build(
     format: hp_bsp::BspFormat,
     leaves_of: &(dyn Fn(&StaticProp, &ModelData) -> Vec<u16> + Sync),
     warn: &mut dyn FnMut(String),
-) -> (Vec<u8>, Vec<usize>) {
+) -> Result<(Vec<u8>, Vec<usize>), String> {
     use rayon::prelude::*;
     let mut names: Vec<String> = Vec::new();
     let mut leaves: Vec<u16> = Vec::new();
@@ -773,9 +732,13 @@ fn sprp_build(
                 names.len() - 1
             }
         };
-        let first = leaves.len();
+        let first = u16::try_from(leaves.len()).map_err(|_| {
+            "Too many static props: together they touch more than 65535 leaves, the most the engine can store. \
+             Use fewer or smaller props, or merge some of them into one model."
+                .to_owned()
+        })?;
+        let count = found.len();
         leaves.extend(found);
-        let count = leaves.len() - first;
         count_written += 1;
         let f3 = |v: DVec3| [v.x as f32, v.y as f32, v.z as f32];
         let x = &p.extra;
@@ -784,7 +747,7 @@ fn sprp_build(
             origin: f3(p.origin),
             angles: f3(p.angles),
             prop_type: ty as u16,
-            first_leaf: first as u16,
+            first_leaf: first,
             leaf_count: count as u16,
             solid: p.solid,
             flags: if format.static_props.has_wide_flags() {
@@ -827,7 +790,7 @@ fn sprp_build(
     }
     out.i32(count_written as i32);
     out.0.extend_from_slice(&records);
-    (out.0, outside)
+    Ok((out.0, outside))
 }
 
 pub fn game_lump(lumps: &[(u32, u16, Vec<u8>)], lump_offset: usize) -> Vec<u8> {
@@ -886,6 +849,26 @@ mod static_check_tests {
     }
 
     #[test]
+    fn props_in_too_many_leaves_are_an_error() {
+        struct Any;
+        impl ModelSource for Any {
+            fn bounds(&self, _: &str) -> Option<(DVec3, DVec3)> {
+                None
+            }
+        }
+        let mut e = hp_vmf::Entity { classname: "prop_static".into(), ..Default::default() };
+        e.set("model", "models/drum.mdl");
+        e.set("origin", "0 0 0");
+        let prop = StaticProp::from_entity(&e, &|_| None).expect("a prop");
+        let build = |n: usize| {
+            let props = vec![prop.clone(); n];
+            sprp_build(&props, &Any, false, hp_bsp::BspFormat::default(), &|_, _| vec![0; 1000], &mut |_| {})
+        };
+        assert!(build(65).is_ok());
+        assert!(build(70).unwrap_err().contains("65535"));
+    }
+
+    #[test]
     fn refused_models_are_deleted_with_vbsp_message() {
         let prop = |model: &str| {
             let mut e = hp_vmf::Entity { classname: "prop_static".into(), ..Default::default() };
@@ -899,7 +882,8 @@ mod static_check_tests {
         let (lump, _) =
             sprp_lump_tree(&props, &Refusing, 0, &step, hp_bsp::BspFormat::default(), &|_| Some(0), &mut |w| {
                 warnings.push(w)
-            });
+            })
+            .expect("lump");
         assert_eq!(i32::from_le_bytes([lump[0], lump[1], lump[2], lump[3]]), 1);
         assert_eq!(
             warnings.iter().filter(|w| w.contains("which must be used on a dynamic entity")).count(),

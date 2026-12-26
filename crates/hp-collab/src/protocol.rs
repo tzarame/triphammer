@@ -10,7 +10,6 @@ use crate::document::{Change, Snapshot};
 
 pub const VERSION: u32 = 2;
 pub const INVITATION_FORMAT: u32 = 1;
-pub const LEGACY_VERSION: u32 = 1;
 pub const ALPN: &[u8] = b"hammerpro/collaboration/2";
 pub const LEGACY_ALPN: &[u8] = b"hammerpro/collaboration/1";
 pub const MAX_PARTICIPANTS: usize = 16;

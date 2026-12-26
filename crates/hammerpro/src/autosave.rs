@@ -2,7 +2,9 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use hp_app::settings::Settings;
-use hp_app::{AppState, Severity, t};
+use hp_app::{AppState, Severity, t, tf};
+
+use crate::opening::FileStamp;
 
 pub use hp_app::sidecar::map_key;
 
@@ -38,7 +40,23 @@ pub fn prune(dir: &Path, key: &str, keep: usize) {
 fn doc_key(doc: &hp_editor::Document, tab: crate::tabs::TabId) -> String {
     match doc.path() {
         Some(path) => map_key(Some(path)),
-        None => format!("{}-{tab}", map_key(None)),
+        // Tab numbers start again in every session, and `prune` must not reach the untitled maps of an older one.
+        None => format!("{}-{}-{tab}", map_key(None), *SESSION),
+    }
+}
+
+static SESSION: std::sync::LazyLock<u64> = std::sync::LazyLock::new(|| unix_secs(SystemTime::now()));
+const UNTITLED_KEPT: Duration = Duration::from_secs(30 * 24 * 3600);
+
+fn prune_untitled(dir: &Path) {
+    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    let prefix = format!("{}-", map_key(None));
+    for entry in entries.filter_map(Result::ok) {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let old = || entry.metadata().ok()?.modified().ok()?.elapsed().ok().map(|age| age > UNTITLED_KEPT);
+        if name.starts_with(&prefix) && name.ends_with(".vmf") && old() == Some(true) {
+            let _ = std::fs::remove_file(entry.path());
+        }
     }
 }
 
@@ -111,6 +129,42 @@ pub fn write_in_order<T, E>(path: &Path, seq: u64, write: impl FnOnce() -> Resul
     Some(result)
 }
 
+static STAMPS: std::sync::Mutex<Option<std::collections::HashMap<String, FileStamp>>> = std::sync::Mutex::new(None);
+
+/// Remembers how the file of an open map looks on the disk, to notice when another program changes it.
+/// shortcut: a `.vmm` is checked by its own file only, check every submap when people share one.
+pub fn remember_stamp(path: &Path, stamp: Option<FileStamp>) {
+    let mut stamps = STAMPS.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let stamps = stamps.get_or_insert_with(Default::default);
+    match stamp {
+        Some(stamp) => stamps.insert(map_key(Some(path)), stamp),
+        None => stamps.remove(&map_key(Some(path))),
+    };
+}
+
+pub fn forget_stamp(path: &Path) {
+    remember_stamp(path, None);
+}
+
+/// Saves with `write`, but not over changes that another program made since the map was opened or last saved.
+pub fn checked<T, E: Into<hp_editor::EditError>>(
+    path: &Path,
+    write: impl FnOnce() -> Result<T, E>,
+) -> Result<T, hp_editor::EditError> {
+    let known = {
+        let stamps = STAMPS.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        stamps.as_ref().and_then(|s| s.get(&map_key(Some(path))).copied())
+    };
+    if let (Some(known), Some(now)) = (known, FileStamp::of(path))
+        && known != now
+    {
+        return Err(hp_editor::EditError::ChangedOnDisk);
+    }
+    let result = write().map_err(Into::into)?;
+    remember_stamp(path, FileStamp::of(path));
+    Ok(result)
+}
+
 pub enum SaveOutcome {
     Saved,
     Failed(hp_editor::EditError),
@@ -146,13 +200,14 @@ impl BackgroundSaves {
         let path = ticket.path().to_path_buf();
         let (tx, rx) = crossbeam_channel::bounded(1);
         let job = move || {
-            let written =
-                write_in_order(&path, seq, || hp_vmf::save_with(&map, &path, &hp_vmf::SaveOptions::default()));
+            let written = write_in_order(&path, seq, || {
+                checked(&path, || hp_vmf::save_with(&map, &path, &hp_vmf::SaveOptions::default()))
+            });
             drop(map);
             let outcome = match written {
                 None => SaveOutcome::Superseded,
                 Some(Ok(_)) => SaveOutcome::Saved,
-                Some(Err(e)) => SaveOutcome::Failed(e.into()),
+                Some(Err(e)) => SaveOutcome::Failed(e),
             };
             let _ = tx.send(outcome);
             if let Some(ctx) = ctx {
@@ -207,14 +262,16 @@ pub struct Autosaver {
     saved: Vec<u64>,
     due: Vec<crate::tabs::TabId>,
     job: Option<(crate::tabs::TabId, hp_editor::SnapshotJob)>,
+    writing: Vec<(u64, crossbeam_channel::Receiver<Result<(), String>>)>,
 }
 
 impl Autosaver {
     pub fn new() -> Self {
-        Self { last: Instant::now(), saved: Vec::new(), due: Vec::new(), job: None }
+        Self { last: Instant::now(), saved: Vec::new(), due: Vec::new(), job: None, writing: Vec::new() }
     }
 
     pub fn tick(&mut self, state: &mut AppState, tabs: &crate::tabs::Tabs, ctx: &egui::Context) {
+        self.report_written(state);
         let minutes = state.settings.edit.autosave_minutes;
         if minutes == 0 {
             self.due.clear();
@@ -270,19 +327,40 @@ impl Autosaver {
         let key = doc_key(doc, id);
         let keep = state.settings.edit.autosave_keep.max(1) as usize;
         let secs = unix_secs(SystemTime::now());
+        let (tx, rx) = crossbeam_channel::bounded(1);
+        self.writing.push((doc.scene_revision(), rx));
+        let ctx = ctx.clone();
         std::thread::spawn(move || {
-            if let Err(e) = std::fs::create_dir_all(&dir) {
-                log::warn!("autosave: cannot create {}: {e}", dir.display());
-                return;
-            }
             let path = dir.join(file_name(&key, secs));
-            match hp_vmf::save_with(&map, &path, &hp_vmf::SaveOptions { backup: false, sync: false }) {
-                Ok(_) => log::info!("autosaved to {}", path.display()),
-                Err(e) => log::warn!("autosave failed: {e}"),
+            let options = hp_vmf::SaveOptions { backup: false, sync: false };
+            let written = std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display())).and_then(|()| {
+                hp_vmf::save_with(&map, &path, &options).map_err(|e| format!("{}: {e}", path.display()))
+            });
+            if written.is_ok() {
+                prune(&dir, &key, keep);
+                prune_untitled(&dir);
             }
-            prune(&dir, &key, keep);
+            let _ = tx.send(written.map(|_| ()));
+            ctx.request_repaint();
         });
-        state.log(Severity::Info, t!("status.autosaved"));
+    }
+
+    fn report_written(&mut self, state: &mut AppState) {
+        let mut writing = std::mem::take(&mut self.writing);
+        writing.retain(|(revision, rx)| match rx.try_recv() {
+            Ok(Ok(())) => {
+                state.log(Severity::Info, t!("status.autosaved"));
+                false
+            }
+            Ok(Err(e)) => {
+                self.saved.retain(|r| r != revision);
+                state.notify(Severity::Error, tf!("app.autosave_failed", e));
+                false
+            }
+            Err(crossbeam_channel::TryRecvError::Empty) => true,
+            Err(crossbeam_channel::TryRecvError::Disconnected) => false,
+        });
+        self.writing = writing;
     }
 }
 
@@ -309,6 +387,28 @@ mod tests {
         assert_eq!(write_in_order(path, failing - 1, || Ok::<u8, ()>(3)), Some(Ok(3)), "a failed write does not count");
         let other = Path::new("C:/maps/write_order_other.vmf");
         assert_eq!(write_in_order(other, older, || Ok::<u8, ()>(4)), Some(Ok(4)), "files are ordered one by one");
+    }
+
+    #[test]
+    fn a_save_does_not_replace_changes_of_another_program() {
+        let dir = scratch("changed");
+        let path = dir.join("room.vmf");
+        let write = |text: &'static str| {
+            let path = path.clone();
+            move || std::fs::write(path, text).map_err(|e| hp_editor::EditError::Invalid(e.to_string()))
+        };
+        std::fs::write(&path, "opened").unwrap();
+        remember_stamp(&path, FileStamp::of(&path));
+        checked(&path, write("first save")).unwrap();
+        checked(&path, write("second")).unwrap();
+        std::fs::write(&path, "changed by git pull").unwrap();
+        assert!(matches!(checked(&path, write("mine")), Err(hp_editor::EditError::ChangedOnDisk)));
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "changed by git pull");
+        forget_stamp(&path);
+        checked(&path, write("mine")).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        checked(&path, write("a deleted file is written again")).unwrap();
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

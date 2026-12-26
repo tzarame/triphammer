@@ -101,6 +101,8 @@ struct Reader<'a> {
     b: &'a [u8],
     pos: usize,
     wide: bool,
+    /// Array elements the file may still unpack: each becomes 8 bytes, and a small file can hold many packed arrays.
+    left: usize,
 }
 
 impl Reader<'_> {
@@ -130,6 +132,7 @@ impl Reader<'_> {
         let count = self.u32()? as usize;
         let encoding = self.u32()?;
         let len = self.u32()? as usize;
+        self.left = self.left.checked_sub(count).ok_or_else(|| invalid("FBX: arrays too large"))?;
         let data = self.take(len)?;
         let want =
             count.checked_mul(elem).filter(|n| *n <= MAX_ARRAY).ok_or_else(|| invalid("FBX: array too large"))?;
@@ -234,7 +237,7 @@ impl Reader<'_> {
 
 fn parse_binary(bytes: &[u8]) -> Result<(Node, u32)> {
     let version = u32::from_le_bytes(bytes.get(23..27).ok_or_else(|| invalid("FBX"))?.try_into().unwrap_or([0; 4]));
-    let mut r = Reader { b: bytes, pos: 27, wide: version >= 7500 };
+    let mut r = Reader { b: bytes, pos: 27, wide: version >= 7500, left: MAX_ARRAY / 2 };
     let mut root = Node::default();
     while r.pos < bytes.len() {
         match r.node(0)? {
