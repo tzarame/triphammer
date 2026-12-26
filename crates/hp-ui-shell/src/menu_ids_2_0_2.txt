@@ -70,7 +70,6 @@ instances_hidden
 instances_tinted
 instances_normal
 open_bsp
-bsp_sniffer
 compare_maps
 entity_gallery
 show_logical_view

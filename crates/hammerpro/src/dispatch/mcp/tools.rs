@@ -177,7 +177,6 @@ pub(crate) const DOMAINS: &[&Domain] = &[
     &super::tools_gpu::DOMAIN,
     &super::tools_storage::DOMAIN,
     &super::tools_team_access::DOMAIN,
-    &super::tools_sniffer::DOMAIN,
     &super::tools_shader::DOMAIN,
     &super::tools_vtf::DOMAIN,
     &super::tools_media::DOMAIN,

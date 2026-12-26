@@ -643,36 +643,6 @@ La fenêtre **Construire et enregistrer en contenu** et l'onglet Ressources de l
 | `combine_export_dir` | `""` | Dernier dossier de destination de **Combiner des props**. Vide : le dossier du jeu. |
 | `model_keep_params` | `true` | L'import de modèles écrit la normal map, le brillant, l'auto-illumination et le tiling des textures du fichier dans les VMT. |
 
-## `[sniffer]`
-
-Le panneau du [BSP Sniffer](../features/bsp-sniffer.md) (Fichier > Importer > BSP Sniffer...). Seules les clés qui diffèrent du défaut sont écrites.
-
-| Clé | Défaut | Effet |
-| --- | --- | --- |
-| `address` | `""` | Serveur sous la forme `ip:port`. |
-| `authorized` | `false` | Vous confirmez avoir le droit de tester le serveur (nécessaire pour démarrer). |
-| `consent_seen` | `false` | L'avertissement a été accepté. |
-| `output_dir` | `""` | Dossier de sortie (vide : le dossier de cache `sniffer`). |
-| `file_name_template` | `"{map}_sniffed"` | Nom du fichier ; jetons `{map}` `{ip}` `{port}` `{date}` `{time}` `{datetime}`. |
-| `gmod_dir` | `""` | Dossier de Garry's Mod (vide : automatique). |
-| `launch_options` | fenêtré, 800 x 450, réglages bas, muet | Ajoutées au lancement Steam. |
-| `insecure` | `"auto"` | `auto`, `always` ou `never` pour `-insecure`. |
-| `game_bits` | `"auto"` | `auto`, `64` ou `32` : quel jeu de l'installation est lancé et lu. |
-| `use_map_file` | `false` | Lire aussi le fichier de map du client pour recouper la mémoire et compléter ce qui lui manque. Désactivé : aucun fichier de map n'est ouvert. |
-| `read_ldr_lighting` | `true` | Lire l'autre jeu d'éclairage avec un second chargement de la map en LDR. |
-| `attach_running` | `false` | Utiliser un jeu déjà lancé. |
-| `process_timeout_secs` | `180` | Attente du processus du jeu. |
-| `load_timeout_secs` | `900` | Attente de la map. |
-| `settle_secs` | `6` | La map doit rester identique ce temps. |
-| `poll_secs` | `3` | Intervalle de lecture. |
-| `save_models`, `save_materials`, `save_sounds`, `save_other` | `true` | Quel contenu enregistrer. |
-| `only_non_stock` | `true` | Ignorer les fichiers du jeu de base. |
-| `keep_bsp` | `true` | Garder le BSP récupéré. |
-| `kill_game` | `true` | Fermer le jeu lancé. |
-| `auto_disconnect` | `true` | Se déconnecter si le jeu reste ouvert. |
-| `open_when_done` | `true` | Ouvrir le VMF à la fin. |
-| `decompile.*` | `true` | `brushes`, `displacements`, `entities`, `brush_entities`, `static_props`, `overlays`, `cubemaps`, `areaportals`, `occluders`, `group_details`. |
-
 ## `[grid]`
 
 **Map > Grilles**, le menu de grille de la barre d'outils et le gestionnaire de grilles. Voir [Grilles](../features/grids.md).

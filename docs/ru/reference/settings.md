@@ -669,37 +669,6 @@
 | `combine_export_dir` | `""` | Последняя папка назначения **Объединение пропов**. Пусто: папка игры. |
 | `model_keep_params` | `true` | Импорт модели записывает карту нормалей, блеск, самоподсветку и текстуру файла в файл VMTs. |
 
-<a id="sniffer"></a>
-## `[sniffer]`
-
-Панель [BSP Sniffer](../features/bsp-sniffer.md) (Файл > BSP Sniffer...). Записываются только те ключи, которые отличаются от дефолтных.
-
-| Клавиша | По умолчанию | Описание |
-| --- | --- | --- |
-| `address` | `""` | Сервер как `ip:port`. |
-| `authorized` | `false` | Вы подтверждаете, что можете протестировать сервер (необходимо для запуска). |
-| `consent_seen` | `false` | Диалог с предупреждением был принят. |
-| `output_dir` | `""` | Выходная папка (пустая: папка кэша `sniffer`). |
-| `file_name_template` | `"{map}_sniffed"` | Имя файла; токены `{map}` `{ip}` `{port}` `{date}` `{time}` `{datetime}`. |
-| `gmod_dir` | `""` | Папка Garry's Mod (пустая: автоматически). |
-| `launch_options` | в окне, 800 x 450, низкие настройки, без звука | Добавлен в запуск Steam. |
-| `insecure` | `"auto"` | `auto`, `always` или `never` для `-insecure`. |
-| `game_bits` | `"auto"` | `auto`, `64` или `32`: какая игра установки запускается и читается. |
-| `use_map_file` | `false` | Также прочитайте файл карты клиента, чтобы перепроверить память и заполнить то, чего ей не хватает. Выкл.: файл карты не открывается. |
-| `read_ldr_lighting` | `true` | Прочтите другой набор освещения со второй загрузкой карты в LDR. |
-| `attach_running` | `false` | Используйте игру, которая уже запущена. |
-| `process_timeout_secs` | `180` | Дождитесь игрового процесса. |
-| `load_timeout_secs` | `900` | Подождите карту. |
-| `settle_secs` | `6` | Карта должна оставаться идентичной так долго. |
-| `poll_secs` | `3` | Интервал опроса. |
-| `save_models`, `save_materials`, `save_sounds`, `save_other` | `true` | Какой контент сохранять. |
-| `only_non_stock` | `true` | Пропускать файлы базовой игры. |
-| `keep_bsp` | `true` | Сохраните восстановленный BSP. |
-| `kill_game` | `true` | Закройте запущенную игру. |
-| `auto_disconnect` | `true` | Отключитесь, когда игра останется открытой. |
-| `open_when_done` | `true` | Когда закончите, откройте VMF. |
-| `decompile.*` | `true` | `brushes`, `displacements`, `entities`, `brush_entities`, `static_props`, `overlays`, `cubemaps`, `areaportals`, `occluders`, `group_details`. |
-
 <a id="grid"></a>
 ## `[grid]`
 

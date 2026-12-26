@@ -91,7 +91,6 @@ mod tools_shader;
 mod tools_sky;
 mod tools_slice;
 mod tools_slope;
-mod tools_sniffer;
 mod tools_soundscape;
 mod tools_storage;
 mod tools_team;

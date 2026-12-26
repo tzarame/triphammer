@@ -1,4 +1,4 @@
-# Contributing to Hammer Pro
+# Contributing to Triphammer
 
 Thanks for helping! This page explains how the project is organized and what
 we expect from a pull request.
@@ -35,7 +35,7 @@ CI runs the same commands on Windows and Linux.
 - The UI is black and white: take every UI color from the `hp_app::theme`
   tokens (see "Look and colors" in [docs/EXTENDING.md](docs/EXTENDING.md)).
   Color is for content only (the views, thumbnails, entity colors).
-- The product name is written "Hammer Pro" in everything users read; crate,
+- The product name is written "Triphammer" in everything users read; crate,
   binary, folder and file names stay `hammerpro`.
 - Add tests for new behaviour. Tests that need game files must skip themselves
   when the files are missing.

@@ -155,7 +155,6 @@ Chaque modification faite par l'IA est **une étape d'annulation** nommée "MCP 
 | Compile and play | Toutes les options de compilation, log et statistiques de compilation, historique, fuites, pointfiles, portails, aperçu de l'éclairage précalculé, lancement du jeu. |
 | Content and release | Rapport de dépendances, Construire et enregistrer en contenu, checklist, publication sur le Workshop, collecte des ressources de la map, fichiers inutilisés. |
 | Documents | Onglets des maps ouvertes, nouvelle map, maps récentes, import et export, Décompilateur de BSP, nav mesh, propriétés de la map. |
-| BSP Sniffer | Lancer, annuler et suivre une opération du [BSP Sniffer](../features/bsp-sniffer.md) (statut, journal, rapport) et lire ou changer chaque réglage. Demande le réglage `authorized`, que seul l'utilisateur doit activer. |
 | History and clipboard | Historique d'annulation, plusieurs étapes d'annulation ou de rétablissement, copier, couper, coller, collage spécial. |
 | Overlays and decals | Lister et créer des overlays et des décals. |
 | Paths | Chaînes d'entités de chemin. |

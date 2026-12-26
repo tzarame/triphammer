@@ -35,7 +35,6 @@ hp-ui-lab = { path = "../hp-ui-lab" }
 hp-soundscape = { path = "../hp-soundscape" }
 hp-audio = { path = "../hp-audio" }
 hp-colorgrade = { path = "../hp-colorgrade" }
-hp-sniffer = { path = "../hp-sniffer" }
 hp-decompile = { path = "../hp-decompile" }
 hp-mcp = { path = "../hp-mcp" }
 hp-pcf = { path = "../hp-pcf" }

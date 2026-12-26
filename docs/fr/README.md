@@ -125,7 +125,6 @@ Vous découvrez Hammer Pro ? Lisez [Installation](getting-started/installation.m
 | [Fuites et pointfiles](features/leaks-pointfiles.md) | Vérification des fuites, chemin de fuite, fichiers de portails, visibilité, areaportals. |
 | [Cubemaps](features/cubemaps.md) | Assistant de placement des cubemaps : pièces réfléchissantes, quelle face prend quel env_cubemap, cubemaps manquants, mal placés ou superflus, suggestions à hauteur des yeux et corrections de sides à accepter, et un affichage de l'attribution des cubemaps. |
 | [Outils BSP](features/bsp-tools.md) | Le Décompilateur de BSP, les archives (BSP, GMA, VPK), export OBJ, comparer des maps. |
-| [BSP Sniffer](features/bsp-sniffer.md) | Rejoindre un serveur Garry's Mod et récupérer la map telle que le jeu l'a chargée, en VMF, en BSP et avec son contenu (Garry's Mod uniquement, usage autorisé uniquement). |
 
 ### Tester et publier
 

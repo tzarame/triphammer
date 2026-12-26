@@ -29,7 +29,6 @@ Le total est affiché en haut, puis une ligne par type de données, **du plus gr
 | Miniatures | Miniatures de matériaux, modèles et prefabs | sans risque, redessinées |
 | Cache d'empaquetage, Contenu de compilation, Sorties de compilation, Fichiers temporaires de compilation, Historique de compilation, Builds de publication | Fichiers du compilateur et de l'outil de publication | sans risque, reconstruits à la prochaine compilation |
 | Maps décompilées et assets extraits | Maps décompilées pour le labo, modèles extraits des jeux | sans risque, extraits de nouveau |
-| Résultats du BSP Sniffer | VMF, BSP, contenu et rapport de chaque opération du [BSP Sniffer](bsp-sniffer.md) (dossier par défaut) | vos données |
 | Journaux | Journaux de l'exécution précédente (le journal en cours d'écriture est conservé) | sans risque |
 | Index du contenu | L'index enregistré du contenu des jeux | sans risque, reconstruit par la prochaine analyse |
 | Téléchargements de mises à jour | Paquets de mise à jour téléchargés dans le dossier temporaire du système | sans risque |

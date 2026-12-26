@@ -38,7 +38,6 @@ Les touches qui ne sont pas des actions (voler dans la vue 3D avec `Z Q S D`, le
 | Importer les props depuis le jeu | `import_from_game` |  |  |  |
 | Ouvrir une archive... | `open_archive` |  |  |  |
 | Décompilateur de BSP... | `open_bsp` |  |  |  |
-| BSP Sniffer... | `bsp_sniffer` |  |  |  |
 | Importer un modèle (FBX, OBJ, glTF)... | `import_model` |  |  |  |
 | Importer des modèles (lot)... | `import_models_batch` |  |  |  |
 | Compiler et lancer... | `run_map` | `Ctrl+F9` | `F9` | `F9` |

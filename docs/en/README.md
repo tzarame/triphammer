@@ -126,7 +126,6 @@ New to Hammer Pro? Read [Installation](getting-started/installation.md), [Game s
 | [Leaks and pointfiles](features/leaks-pointfiles.md) | Leak checks, leak path, portal files, visibility, areaportals. |
 | [Cubemaps](features/cubemaps.md) | Cubemap placement assistant: reflective rooms, which face takes which env_cubemap, missing, misplaced and wasteful cubemaps, suggestions at eye height and sides fixes you accept, and a cubemap assignment view. |
 | [BSP tools](features/bsp-tools.md) | The BSP Decompiler, archives (BSP, GMA, VPK), OBJ export, comparing maps. |
-| [BSP Sniffer](features/bsp-sniffer.md) | Joining a Garry's Mod server and recovering the map as the game loaded it, as a VMF, a BSP and its content (Garry's Mod only, authorized use only). |
 
 ### Testing and releasing
 

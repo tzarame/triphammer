@@ -36,7 +36,7 @@ Sans clé, le verrou ne fait rien et la fenêtre indique *Mettez une clé : vous
 ## Ce que perd la copie protégée
 
 - **Les entités logiques** sont retirées du lump des entités : toutes les classes qui commencent par `logic_`, `math_`, `filter_`, `game_`, `ai_`, `npc_`, `scripted_`, `phys_`, `comp_`, `trigger_`, `weapon_`, `item_`, ainsi que `point_template`, `point_servercommand`, `point_clientcommand`, `env_microphone`, `env_entity_maker`, `info_node`, `info_target`, `path_track`, `path_corner`, `func_instance`. Une entité de ces classes qui a ses propres brushes (un `trigger_*`, un `game_zone_player`...) reste, avec sa géométrie et ses clés : seules ses sorties sont retirées.
-- **Les entités retirées ne sont cachées que du fichier.** Le serveur fait tourner la map complète, il envoie donc quand même `weapon_*`, `item_*`, `npc_*` et les autres entités réseau à chaque joueur, et le [BSP Sniffer](bsp-sniffer.md) les relit dans le jeu d'un joueur (nom de classe, position à ce moment, modèle). La logique, `info_node`, `path_*` et toutes les entrées et sorties ne sont jamais envoyées : elles ne sont pas du tout dans la mémoire d'un joueur.
+- **Les entités retirées ne sont cachées que du fichier.** Le serveur fait tourner la map complète, il envoie donc quand même `weapon_*`, `item_*`, `npc_*` et les autres entités réseau à chaque joueur, et un programme peut les relire dans le jeu d'un joueur (nom de classe, position à ce moment, modèle). La logique, `info_node`, `path_*` et toutes les entrées et sorties ne sont jamais envoyées : elles ne sont pas du tout dans la mémoire d'un joueur.
 - **Toutes les connexions entrées/sorties** sont retirées des entités qui restent.
 - **Les clés d'éditeur** qui révèlent le fonctionnement de la map sont supprimées : `hammerid`, `comment`, `_comment`, `parentname`, `classname_original`.
 - **Le lump des faces d'origine** est vidé (option ci-dessus).
@@ -85,7 +85,7 @@ Sur un serveur sans la bonne clé, le garde affiche le filigrane, et avec **Bloq
 
 ## Ce que la protection ne cache pas
 
-Le jeu doit charger et afficher la map, donc tout ce qu'il affiche est dans la mémoire du jeu du joueur, quel que soit l'aspect du fichier. Le [BSP Sniffer](bsp-sniffer.md) lit cette mémoire et reconstruit les brosses, les displacements, les props statiques, les overlays, les cubemaps, les area portals et les entités qui restent, rajoute les entités que le serveur envoie quand même au joueur (armes, objets, npcs, props), et devine les noms de matériaux brouillés des matériaux du jeu d'après les matériaux chargés. Testé sur une map avec toutes les options, le VMF récupéré a tous les solides, tous les displacements et props, tous les overlays et les entités que le serveur envoie. Ce qui reste perdu : les entités logiques, `info_node`, `path_*` et les connexions retirées (aucune copie n'existe dans la mémoire d'un joueur, mesuré), les clés d'éditeur, les noms des matériaux personnalisés (remplacés par un hash avec un sel aléatoire) et les axes de texture d'une poignée de côtés que seules les faces originales contenaient.
+Le jeu doit charger et afficher la map, donc tout ce qu'il affiche est dans la mémoire du jeu du joueur, quel que soit l'aspect du fichier. Un programme fait pour cela lit cette mémoire et reconstruit les brosses, les displacements, les props statiques, les overlays, les cubemaps, les area portals et les entités qui restent, rajoute les entités que le serveur envoie quand même au joueur (armes, objets, npcs, props), et devine les noms de matériaux brouillés des matériaux du jeu d'après les matériaux chargés. Testé sur une map avec toutes les options, le VMF récupéré a tous les solides, tous les displacements et props, tous les overlays et les entités que le serveur envoie. Ce qui reste perdu : les entités logiques, `info_node`, `path_*` et les connexions retirées (aucune copie n'existe dans la mémoire d'un joueur, mesuré), les clés d'éditeur, les noms des matériaux personnalisés (remplacés par un hash avec un sel aléatoire) et les axes de texture d'une poignée de côtés que seules les faces originales contenaient.
 
 La protection empêche donc de copier la logique (elle n'est pas chez le client) et rend une copie volée traçable, mais elle ne rend pas la géométrie et le contenu à l'épreuve du vol. Gardez sur le serveur ce qui doit rester secret.
 
@@ -104,7 +104,7 @@ La protection empêche donc de copier la logique (elle n'est pas chez le client)
 
 **J'ai perdu ma clé serveur.** Mettez une nouvelle clé, reconstruisez, et mettez la nouvelle clé dans `server.cfg`. Les joueurs ont besoin de la nouvelle publication.
 
-**Quelqu'un peut-il reconstruire ma map avec le BSP Sniffer ?** La géométrie et le contenu que le client affiche, oui (voir plus haut) ; la logique, le câblage et les noms d'origine de vos matériaux personnalisés, non.
+**Quelqu'un peut-il reconstruire ma map depuis la mémoire du jeu ?** La géométrie et le contenu que le client affiche, oui (voir plus haut) ; la logique, le câblage et les noms d'origine de vos matériaux personnalisés, non.
 
 **Que se passe-t-il si quelqu'un ouvre le BSP protégé dans Hammer Pro ?** **Fichier > Importer > Décompilateur de BSP...** signale des brushes sans faces (*elle a été protégée contre la décompilation*) ; la logique et le câblage ont disparu.
 

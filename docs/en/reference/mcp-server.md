@@ -155,7 +155,6 @@ Every change the AI makes is **one undo step** named "MCP:" followed by what was
 | Compile and play | Every compile option, compile log and statistics, history, leaks, pointfiles, portals, baked lighting preview, launching the game. |
 | Content and release | Dependency report, Build and save as content, checklist, Workshop publishing, map assets collection, unused files. |
 | Documents | Tabs of open maps, new map, recent maps, import and export, BSP Decompiler, nav mesh, map properties. |
-| BSP Sniffer | Start, cancel and follow a [BSP Sniffer](../features/bsp-sniffer.md) run (status, log, report) and read or change every setting. Needs the setting `authorized`, which only the user should turn on. |
 | History and clipboard | Undo history, several undo or redo steps, copy, cut, paste, paste special. |
 | Overlays and decals | List and create overlays and decals. |
 | Paths | Path entity chains. |

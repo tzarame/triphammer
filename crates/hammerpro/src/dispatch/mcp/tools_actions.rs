@@ -244,7 +244,6 @@ mod tests {
         "export_heightmap",
         "import_blend_masks",
         "export_blend_masks",
-        "bsp_sniffer",
         "live_link_camera_to_game",
         "live_link_camera_from_game",
         "copy_performance_report",

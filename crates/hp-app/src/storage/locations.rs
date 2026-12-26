@@ -198,14 +198,6 @@ pub const TABLE: &[Spec] = &[
         parts: &[dir(Root::Cache, "propsrc"), dir(Root::Cache, "prop_exports")],
     },
     Spec {
-        id: "sniffer",
-        name_key: "storage.row.sniffer",
-        desc_key: "storage.row.sniffer.desc",
-        risk: Risk::UserData,
-        uses_compile: false,
-        parts: &[dir(Root::Cache, "sniffer")],
-    },
-    Spec {
         id: "content_index",
         name_key: "storage.row.content_index",
         desc_key: "storage.row.content_index.desc",

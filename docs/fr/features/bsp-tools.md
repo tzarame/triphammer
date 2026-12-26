@@ -19,7 +19,7 @@ Les matériaux et modèles du pakfile de la map sont copiés dans un dossier de 
 
 Une map compilée ne rend pas tout : les instances sont fusionnées, les visgroups, groupes et objets cachés ont disparu, et les brushes hint, skip et origin ont été retirés par le compilateur. Les brushes que le compilateur laisse dans le fichier sans s'en servir (le volume d'un `func_occluder`, qui revient plutôt depuis les données des occulteurs) sont ignorés, et les brushes `tools/toolstrigger` inutilisés des entités `func_viscluster` reviennent chacun en un `func_viscluster`. Les overlays d'eau (lignes de rivage) reviennent en entités `info_overlay_transition` avec les bandes de la map. La console liste les brushes, displacements et occluders impossibles à reconstruire, les overlays qui ont perdu leurs faces, et les brushes sans faces (map protégée contre la décompilation, voir [Protect your BSP](bsp-protection.md)).
 
-Le Décompilateur de BSP travaille sur un fichier `.bsp` que vous avez déjà. Pour récupérer une map depuis un serveur Garry's Mod que vous rejoignez, voir le [BSP Sniffer](bsp-sniffer.md).
+Le Décompilateur de BSP travaille sur un fichier `.bsp` que vous avez déjà.
 
 ## Ouvrir une archive (inspecteur d'archives)
 
@@ -68,7 +68,6 @@ Sélectionnez une entrée pour la prévisualiser : fichiers texte (VMT, TXT, Lua
 
 ## Pages liées
 
-- [BSP Sniffer](bsp-sniffer.md)
 - [Protect your BSP](bsp-protection.md)
 - [Construire et enregistrer en contenu](build-content-release.md)
 - [Compatibilité VMF](../getting-started/vmf-compatibility.md)

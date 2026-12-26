@@ -37,7 +37,6 @@ Automated runs (`--script`, `--screenshot`, `--bench-open`) write none of the pe
 | `release\<map>\` | Working files of **Build and save as content**. |
 | `propsrc\` | Source files of the models made by Propper. |
 | `decompiled\` | Content copied out of compiled maps opened with **BSP Decompiler...**. |
-| `sniffer\` | Default output folder of the [BSP Sniffer](../features/bsp-sniffer.md) (VMF, BSP, content and report of each run; setting `sniffer.output_dir`). |
 
 Everything in this folder except `autosave\` and `logs\` is a cache: you can delete it while Hammer Pro is closed, it is rebuilt when needed (the sidecar files only hold conveniences, see below).
 

@@ -36,7 +36,7 @@ Without a key, the lock does nothing and the window says *Set a key: you put the
 ## What the protected copy loses
 
 - **Logic entities** are removed from the entity lump: every class starting with `logic_`, `math_`, `filter_`, `game_`, `ai_`, `npc_`, `scripted_`, `phys_`, `comp_`, `trigger_`, `weapon_`, `item_`, and `point_template`, `point_servercommand`, `point_clientcommand`, `env_microphone`, `env_entity_maker`, `info_node`, `info_target`, `path_track`, `path_corner`, `func_instance`. An entity of these classes with its own brushes (a `trigger_*`, a `game_zone_player`...) stays, with its geometry and keys: only its outputs are stripped.
-- **Removed entities are only hidden from the file.** The server runs the full map, so it still sends `weapon_*`, `item_*`, `npc_*` and other networked entities to every player, and the [BSP Sniffer](bsp-sniffer.md) reads them back from the game of a player (class name, position at that moment, model). Logic, `info_node`, `path_*` and every input and output are never sent: they are not in the memory of a player at all.
+- **Removed entities are only hidden from the file.** The server runs the full map, so it still sends `weapon_*`, `item_*`, `npc_*` and other networked entities to every player, and a program can read them back from the game of a player (class name, position at that moment, model). Logic, `info_node`, `path_*` and every input and output are never sent: they are not in the memory of a player at all.
 - **Every input/output connection** is stripped from the entities that stay.
 - **Editor keys** that reveal how the map works are dropped: `hammerid`, `comment`, `_comment`, `parentname`, `classname_original`.
 - **The original faces lump** is emptied (option above).
@@ -85,7 +85,7 @@ On a server without the right key, the guard shows the watermark, and with **Blo
 
 ## What the protection does not hide
 
-The game must load and draw the map, so everything it draws is in the memory of the player's game, whatever the file looks like. The [BSP Sniffer](bsp-sniffer.md) reads that memory and rebuilds the brushes, displacements, static props, overlays, cubemaps, area portals and the entities that stay, adds back the entities that the server still networks to the player (weapons, items, npcs, props), and guesses the scrambled material names of the stock materials from the loaded materials. Tested on a map with every option on, the recovered VMF has all the solids, all the displacements and props, all the overlays and the entities the server sends. What stays lost: the logic entities, `info_node`, `path_*` and the connections that were removed (no copy exists in the memory of a player, measured), the editor keys, the custom material names (replaced by a hash with a random salt) and the texture axes of a handful of sides that only the original faces held.
+The game must load and draw the map, so everything it draws is in the memory of the player's game, whatever the file looks like. A program made for it can read that memory and rebuild the map: it rebuilds the brushes, displacements, static props, overlays, cubemaps, area portals and the entities that stay, adds back the entities that the server still networks to the player (weapons, items, npcs, props), and guesses the scrambled material names of the stock materials from the loaded materials. Tested on a map with every option on, the recovered VMF has all the solids, all the displacements and props, all the overlays and the entities the server sends. What stays lost: the logic entities, `info_node`, `path_*` and the connections that were removed (no copy exists in the memory of a player, measured), the editor keys, the custom material names (replaced by a hash with a random salt) and the texture axes of a handful of sides that only the original faces held.
 
 So the protection stops the logic from being copied (it is not in the client) and makes a stolen copy traceable, but it does not make the geometry and the content theft proof. Keep what must stay secret on the server.
 
@@ -104,7 +104,7 @@ So the protection stops the logic from being copied (it is not in the client) an
 
 **I lost my server key.** Set a new key, build again, and put the new key in `server.cfg`. Players need the new release.
 
-**Can someone rebuild my map with the BSP Sniffer?** The geometry and the content that the client draws, yes (see above); the logic, the wiring and the original names of your custom materials, no.
+**Can someone rebuild my map from the memory of the game?** The geometry and the content that the client draws, yes (see above); the logic, the wiring and the original names of your custom materials, no.
 
 **What happens when someone opens the protected BSP in Hammer Pro?** **File > Import > BSP Decompiler...** reports brushes without faces (*it was protected against decompiling*); the logic and the wiring are gone.
 

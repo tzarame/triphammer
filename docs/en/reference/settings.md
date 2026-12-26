@@ -643,36 +643,6 @@ The **Build and save as content** window and the Map assets tab. See [Build and 
 | `combine_export_dir` | `""` | Last **Combine props** destination folder. Empty: the game folder. |
 | `model_keep_params` | `true` | Model import writes the normal map, shine, self illumination and texture tiling of the file into the VMTs. |
 
-## `[sniffer]`
-
-The [BSP Sniffer](../features/bsp-sniffer.md) panel (File > Import > BSP Sniffer...). Only the keys that differ from the default are written.
-
-| Key | Default | What it does |
-| --- | --- | --- |
-| `address` | `""` | Server as `ip:port`. |
-| `authorized` | `false` | You confirm you may test the server (needed to start). |
-| `consent_seen` | `false` | The warning dialog was accepted. |
-| `output_dir` | `""` | Output folder (empty: the `sniffer` cache folder). |
-| `file_name_template` | `"{map}_sniffed"` | File name; tokens `{map}` `{ip}` `{port}` `{date}` `{time}` `{datetime}`. |
-| `gmod_dir` | `""` | Garry's Mod folder (empty: automatic). |
-| `launch_options` | windowed, 800 x 450, low settings, muted | Added to the Steam launch. |
-| `insecure` | `"auto"` | `auto`, `always` or `never` for `-insecure`. |
-| `game_bits` | `"auto"` | `auto`, `64` or `32`: which game of the install is started and read. |
-| `use_map_file` | `false` | Also read the map file of the client to cross check the memory and fill in what it lacks. Off: no map file is opened. |
-| `read_ldr_lighting` | `true` | Read the other lighting set with a second map load in LDR. |
-| `attach_running` | `false` | Use a game that already runs. |
-| `process_timeout_secs` | `180` | Wait for the game process. |
-| `load_timeout_secs` | `900` | Wait for the map. |
-| `settle_secs` | `6` | The map must stay identical this long. |
-| `poll_secs` | `3` | Polling interval. |
-| `save_models`, `save_materials`, `save_sounds`, `save_other` | `true` | What content to save. |
-| `only_non_stock` | `true` | Skip files of the base game. |
-| `keep_bsp` | `true` | Keep the recovered BSP. |
-| `kill_game` | `true` | Close the game that was started. |
-| `auto_disconnect` | `true` | Disconnect when the game stays open. |
-| `open_when_done` | `true` | Open the VMF when done. |
-| `decompile.*` | `true` | `brushes`, `displacements`, `entities`, `brush_entities`, `static_props`, `overlays`, `cubemaps`, `areaportals`, `occluders`, `group_details`. |
-
 ## `[grid]`
 
 **Map > Grids**, the toolbar grid menu and the grid manager. See [Grids](../features/grids.md).

@@ -28,7 +28,6 @@ pub struct LabRuntime {
     pub particles: ParticleReport,
     pub particle_preview: ParticlePreviewRuntime,
     pub fly_texture: FlyTextureRuntime,
-    pub sniffer: SnifferRuntime,
     pub sound_color: super::soundcolor::SoundColorRuntime,
     pub soundscape: super::soundscape::SoundscapeRuntime,
 }
@@ -129,23 +128,6 @@ pub enum FlyTextureOp {
     ApplyBrush,
     Pick,
     Align,
-}
-
-#[derive(Debug, Default)]
-pub struct SnifferRuntime {
-    pub open: bool,
-    pub consent_open: bool,
-    pub handle: Option<std::sync::Arc<hp_sniffer::session::SnifferHandle>>,
-    pub log: Vec<hp_sniffer::session::LogLine>,
-    pub log_cursor: usize,
-    pub open_vmf: Option<PathBuf>,
-    pub open_content: Option<PathBuf>,
-    pub opened: Option<PathBuf>,
-    pub outcome: Option<std::sync::Arc<hp_sniffer::session::Outcome>>,
-    pub error: Option<String>,
-    pub show_settings: bool,
-    pub show_log: bool,
-    pub follow_log: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]

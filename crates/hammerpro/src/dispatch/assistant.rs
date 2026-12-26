@@ -98,8 +98,6 @@ const USER_ONLY: &[&str] = &[
     "live_link_start",
     "live_link_stop",
     "send_to_blender",
-    "sniffer_set_settings",
-    "sniffer_start",
     "team_mapping_host",
     "team_mapping_join",
     "ui_click",

@@ -60,10 +60,6 @@ pub use grid::{
 };
 pub use health::HealthSettings;
 pub use helpers::{ConnectionsMode, HelperScope, HelpersSettings};
-pub use hp_sniffer::{
-    DecompileSettings as SnifferDecompileSettings, GeometrySource as SnifferGeometry,
-    InsecureMode as SnifferInsecureMode, SnifferSettings,
-};
 pub use input::{InputSettings, TRACKPAD_SPEED_MAX, TRACKPAD_SPEED_MIN, TrackpadMode, TrackpadScroll3d};
 pub use instances::{InstanceDisplay, InstancesSettings};
 pub use lab::{
@@ -182,8 +178,6 @@ pub struct Settings {
     #[serde(skip_serializing_if = "is_default")]
     pub update: UpdateSettings,
     #[serde(skip_serializing_if = "is_default")]
-    pub sniffer: SnifferSettings,
-    #[serde(skip_serializing_if = "is_default")]
     pub blender: BlenderSettings,
     #[serde(skip_serializing_if = "is_default")]
     pub vtf: VtfSettings,
@@ -233,7 +227,6 @@ impl Default for Settings {
             discord: DiscordSettings::default(),
             scan: ScanSettings::default(),
             update: UpdateSettings::default(),
-            sniffer: SnifferSettings::default(),
             blender: BlenderSettings::default(),
             vtf: VtfSettings::default(),
             input: InputSettings::default(),

@@ -38,7 +38,6 @@ Keys that are not actions (flying the 3D camera with `W A S D`, mouse gestures, 
 | Import props from the game | `import_from_game` |  |  |  |
 | Open archive... | `open_archive` |  |  |  |
 | BSP Decompiler... | `open_bsp` |  |  |  |
-| BSP Sniffer... | `bsp_sniffer` |  |  |  |
 | Import a model (FBX, OBJ, glTF)... | `import_model` |  |  |  |
 | Import models (batch)... | `import_models_batch` |  |  |  |
 | Compile and run... | `run_map` | `Ctrl+F9` | `F9` | `F9` |

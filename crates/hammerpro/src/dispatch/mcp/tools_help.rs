@@ -103,7 +103,6 @@ const ORDER: &[&str] = &[
     "help",
     "map",
     "files",
-    "bsp sniffer",
     "sound and color",
     "brushes and objects",
     "entities",

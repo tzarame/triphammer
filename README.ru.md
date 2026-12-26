@@ -4,6 +4,8 @@
 
 Редактор карт для движка Source (Half-Life 2, Garry's Mod и другие игры на Source) для Linux и Windows. Открывает и сохраняет обычные файлы `.vmf`, собирает карты собственным компилятором и отдаёт карте больше места, чем панелям.
 
+![Окно Triphammer: трёхмерный вид, три плоских вида и панель текстур](assets/screenshot.png)
+
 **Это тестовая версия.** Храните копии своих карт.
 
 Triphammer это форк [Hammer Pro](https://github.com/oracleidt/hammerpro), созданного участниками проекта HammerPro. Настройки лежат в отдельной папке, поэтому обе программы можно держать рядом. Обновления он сам не проверяет. На страницах в `docs/` во многих местах ещё написано Hammer Pro.
@@ -12,14 +14,15 @@ Triphammer это форк [Hammer Pro](https://github.com/oracleidt/hammerpro),
 
 Нужна видеокарта с Vulkan (на Windows подойдёт и DirectX 12) и игра, установленная через Steam.
 
-Готовые файлы: вкладка [Actions](https://github.com/tzarame/triphammer/actions), последняя успешная сборка, раздел **Artifacts** внизу страницы. Нужно войти в GitHub.
+Готовые файлы лежат на [странице релизов](https://github.com/tzarame/triphammer/releases).
 
 | Система | Как установить |
 |---|---|
-| Windows 10, 11 | Распаковать `.zip` и запустить `triphammer.exe`. |
+| Windows 10, 11 | Распаковать `triphammer-windows-x86_64.zip` и запустить `triphammer.exe`. Windows может предупредить о неизвестном издателе: файл не подписан. |
 | Debian 12, Ubuntu 22.04 и новее | `sudo apt install ./triphammer_*_amd64.deb` |
 | Arch | В папке `packaging/arch`: `makepkg -si` |
-| Любой Linux, из этой папки | `packaging/install.sh` соберёт программу и установит её только для вас, без root. `--uninstall` удалит. |
+| Другой Linux | Распаковать `triphammer-linux-x86_64.tar.gz` и запустить `triphammer/bin/triphammer`. |
+| Любой Linux, из исходного кода | `packaging/install.sh` соберёт программу и установит её только для вас, без root. `--uninstall` удалит. |
 
 Для сборки нужны Rust 1.95 или новее и компилятор C: `cargo build --release -p hammerpro`.
 
@@ -40,7 +43,7 @@ Triphammer это форк [Hammer Pro](https://github.com/oracleidt/hammerpro),
 
 ## Нашли ошибку?
 
-Напишите, что делали и что произошло, и приложите журнал: **Help > Report an issue** или папка `Triphammer/logs` в `~/.local/share` на Linux и в `%LOCALAPPDATA%` на Windows.
+[Создайте issue](https://github.com/tzarame/triphammer/issues): что делали, что произошло, и приложите журнал из папки `Triphammer/logs` в `~/.local/share` на Linux и в `%LOCALAPPDATA%` на Windows.
 
 ## Лицензия
 

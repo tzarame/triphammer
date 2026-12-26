@@ -62,7 +62,6 @@ pub(crate) struct State {
     compare_pick: Option<Receiver<Option<PathBuf>>>,
     compare_job: Option<hp_ui_lab::compare::CompareJob>,
     compare: hp_ui_lab::compare::CompareWindow,
-    sniffer: hp_ui_lab::sniffer::SnifferWindow,
     sound_editor: hp_ui_lab::sound_edit::SoundEditorWindow,
     color_editor: hp_ui_lab::color_edit::ColorEditorWindow,
     color_zone: hp_ui_lab::color_zone::ZoneDriver,
@@ -74,7 +73,6 @@ pub(crate) struct State {
 
 const HANDLED: &[Action] = &[
     Action::OpenBsp,
-    Action::OpenBspSniffer,
     Action::OpenSoundEditor,
     Action::OpenColorCorrectionEditor,
     Action::ToggleColorCorrectionPreview,
@@ -322,10 +320,6 @@ impl Package for Lab {
                 s.color_correction_preview = !s.color_correction_preview;
                 app.state.settings_dirty = true;
             }
-            Action::OpenBspSniffer => {
-                let rt = &mut app.state.runtime.lab.sniffer;
-                rt.open = !rt.open;
-            }
             Action::OpenBsp => {
                 if app.pkg.lab.bsp_pick.is_none() {
                     app.pkg.lab.bsp_pick = Some(pick_file(app, t!("lab.bsp.files").to_owned(), &["bsp"], ctx));
@@ -337,7 +331,6 @@ impl Package for Lab {
     }
 
     fn init(&self, app: &mut HammerProApp) {
-        hp_app::i18n::register(hp_ui_lab::SNIFFER_TR);
         hp_app::i18n::register(hp_ui_lab::PARTICLE_PREVIEW_TR);
         hp_app::i18n::register(hp_ui_lab::particle_editor::TR);
         hp_app::i18n::register(hp_ui_lab::SOUND_TR);
@@ -388,16 +381,6 @@ impl Package for Lab {
         }
         if let Some(path) = app.state.runtime.lab.open_bsp.take() {
             start_bsp(app, ctx, path);
-        }
-        hp_ui_lab::sniffer::pump(&mut app.state, ctx);
-        if let Some(dir) = app.state.runtime.lab.sniffer.open_content.take()
-            && let Some(fs) = app.state.assets.fs()
-            && let Err(e) = fs.add_game_dir(&dir)
-        {
-            log::warn!("cannot mount {}: {e}", dir.display());
-        }
-        if let Some(path) = app.state.runtime.lab.sniffer.open_vmf.take() {
-            app.request_open(ctx, path);
         }
         poll_nav_gen(app);
         if std::mem::take(&mut app.state.runtime.lab.propper_create_confirmed) {
@@ -460,7 +443,6 @@ impl Package for Lab {
     fn dialogs(&self, app: &mut HammerProApp, ctx: &egui::Context) {
         app.pkg.lab.logic.show(ctx, &mut app.state);
         app.pkg.lab.compare.show(ctx, &mut app.state);
-        app.pkg.lab.sniffer.show(ctx, &mut app.state);
         app.pkg.lab.sound_editor.show(ctx, &mut app.state);
         app.pkg.lab.color_editor.show(ctx, &mut app.state);
         let editor = app.pkg.lab.particle_editor.clone();

@@ -4,7 +4,6 @@ use crate::state::AppState;
 
 action_list! { lab_actions {
     OpenBsp => "open_bsp", File, FileImportOpen, None, Ready;
-    OpenBspSniffer => "bsp_sniffer", File, FileImportOpen, None, Ready;
     CompareMaps => "compare_maps", Map, MapInfo, None, Ready;
     EntityGallery => "entity_gallery", Map, MapProperties, None, Ready;
     ShowLogicalView => "show_logical_view", View, ViewType, None, Ready;
@@ -94,7 +93,6 @@ pub(super) fn check(state: &AppState, action: Action) -> Option<Check> {
         Action::ShowLogicalView => Some(Check::Toggle(state.runtime.lab.logic_open)),
         Action::PropperOptions => Some(Check::Toggle(state.runtime.lab.propper_options_open)),
         Action::CombineProps => Some(Check::Toggle(state.runtime.lab.combine_open)),
-        Action::OpenBspSniffer => Some(Check::Toggle(state.runtime.lab.sniffer.open)),
         Action::OpenSoundEditor => Some(Check::Toggle(state.runtime.lab.sound_color.sound_open)),
         Action::OpenColorCorrectionEditor => Some(Check::Toggle(state.runtime.lab.sound_color.color_open)),
         Action::ToggleColorCorrectionPreview => Some(Check::Toggle(state.settings.lab.color_correction_preview)),
@@ -133,7 +131,6 @@ pub(super) const TR: TrTable = &[
     ("tool.physics", "Physics", "Physique"),
     ("shell.undo.physics", "Simulate physics", "Simulation physique"),
     ("action.open_bsp", "BSP Decompiler...", "Décompilateur de BSP..."),
-    ("action.bsp_sniffer", "BSP Sniffer...", "BSP Sniffer..."),
     ("action.import_model", "Import a model (FBX, OBJ, glTF)...", "Importer un modèle (FBX, OBJ, glTF)..."),
     ("action.import_models_batch", "Import models (batch)...", "Importer des modèles (lot)..."),
     ("action.send_to_blender", "Send to Blender", "Envoyer vers Blender"),

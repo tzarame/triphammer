@@ -42,7 +42,6 @@
 | Импортируйте проп из игры. | `import_from_game` |  |  |  |
 | Открыть архив... | `open_archive` |  |  |  |
 | Декомпилятор BSP... | `open_bsp` |  |  |  |
-| BSP Нюхач... | `bsp_sniffer` |  |  |  |
 | Импортировать модель (FBX, OBJ, glTF)... | `import_model` |  |  |  |
 | Импорт моделей (пакетный)... | `import_models_batch` |  |  |  |
 | Скомпилируйте и запустите... | `run_map` | `Ctrl+F9` | `F9` | `F9` |

@@ -37,7 +37,6 @@ Les exécutions automatisées (`--script`, `--screenshot`, `--bench-open`) n'éc
 | `release\<map>\` | Fichiers de travail de **Construire et enregistrer en contenu**. |
 | `propsrc\` | Fichiers sources des modèles créés par Propper. |
 | `decompiled\` | Contenu extrait des maps compilées ouvertes avec **Décompilateur de BSP...**. |
-| `sniffer\` | Dossier de sortie par défaut du [BSP Sniffer](../features/bsp-sniffer.md) (VMF, BSP, contenu et rapport de chaque opération ; réglage `sniffer.output_dir`). |
 
 Tout ce dossier, sauf `autosave\` et `logs\`, est un cache : vous pouvez le supprimer pendant que Hammer Pro est fermé, il se reconstruit au besoin (les fichiers annexes ne contiennent que des commodités, voir plus bas).
 

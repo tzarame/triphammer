@@ -106,7 +106,7 @@ fn hammer_order(group: MenuGroup) -> &'static [Action] {
             A::ImportHeightmap,
             A::ImportBlendMasks,
         ],
-        MenuGroup::FileImportOpen => &[A::OpenArchive, A::OpenBsp, A::OpenBspSniffer],
+        MenuGroup::FileImportOpen => &[A::OpenArchive, A::OpenBsp],
         MenuGroup::FileExport => {
             &[A::ExportSelection, A::ExportCopy, A::ExportAgain, A::ExportObj, A::ExportHeightmap, A::ExportBlendMasks]
         }
@@ -911,7 +911,7 @@ mod tests {
         let listed = menu_actions();
         let old: Vec<&str> =
             include_str!("menu_ids_2_0_2.txt").lines().map(str::trim).filter(|l| !l.is_empty()).collect();
-        assert_eq!(old.len(), 344);
+        assert_eq!(old.len(), 343);
         for id in old {
             let action = Action::from_id(id).unwrap_or_else(|| panic!("{id} was in the 2.0.2 menus and is gone"));
             assert!(action.is_ready(), "{id}");
@@ -1002,7 +1002,7 @@ mod tests {
                             A::ImportBlendMasks
                         ]),
                         vec![S],
-                        acts(&[A::OpenArchive, A::OpenBsp, A::OpenBspSniffer]),
+                        acts(&[A::OpenArchive, A::OpenBsp]),
                     ]
                     .concat()
                 ),
