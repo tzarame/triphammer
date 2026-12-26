@@ -1,3 +1,5 @@
+[Русский](README.ru.md) | English
+
 # Triphammer
 
 A map editor for the Source engine (Half-Life 2, Garry's Mod and other Source games) for Linux and Windows. It opens and saves the usual `.vmf` files, compiles them with its own compiler, and leaves more room for the map than for the panels.
@@ -9,6 +11,8 @@ Triphammer is a fork of [Hammer Pro](https://github.com/oracleidt/hammerpro) by 
 ## Install
 
 You need a graphics card with Vulkan (or DirectX 12 on Windows), and the game, installed through Steam.
+
+Ready-made files: the [Actions](https://github.com/tzarame/triphammer/actions) tab, the latest successful build, **Artifacts** at the bottom of its page. You must be signed in to GitHub.
 
 | System | How |
 |---|---|
